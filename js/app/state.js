@@ -460,8 +460,8 @@ const AppState = {
             const savedStr = JSON.stringify(this.estado.flashcardData);
             localStorage.setItem('en_flashcards', savedStr);
             try { localStorage.setItem('en_flashcards_bak', savedStr); } catch (_) {}
-            return;
           } catch (_) {}
+          return;
         }
 
         // F9: Formato canônico da aplicação (object map { [id]: card })

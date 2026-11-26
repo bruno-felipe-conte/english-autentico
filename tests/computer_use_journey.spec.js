@@ -7,9 +7,9 @@ test.describe('End-to-End User Journeys (Computer Use Testing)', () => {
       window.localStorage.setItem('en_onboarding_done', 'true');
       window.localStorage.setItem('en_ultimo_aviso_backup', String(Date.now()));
       if (navigator.serviceWorker) {
-        navigator.serviceWorker.register = () => new Promise(() => {}); // No-op
+        navigator.serviceWorker.register = () => new Promise(() => { }); // No-op
         const originalAddEventListener = navigator.serviceWorker.addEventListener;
-        navigator.serviceWorker.addEventListener = function(type, listener, options) {
+        navigator.serviceWorker.addEventListener = function (type, listener, options) {
           if (type === 'controllerchange') return;
           return originalAddEventListener.apply(this, arguments);
         };
@@ -23,7 +23,7 @@ test.describe('End-to-End User Journeys (Computer Use Testing)', () => {
 
     const body = page.locator('body');
     const themeBtn = page.locator('#theme-toggle, .header-icon[data-action="theme"]');
-    
+
     // Check initial state
     const initialDark = await body.evaluate(el => el.classList.contains('dark-mode'));
 
@@ -100,7 +100,7 @@ test.describe('End-to-End User Journeys (Computer Use Testing)', () => {
 
     // Type a test word (e.g. "good morning")
     await reverseInput.fill('good morning');
-    
+
     // Click verify
     const verifyBtn = page.locator('button:has-text("Verificar")').first();
     await verifyBtn.click();
@@ -351,6 +351,11 @@ test.describe('End-to-End User Journeys (Computer Use Testing)', () => {
 
     // 5. Vocab Cross-Modal Integration
     await page.evaluate(() => App.navegar('vocab'));
+    const vocabDrawer = page.locator('#vocab-filtros-drawer');
+    if (await vocabDrawer.evaluate(el => el.classList.contains('recolhido'))) {
+      await page.click('#vocab-filtros-toggle-btn');
+      await page.waitForTimeout(300);
+    }
     await page.waitForSelector('#vocab-origem-pills');
     await page.click('#vocab-pill-phrasal');
     await page.waitForTimeout(300);

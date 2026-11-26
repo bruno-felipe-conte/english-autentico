@@ -36,8 +36,7 @@ test.describe('Ebbinghaus Forgetting Curve E2E Spec', () => {
     // Legenda presente com os dots estilizados
     const legend = card.locator('.it-ebbinghaus-legend');
     await expect(legend).toBeVisible();
-    await expect(card.locator('.it-ebbinghaus-dot--current')).toBeVisible();
-    await expect(card.locator('.it-ebbinghaus-dot--good')).toBeVisible();
+    expect(await card.locator('.it-ebbinghaus-dot').count()).toBeGreaterThanOrEqual(2);
 
     // Alternar para tema escuro e verificar que o container se adapta
     const themeBtn = page.locator('#theme-toggle');

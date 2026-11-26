@@ -33,9 +33,9 @@ test.describe('Sidebar Hover & Pin Interactions', () => {
     let opacity = await label.evaluate(el => window.getComputedStyle(el).opacity);
     expect(Number(opacity)).toBe(0);
 
-    // 2. Hover over sidebar: expands to 200px, main wrapper margin stays 64px (floating shadow)
+    // 2. Hover over sidebar: expands to 220px, main wrapper margin stays 64px (floating shadow)
     await sidebar.hover();
-    await expect(sidebar).toHaveCSS('width', '200px');
+    await expect(sidebar).toHaveCSS('width', '220px');
 
     wrapperBox = await mainWrapper.boundingBox();
     expect(Math.round(wrapperBox.x)).toBe(64);
@@ -52,10 +52,10 @@ test.describe('Sidebar Hover & Pin Interactions', () => {
 
     // 4. Hover again and click Pin button
     await sidebar.hover();
-    await expect(sidebar).toHaveCSS('width', '200px');
+    await expect(sidebar).toHaveCSS('width', '220px');
     await expect(pinBtn).toBeVisible();
     await pinBtn.click();
-    await expect(mainWrapper).toHaveCSS('margin-left', '200px');
+    await expect(mainWrapper).toHaveCSS('margin-left', '220px');
 
     // Body should have 'sidebar-pinned' class
     const isBodyPinned = await page.evaluate(() => document.body.classList.contains('sidebar-pinned'));

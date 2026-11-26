@@ -1,18 +1,17 @@
 // ============================================================
-// sw.js — Service Worker | Cache v1141 | Offline-first PWA
+// sw.js — Service Worker | Cache v1142 | Offline-first PWA
 // Strategy:
 //   • Static assets  → cache-first (JS, CSS, HTML, icons)
 //   • /data/*.json   → network-first with cache fallback
 //   • Google Fonts   → stale-while-revalidate (cached after 1st load)
 // ============================================================
 
-const CACHE = 'english-v1141';
+const CACHE = 'english-v1142';
 
 // All critical assets required for 100% offline functionality
 const STATIC = [
   './',
   './index.html',
-  './favicon.ico',
   './css/variables.css',
   './css/variables.css?v=1125',
   './css/header.css',
@@ -33,6 +32,8 @@ const STATIC = [
   './css/components.css?v=1138',
   './css/phrasal_verbs.css',
   './css/phrasal_verbs.css?v=1129',
+  './css/theme_studio.css',
+  './css/theme_studio.css?v=1139',
   // Decoupled i18n locales
   './data/locales/pt-BR.json',
   './data/locales/en-US.json',
@@ -69,7 +70,7 @@ const STATIC = [
   './js/profile.js?v=1125',
   './js/progression.js?v=1125',
   './js/quiz.js?v=1138',
-  './js/quiz_data.js',
+  './js/theme_studio.js?v=1139',
   './js/vocab.js?v=1138',
   './js/i18n.js?v=1125',
   './js/notificacoes.js?v=1125',
