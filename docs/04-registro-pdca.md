@@ -35,3 +35,12 @@
   - `tests/ebbinghaus.spec.js`: atualizado seletor de legenda para `.it-ebbinghaus-dot` (novo gráfico em cascata multi-ciclos).
   - `tests/computer_use_journey.spec.js`: aberta a gaveta `#vocab-btn-toggle-filtros` antes do filtro `phrasal` e ajustada a espera após `Flashcards.avaliar(3)` para `800ms` (respeitando a micro-pausa cognitiva de `650ms`).
 - **Resultado Final:** `npm test` **207/207** + **10/10** (`vocab.test.js`); `npm run test:e2e` **29/29** aprovados (`0` falhas).
+
+### 6. Endurecimento UI/UX & Ergonomia Tátil — 2026-11-26 22:53 (-03:00)
+- **Melhorias aplicadas:**
+  - `css/components.css`: `.hm-nav-btn` ampliado para `36×36px` (antes `18×18px`).
+  - `css/header.css` & `css/english.css`: `.theme-toggle-btn` mobile ampliado para `36×36px` (antes `32×32px`); `#lang-toggle` ampliado para `32px` (desktop) e `34px` (mobile); `.lang-pill-seg` e rótulos secundários elevados para melhor legibilidade.
+  - `sw.js`: atualizado para `english-v1143`.
+- **Impacto medido via Playwright:**
+  - Alvos de toque `< 36px` no mobile (`390×844`) reduzidos de **22 → 14** (todos os 6 botões de ação do header e navegação do heatmap agora `>= 36×36px`).
+  - Overflow horizontal: **0 px** em todos os viewports (`1920`, `1366`, `390`) e em todas as **10 seções**.

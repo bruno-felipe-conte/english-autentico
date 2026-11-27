@@ -26,8 +26,8 @@ for (const vp of viewports) {
   test(`Etapa 2 Acceptance: Phrasal Verbs Lab on ${vp.name} (${vp.width}x${vp.height})`, async ({ page }) => {
     await page.setViewportSize({ width: vp.width, height: vp.height });
     await page.goto('http://localhost:8089', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(300);
-    await page.evaluate(() => window.App && window.App.navegar && window.App.navegar('phrasal'));
+    await page.waitForFunction(() => !!(window.App && window.App.navegar));
+    await page.evaluate(() => window.App.navegar('phrasal'));
     await page.waitForSelector('#sec-phrasal.active');
     await page.waitForTimeout(400);
 

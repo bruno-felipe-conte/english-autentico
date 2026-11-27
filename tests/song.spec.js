@@ -30,7 +30,8 @@ test.describe('Songs Feature', () => {
     await expect(songsView).toBeVisible();
 
     // Wait for songs to finish loading
-    await page.waitForFunction(() => (window.Songs || window.Canzoni)?.dados !== null);
+    await page.waitForFunction(() => !!(window.Songs || window.Canzoni)?.dados);
+    await page.waitForTimeout(200);
 
     // Open create form
     await page.evaluate(() => (window.Songs || window.Canzoni).abrirFormularioCriar());

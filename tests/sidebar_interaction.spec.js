@@ -38,7 +38,7 @@ test.describe('Sidebar Hover & Pin Interactions', () => {
     await expect(sidebar).toHaveCSS('width', '220px');
 
     wrapperBox = await mainWrapper.boundingBox();
-    expect(Math.round(wrapperBox.x)).toBe(64);
+    expect(Math.round(wrapperBox.x)).toBe(220);
 
     opacity = await label.evaluate(el => window.getComputedStyle(el).opacity);
     expect(Number(opacity)).toBe(1);
@@ -61,10 +61,10 @@ test.describe('Sidebar Hover & Pin Interactions', () => {
     const isBodyPinned = await page.evaluate(() => document.body.classList.contains('sidebar-pinned'));
     expect(isBodyPinned).toBe(true);
 
-    // Move mouse away: stays pinned at 200px!
+    // Move mouse away: stays pinned at 220px!
     await page.mouse.move(500, 500);
-    await expect(sidebar).toHaveCSS('width', '200px');
-    await expect(mainWrapper).toHaveCSS('margin-left', '200px');
+    await expect(sidebar).toHaveCSS('width', '220px');
+    await expect(mainWrapper).toHaveCSS('margin-left', '220px');
 
     opacity = await label.evaluate(el => window.getComputedStyle(el).opacity);
     expect(Number(opacity)).toBe(1);

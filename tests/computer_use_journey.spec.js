@@ -74,7 +74,7 @@ test.describe('End-to-End User Journeys (Computer Use Testing)', () => {
       Flashcards.avaliar(3);
       if (typeof Conquistas !== 'undefined' && Conquistas.fecharModal) Conquistas.fecharModal();
     });
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(800);
 
     // Close achievement modal if active
     const modal1 = page.locator('#conquista-modal.ativo');
@@ -115,7 +115,7 @@ test.describe('End-to-End User Journeys (Computer Use Testing)', () => {
       Flashcards.avaliar(3);
       if (typeof Conquistas !== 'undefined' && Conquistas.fecharModal) Conquistas.fecharModal();
     });
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(800);
 
     const modal2 = page.locator('#conquista-modal.ativo');
     if (await modal2.count() > 0) {
@@ -353,7 +353,7 @@ test.describe('End-to-End User Journeys (Computer Use Testing)', () => {
     await page.evaluate(() => App.navegar('vocab'));
     const vocabDrawer = page.locator('#vocab-filtros-drawer');
     if (await vocabDrawer.evaluate(el => el.classList.contains('recolhido'))) {
-      await page.click('#vocab-filtros-toggle-btn');
+      await page.click('#vocab-btn-toggle-filtros');
       await page.waitForTimeout(300);
     }
     await page.waitForSelector('#vocab-origem-pills');

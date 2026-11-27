@@ -130,8 +130,9 @@ const Progressao = {
     const p = App.estado.progresso;
     if (!p) return;
 
-    // Track daily XP (reset if new day)
-    const hoje = new Date().toISOString().slice(0, 10);
+    // Track daily XP (reset if new day in local timezone)
+    const _now = new Date();
+    const hoje = new Date(_now.getTime() - _now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     if (p.data_xp_hoje !== hoje) {
       p.xp_hoje = 0;
       p.data_xp_hoje = hoje;
