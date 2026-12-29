@@ -206,13 +206,14 @@
     /* ── Telas pequenas / Mobile estreito (até 640px) ── */
     @media (max-width: 640px) {
       .app-header {
-        padding: calc(0.45rem + var(--safe-top)) 0.75rem 0.4rem;
+        padding: calc(0.28rem + var(--safe-top)) 0.65rem 0.24rem;
       }
       .app-logo {
         font-size: 0.85rem;
       }
       .logo-txt-full {
-        display: none;
+        display: inline;
+        font-size: 0.82rem;
       }
       .stats-bar {
         flex-direction: column;
@@ -2765,10 +2766,10 @@
       filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
     }
     .onb-card h3 {
-      font-family: 'Cinzel', serif;
+      font-family: var(--fonte-titulo);
       font-size: 1.6rem;
       text-align: center;
-      color: var(--cor-toscano);
+      color: #FAF7F2;
       margin-bottom: 1rem;
       text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }

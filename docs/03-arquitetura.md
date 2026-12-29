@@ -1,0 +1,57 @@
+# Arquitetura — English Autêntico PWA (Evolução v2 / Etapa `v2-E1`)
+
+## 1. Diagrama de Componentes e Fronteiras de Confiança
+
+```mermaid
+flowchart TD
+  subgraph Client["Dispositivo do Usuário (100% Offline-First / Vanilla JS)"]
+    UI["index.html + CSS Tokens (css/variables.css: Inter + Lora)"]
+    Nav["js/app/navigation.js (Rotas + Mobile Explore Hub)"]
+    State["js/app/state.js (localStorage + IndexedDB)"]
+    I18n["js/i18n.js + data/locales/{pt-BR,en-US}.json"]
+    Data["data/*.json (76 Templos, 90 Lições, 415 Phrasal, etc.)"]
+    Modules["Módulos (Templos, Flashcards, Quiz, Grammar, Phrasal, Stories, Pronunciation, Profile, Notificações)"]
+    SW["sw.js (CacheFirst + NetworkFirst data/*.json)"]
+    San["js/sanitize.js (Escape HTML / XSS Guard)"]
+  end
+
+  subgraph External["Fronteiras Externas (Opcionais)"]
+    Fonts["Google Fonts (Inter + Lora)"]
+    Driver["CDN driver.js (Tour opcional)"]
+    Translate["APIs de tradução sob demanda (Stories)"]
+  end
+
+  UI --> Nav --> Modules
+  Modules --> State
+  Modules --> I18n
+  Modules --> San
+  SW --> Data
+  SW --> UI
+  UI -. "Opcional (stale-while-revalidate)" .-> Fonts
+  UI -. "Opcional" .-> Driver
+  Modules -. "Sob clique do usuário" .-> Translate
+```
+
+## 2. Tabela das 5 Fronteiras — Etapa `v2-E1`
+
+| Operação / Mudança | **Leitura** | **Tempo** | **Estado** | **Módulo** | **Ciclo** |
+|---|---|---|---|---|---|
+| **Navegação + Hub `Explorar` (`#mobile-explore-sheet`)** | Lê `hash`, `data-section` e `sectionMap` (normalizando aliases PT/EN/IT) | Síncrono; fecha overlays antes de ativar `.section.active`; listener único `Escape` | Atualiza `estado.secaoAtiva`, `ultima_secao` e `history.replaceState` sem perda de progresso | `js/app/navigation.js` expõe `navegar`, `toggleExploreHub`, `fecharExploreHub` | Compatível com todas as abas e eventos existentes |
+| **Templo 36 (`data/temple-36.json`) & Contagem Única** | Valida schema JSON idêntico a `temple-35.json` (`id`, `ingles`, `portugues`, `exemplo`, `exemplo_pt`, `audio_ipa`) | Fetch paralelo já existente em `AppBootstrap.carregarDados()` | Migração aditiva: apenas popula array antes vazio (`[] → 20 palavras`) e reduz `TEMPLO_NIVEL_MINIMO[36]` (`99 → 7`) | `js/app/templos.js` + `js/app/xp.js` + `js/profile.js` leem `App.TEMPLO_NIVEL_MINIMO` | Nenhum save existente é quebrado |
+| **Tokens CSS (`Inter` + `Lora`, Dark Mode único)** | Apenas CSS estático (`css/variables.css`) | `display=swap` em Google Fonts; zero JS bloqueante | Remove sobrescrita antiga de `body.dark-mode` em `css/english.css` | `css/variables.css` é fonte única de tema | Compatível com `ThemeStudio` e `tests/ux_ergonomics.test.js` |
+| **Localização PT/EN (`profile`, `notificacoes`, `pronunciation`, `i18n`, `locales`)** | Lê `I18n.idioma` (`'pt' \| 'en'`) com fallback seguro | Reativo ao evento `i18n:changed` e renderização da seção | Sem mudança de schema em `localStorage` | Cada módulo localiza seus próprios rótulos fixos | Sem impacto em chaves antigas |
+| **Service Worker `english-v1144`** | Lista `STATIC` espelhada com `index.html` | `install` / `activate` limpa caches anteriores | Cache bump aditivo | `sw.js` | Validado por `tests/pwa_integrity.test.js` |
+
+## 3. Slots de Extensão Abertos para `v2-E2`
+- **`#today-hero-slot`** *(previsto em `v2-E2`)*: topo de `#sec-temples` reservado para Hero Editorial `"Hoje"` e botão `"Dia Corrido (2 min)"`.
+- **Aliases `hoje` e `toggleExploreHub()` em `AppNavigation`** *(previsto em `v2-E2`)*: permitem ligar a nova tela inicial e menus adaptativos por lente (`P1`/`P2`/`P3`).
+- **`estado.progresso`** *(previsto em `v2-E2`)*: preparado para receber campos aditivos (`perfil_lente`, `meta_minutos`, `ancora_habito`, `streak_shields`).
+
+## 4. Task List Atômica (`v2-E1` — ordem de dependência)
+1. **[T1]** Popular `data/temple-36.json` (20 palavras B2) + corrigir `TEMPLO_NIVEL_MINIMO[36] = 7`, interpolação `{a}/{b}` em `js/app/templos.js` e `/ 50` dinâmico em `js/profile.js`.
+2. **[T2]** WCAG 2.2 AA & Tipografia em `index.html`, `css/variables.css`, `css/english.css`, `css/header.css` e `css/components.css` (remover `user-scalable=no`, consolidar `Inter` + `Lora`, remover sobrescrita dark mode em `english.css`, corrigir contraste `.onb-card h3`, remover textos italianos residuais em HTML e `ia-box-livro`).
+3. **[T3]** Coerência PT/EN e bugs em `js/profile.js`, `js/i18n.js`, `data/locales/pt-BR.json`, `data/locales/en-US.json`, `js/notificacoes.js` e `js/pronunciation.js`.
+4. **[T4]** Rotas PT/correção do botão `Perfil`, bottom-nav mobile de 5 abas + `#mobile-explore-sheet` em `js/app/navigation.js`, `index.html`, `css/english.css`, `css/header.css`.
+5. **[T5]** Bump `sw.js` para `english-v1144` + testes `tests/v2_e1_sanitation.test.js` e `tests/v2_e1_visual_overlap.spec.js`.
+6. **[T6]** Verificação independente (`/check`): `node --check`, `npm test`, `npm run test:e2e`, security scan e registro em `docs/04-registro-pdca.md`.
+7. **[T7]** Fechamento (`/act`): `graphify update .`, commit convencional e tag anotada `v2-e1-fechada`.

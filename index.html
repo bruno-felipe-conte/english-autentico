@@ -4,21 +4,21 @@
   <meta charset="UTF-8">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#003E8A">
   <meta name="description" content="Learn American English with authenticity — Flashcards, Stories & Songs">
   <title>English Autentico</title>
-  <link rel="stylesheet" href="css/variables.css?v=1125">
-  <link rel="stylesheet" href="css/header.css?v=1125">
+  <link rel="stylesheet" href="css/variables.css?v=1144">
+  <link rel="stylesheet" href="css/header.css?v=1144">
   <link rel="stylesheet" href="css/modals.css?v=1125">
   <link rel="stylesheet" href="css/flashcard.css?v=1125">
   <link rel="stylesheet" href="css/quiz.css?v=1125">
   <link rel="stylesheet" href="css/vocab.css?v=1125">
   <link rel="stylesheet" href="css/stories.css?v=1125">
-  <link rel="stylesheet" href="css/english.css?v=1125">
+  <link rel="stylesheet" href="css/english.css?v=1144">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css"/>
   <link rel="manifest" href="manifest.webmanifest">
   <!-- Favicon & App Icons -->
@@ -29,7 +29,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="English">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://translate.googleapis.com https://api.mymemory.translated.net; img-src 'self' data:; base-uri 'self'; form-action 'self';">
-  <link rel="stylesheet" href="css/components.css?v=1138">
+  <link rel="stylesheet" href="css/components.css?v=1144">
   <link rel="stylesheet" href="css/phrasal_verbs.css?v=1129">
   <link rel="stylesheet" href="css/theme_studio.css?v=1139">
 </head>
@@ -73,13 +73,13 @@
 
       <div class="header-right stats-bar" id="stats-bar">
         <div class="stats-primary-row">
-          <span class="stat-item" id="stat-nivel" title="Nível atual">Level 1</span>
-          <span class="stat-item" id="stat-xp" title="Experiência acumulada">XP: 0/500</span>
+          <span class="stat-item" id="stat-nivel" title="Nível atual">Nível 1</span>
+          <span class="stat-item" id="stat-xp" title="Experiência acumulada">XP: 0/300</span>
           <span class="stat-item" id="stat-streak" title="Ofensiva diária">🔥 0 dias</span>
         </div>
         <div class="stats-secondary-row">
-          <span class="stat-item secondary" id="stat-templi" title="Templos desbloqueados">Temples: 1/51</span>
-          <span class="stat-item secondary" id="stat-parole" title="Palavras aprendidas">Words: 0</span>
+          <span class="stat-item secondary" id="stat-templi" title="Templos desbloqueados">Templos: 1/76</span>
+          <span class="stat-item secondary" id="stat-parole" title="Palavras aprendidas">Palavras: —</span>
         </div>
       </div>
     </div>
@@ -108,16 +108,16 @@
     </button>
 
     <nav class="nav-tabs" aria-label="Navegação Principal">
-      <button class="nav-tab ativa" data-section="temples" onclick="App.navegar('temples')" title="Temples"><span class="nav-tab-icon">🏛️</span><span class="nav-tab-label" data-i18n="top_nav_templi">Templi</span></button>
-      <button class="nav-tab" data-section="dialogues" onclick="App.navegar('dialogues')" title="Dialogues"><span class="nav-tab-icon">💬</span><span class="nav-tab-label" data-i18n="top_nav_dialoghi">Dialoghi</span></button>
-      <button class="nav-tab" data-section="songs" onclick="App.navegar('songs')" title="Songs"><span class="nav-tab-icon">🎵</span><span class="nav-tab-label" data-i18n="top_nav_canzoni">Canzoni</span></button>
-      <button class="nav-tab" data-section="pronunciation" onclick="App.navegar('pronunciation')" title="Pronunciation"><span class="nav-tab-icon">🗣️</span><span class="nav-tab-label" data-i18n="top_nav_imitazione">Imitazione</span></button>
-      <button class="nav-tab" data-section="flashcards" onclick="App.navegar('flashcards')" title="Flashcards"><span class="nav-tab-icon">🃏</span><span class="nav-tab-label" data-i18n="top_nav_flashcard">Flashcard</span></button>
+      <button class="nav-tab ativa" data-section="temples" onclick="App.navegar('temples')" title="Templos"><span class="nav-tab-icon">🏛️</span><span class="nav-tab-label" data-i18n="top_nav_templi">Templos</span></button>
+      <button class="nav-tab" data-section="dialogues" onclick="App.navegar('dialogues')" title="Diálogos"><span class="nav-tab-icon">💬</span><span class="nav-tab-label" data-i18n="top_nav_dialoghi">Diálogos</span></button>
+      <button class="nav-tab" data-section="songs" onclick="App.navegar('songs')" title="Músicas"><span class="nav-tab-icon">🎵</span><span class="nav-tab-label" data-i18n="top_nav_canzoni">Músicas</span></button>
+      <button class="nav-tab" data-section="pronunciation" onclick="App.navegar('pronunciation')" title="Pronúncia"><span class="nav-tab-icon">🗣️</span><span class="nav-tab-label" data-i18n="top_nav_imitazione">Pronúncia</span></button>
+      <button class="nav-tab" data-section="flashcards" onclick="App.navegar('flashcards')" title="Flashcards"><span class="nav-tab-icon">🃏</span><span class="nav-tab-label" data-i18n="top_nav_flashcard">Flashcards</span></button>
       <button class="nav-tab" data-section="quiz" onclick="App.navegar('quiz')" title="Quiz"><span class="nav-tab-icon">❓</span><span class="nav-tab-label" data-i18n="top_nav_quiz">Quiz</span></button>
-      <button class="nav-tab" data-section="vocab" onclick="App.navegar('vocab')" title="Vocabulary"><span class="nav-tab-icon">📖</span><span class="nav-tab-label" data-i18n="top_nav_vocabolario">Vocabolario</span></button>
-      <button class="nav-tab" data-section="grammar" onclick="App.navegar('grammar')" title="Grammar"><span class="nav-tab-icon">📚</span><span class="nav-tab-label" data-i18n="top_nav_grammatica">Grammatica</span></button>
+      <button class="nav-tab" data-section="vocab" onclick="App.navegar('vocab')" title="Vocabulário"><span class="nav-tab-icon">📖</span><span class="nav-tab-label" data-i18n="top_nav_vocabolario">Vocabulário</span></button>
+      <button class="nav-tab" data-section="grammar" onclick="App.navegar('grammar')" title="Gramática"><span class="nav-tab-icon">📚</span><span class="nav-tab-label" data-i18n="top_nav_grammatica">Gramática</span></button>
       <button class="nav-tab" data-section="phrasal" onclick="App.navegar('phrasal')" title="Phrasal Verbs"><span class="nav-tab-icon">🧩</span><span class="nav-tab-label">Phrasal Verbs</span></button>
-      <button class="nav-tab" data-section="stories" onclick="App.navegar('stories')" title="Stories"><span class="nav-tab-icon">📜</span><span class="nav-tab-label" data-i18n="top_nav_storie">Storie</span></button>
+      <button class="nav-tab" data-section="stories" onclick="App.navegar('stories')" title="Leituras"><span class="nav-tab-icon">📜</span><span class="nav-tab-label" data-i18n="top_nav_storie">Leituras</span></button>
     </nav>
   </aside>
 
@@ -148,8 +148,9 @@
 
     <main class="app-container">
 
-    <!-- SECTION: Templi -->
+    <!-- SECTION: Temples -->
     <section id="sec-temples" class="section active">
+      <div id="today-hero-slot"></div>
       <div id="continuar-container"></div>
       <div id="meta-prazo-container"></div>
 
@@ -595,7 +596,7 @@
         <div class="onb-slide">
           <div class="onb-emoji">🚀</div>
           <h3 data-i18n="ob_como_comecar">Por onde começar?</h3>
-          <p data-i18n="ob_como_comecar_sub">É muito fácil começar sua jornada:</p>
+          <p data-i18n="ob_como_comecar_sub">Em poucos passos você já está praticando:</p>
           <ol class="onb-steps-list" id="onb-steps-list">
             <li id="onb-li1">Acesse a aba <strong>TEMPLOS</strong></li>
             <li id="onb-li2">Escolha o <strong>1º Templo (New York - The Foundations)</strong></li>
@@ -620,18 +621,36 @@
     </div>
   </div>
 
-  <!-- Bottom navigation for mobile -->
+  <!-- Bottom navigation for mobile (5 thumb-zone tabs) -->
   <nav class="bottom-nav" id="bottom-nav" aria-label="Navegação Rápida Inferior">
-    <button class="nav-tab-btn ativa" data-section="temples" onclick="App.navegar('temples')" data-i18n="nav_inicio">🏛️<span>Início</span></button>
-    <button class="nav-tab-btn" data-section="dialogues" onclick="App.navegar('dialogues')" data-i18n="nav_dialogos">💬<span>Diálogos</span></button>
-    <button class="nav-tab-btn" data-section="songs" onclick="App.navegar('songs')" data-i18n="nav_canzoni">🎵<span>Músicas</span></button>
-    <button class="nav-tab-btn" data-section="pronunciation" onclick="App.navegar('pronunciation')" data-i18n="nav_imitacao">🗣️<span>Pronúncia</span></button>
-    <button class="nav-tab-btn" data-section="flashcards" onclick="App.navegar('flashcards')" data-i18n="nav_flashcard">🃏<span>Flashcard</span></button>
-    <button class="nav-tab-btn" data-section="quiz" onclick="App.navegar('quiz')" data-i18n="nav_quiz">❓<span>Quiz</span></button>
-    <button class="nav-tab-btn" data-section="vocab" onclick="App.navegar('vocab')" data-i18n="nav_vocab">📖<span>Vocab</span></button>
-    <button class="nav-tab-btn" data-section="grammar" onclick="App.navegar('grammar')" data-i18n="nav_gramatica">📚<span>Gramática</span></button>
-    <button class="nav-tab-btn" data-section="stories" onclick="App.navegar('stories')" data-i18n="nav_storie">📜<span>Histórias</span></button>
+    <button class="nav-tab-btn ativa" data-section="temples" onclick="App.navegar('temples')" aria-label="Início"><span class="bn-ico" aria-hidden="true">🏛️</span><span class="bn-lbl" data-i18n="nav_inicio">Início</span></button>
+    <button class="nav-tab-btn" data-section="flashcards" onclick="App.navegar('flashcards')" aria-label="Revisar"><span class="bn-ico" aria-hidden="true">🃏</span><span class="bn-lbl">Revisar</span></button>
+    <button class="nav-tab-btn" data-section="pronunciation" onclick="App.navegar('pronunciation')" aria-label="Praticar"><span class="bn-ico" aria-hidden="true">🗣️</span><span class="bn-lbl">Praticar</span></button>
+    <button class="nav-tab-btn" data-section="explore" onclick="App.toggleExploreHub()" aria-label="Explorar módulos" aria-controls="mobile-explore-sheet" aria-expanded="false"><span class="bn-ico" aria-hidden="true">🧭</span><span class="bn-lbl">Explorar</span></button>
+    <button class="nav-tab-btn" data-section="profile" onclick="App.navegar('profile')" aria-label="Perfil"><span class="bn-ico" aria-hidden="true">👤</span><span class="bn-lbl">Perfil</span></button>
   </nav>
+
+  <!-- Hub Explorar Mobile (todos os 10 módulos incluindo Phrasal Verbs) -->
+  <div id="mobile-explore-sheet" class="mobile-explore-sheet" role="dialog" aria-modal="true" aria-label="Explorar módulos" aria-hidden="true" onclick="if(event.target===this)App.fecharExploreHub()">
+    <div class="explore-sheet-panel">
+      <div class="explore-sheet-header">
+        <h3>Explorar Módulos</h3>
+        <button type="button" class="explore-sheet-close" onclick="App.fecharExploreHub()" aria-label="Fechar menu Explorar">×</button>
+      </div>
+      <div class="explore-sheet-grid">
+        <button type="button" class="explore-sheet-item" onclick="App.navegar('temples')"><span class="esi-ico">🏛️</span><span class="esi-lbl">Templos</span></button>
+        <button type="button" class="explore-sheet-item" onclick="App.navegar('phrasal')"><span class="esi-ico">🧩</span><span class="esi-lbl">Phrasal Verbs</span></button>
+        <button type="button" class="explore-sheet-item" onclick="App.navegar('grammar')"><span class="esi-ico">📚</span><span class="esi-lbl">Gramática</span></button>
+        <button type="button" class="explore-sheet-item" onclick="App.navegar('stories')"><span class="esi-ico">📜</span><span class="esi-lbl">Leituras</span></button>
+        <button type="button" class="explore-sheet-item" onclick="App.navegar('dialogues')"><span class="esi-ico">💬</span><span class="esi-lbl">Diálogos</span></button>
+        <button type="button" class="explore-sheet-item" onclick="App.navegar('songs')"><span class="esi-ico">🎵</span><span class="esi-lbl">Músicas</span></button>
+        <button type="button" class="explore-sheet-item" onclick="App.navegar('flashcards')"><span class="esi-ico">🃏</span><span class="esi-lbl">Flashcards</span></button>
+        <button type="button" class="explore-sheet-item" onclick="App.navegar('quiz')"><span class="esi-ico">❓</span><span class="esi-lbl">Quiz</span></button>
+        <button type="button" class="explore-sheet-item" onclick="App.navegar('vocab')"><span class="esi-ico">📖</span><span class="esi-lbl">Vocabulário</span></button>
+        <button type="button" class="explore-sheet-item" onclick="App.navegar('pronunciation')"><span class="esi-ico">🗣️</span><span class="esi-lbl">Pronúncia</span></button>
+      </div>
+    </div>
+  </div>
 
 
   <!-- Scripts (load order matters) -->
@@ -719,7 +738,7 @@
   </script>
   <div id="modal-meta-prazo" class="modal" style="display:none; position:fixed; inset:0; z-index:2200; background:rgba(0,0,0,0.75); align-items:center; justify-content:center; padding:1rem;">
     <div class="modal-conteudo" style="background:#fff; border-radius:18px; padding:2rem; max-width:400px; width:100%; text-align:center; box-shadow:0 12px 40px rgba(0,0,0,0.2);">
-      <h3 style="font-family:'Cinzel',serif;color:#003E8A;margin-bottom:1rem;font-size:1.3rem;" data-i18n="meta_minha">🎯 Minha Meta</h3>
+      <h3 style="font-family:var(--fonte-titulo);color:#003E8A;margin-bottom:1rem;font-size:1.3rem;" data-i18n="meta_minha">🎯 Minha Meta</h3>
       <label style="display:block;text-align:left;font-size:0.85rem;color:#666;margin-bottom:0.3rem;" data-i18n="meta_nivel">Quero atingir o nível:</label>
       <select id="meta-nivel-alvo" style="width:100%;margin-bottom:1rem;padding:0.6rem;border:2px solid #ddd;border-radius:8px;font-family:inherit;color:#333;background:#fff;">
         <option value="5" data-i18n="nivel_5">Nível 5 — Principiante (A1)</option>
@@ -775,11 +794,11 @@
 
       <!-- Conteúdo da Aba 2: Livro / Texto Livre -->
       <div id="ia-box-livro" style="display:none">
-        <p class="ia-step-label" style="margin-bottom:0.6rem">Cole livros inteiros, contos ou capítulos em italiano. O sistema diagramará automaticamente em páginas de livro clássico sem rolagem com tradução sob demanda!</p>
+        <p class="ia-step-label" style="margin-bottom:0.6rem">Cole livros inteiros, contos ou capítulos em inglês. O sistema diagramará automaticamente em páginas de livro clássico sem rolagem com tradução sob demanda!</p>
         
         <div style="display:flex;gap:0.5rem;margin-bottom:0.6rem;flex-wrap:wrap">
-          <input type="text" id="ia-livro-titulo" placeholder="Título do Livro (ex: Le Avventure di Pinocchio)" style="flex:2;min-width:180px;padding:0.45rem 0.65rem;border-radius:6px;border:1px solid rgba(212,168,67,0.3);background:var(--cor-marmore,#faf6ee);color:var(--cor-inchiostro,#2C2418)">
-          <input type="text" id="ia-livro-autor" placeholder="Autor (ex: Carlo Collodi)" style="flex:1;min-width:130px;padding:0.45rem 0.65rem;border-radius:6px;border:1px solid rgba(212,168,67,0.3);background:var(--cor-marmore,#faf6ee);color:var(--cor-inchiostro,#2C2418)">
+          <input type="text" id="ia-livro-titulo" placeholder="Título do Livro (ex: The Great Gatsby)" style="flex:2;min-width:180px;padding:0.45rem 0.65rem;border-radius:6px;border:1px solid rgba(212,168,67,0.3);background:var(--cor-marmore,#faf6ee);color:var(--cor-inchiostro,#2C2418)">
+          <input type="text" id="ia-livro-autor" placeholder="Autor (ex: F. Scott Fitzgerald)" style="flex:1;min-width:130px;padding:0.45rem 0.65rem;border-radius:6px;border:1px solid rgba(212,168,67,0.3);background:var(--cor-marmore,#faf6ee);color:var(--cor-inchiostro,#2C2418)">
           <select id="ia-livro-nivel" style="padding:0.45rem 0.65rem;border-radius:6px;border:1px solid rgba(212,168,67,0.3);background:var(--cor-marmore,#faf6ee);color:var(--cor-inchiostro,#2C2418)">
             <option value="A1">Nível A1</option>
             <option value="A2">Nível A2</option>
@@ -790,7 +809,7 @@
           </select>
         </div>
 
-        <textarea id="ia-livro-texto" class="ia-paste-area" style="min-height:160px;height:180px" placeholder="Cole aqui o texto em italiano do livro ou dos capítulos (quebras de linha separam parágrafos; 'Capitolo 1', 'Capitolo 2' etc. criam novos capítulos automaticamente)..."></textarea>
+        <textarea id="ia-livro-texto" class="ia-paste-area" style="min-height:160px;height:180px" placeholder="Cole aqui o texto em inglês do livro ou dos capítulos (quebras de linha separam parágrafos; 'Chapter 1', 'Chapter 2' etc. criam novos capítulos automaticamente)..."></textarea>
 
         <div class="ia-actions" style="margin-top:1rem">
           <button class="btn-secondario" onclick="IAImport.fechar()">Cancelar</button>

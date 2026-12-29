@@ -185,7 +185,7 @@ const AppTemplos = {
 
   TEMPLO_NIVEL_MINIMO: {
     1:1,  2:2,  3:4,  4:6,  5:8,  6:10, 7:13, 8:15, 9:17, 10:20,
-    36:99, // T36 desativado
+    36:7, // T36 geografia/fronteiras (B2)
     11:2, 12:2, 13:2, 14:2, 15:2, 17:2, 18:2, 19:2,
     22:2, 23:2, 25:2, 28:2, 33:2, 34:2,
     16:4, 20:4, 21:4, 24:4, 29:4, 32:4, 35:4,
@@ -429,9 +429,12 @@ const AppTemplos = {
       card.className = `temple-card templo-card${desbloqueado ? ' desbloqueado' : ' bloqueado'}${concluido ? ' concluido' : ''}`;
 
       const badgeCompleto = concluido ? `<span class="nivel-badge templo-concluido-badge">${I18n.t('templo_completo_badge')}</span>` : '';
-      const txtDominadas = I18n.t('templo_palavras_dom').includes('{dom}')
-        ? I18n.t('templo_palavras_dom').replace('{dom}', dominadas).replace('{tot}', totalPalavras)
-        : `${dominadas}/${totalPalavras} ${I18n.t('templo_palavras_dom')}`;
+      const rawDomTpl = I18n.t('templo_palavras_dom');
+      const txtDominadas = rawDomTpl.includes('{dom}')
+        ? rawDomTpl.replace('{dom}', dominadas).replace('{tot}', totalPalavras)
+        : rawDomTpl.includes('{a}')
+          ? rawDomTpl.replace('{a}', dominadas).replace('{b}', totalPalavras)
+          : `${dominadas}/${totalPalavras} ${rawDomTpl}`;
       const txtNum = `${I18n.idioma === 'en' ? 'Temple' : 'Templo'} ${i}`;
 
       const safeNome = typeof Sanitize !== 'undefined' ? Sanitize.escapeHtml(nome) : nome;

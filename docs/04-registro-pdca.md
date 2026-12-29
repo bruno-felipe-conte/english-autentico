@@ -44,3 +44,34 @@
 - **Impacto medido via Playwright:**
   - Alvos de toque `< 36px` no mobile (`390×844`) reduzidos de **22 → 14** (todos os 6 botões de ação do header e navegação do heatmap agora `>= 36×36px`).
   - Overflow horizontal: **0 px** em todos os viewports (`1920`, `1366`, `390`) e em todas as **10 seções**.
+
+---
+
+## Ciclo `/auto-process` — Evolução v2 (Início: 2026-12-29 15:12 -03:00)
+
+- **Modo:** `/auto-process` ativado pelo usuário (`siga recomendadas /auto-process`).
+- **Etapa inicial:** `v2-E1` (Fundação, Saneamento Crítico, WCAG 2.2 AA & Mobile-First Caminho A).
+- **Decisões fechadas:** `G2: c`, `C1: b`, `C2: a`, `C3: a`, `E1: a`, `G3: a`.
+- **Convenção de tags:** `v2-e1-fechada` .. `v2-e5-fechada` (preservando `e1-fechada` em `e24d8e5`).
+- **Portões de segurança ativos:** sem `git push`, sem deploy automático, sem comandos destrutivos.
+
+### Fechamento Etapa `v2-E1` (`/check` + `/act` → tag `v2-e1-fechada`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Sintaxe JS (`node --check js/**/*.js`) | ✅ | `ALL JS SYNTAX OK` (0 erros) |
+| Scan de segurança (`eval` / `new Function` / segredos) | ✅ | `CLEAN` |
+| Suíte unitária/integração (`npm test`) | ✅ | `216/216` + `10/10` (`vocab.test.js`) |
+| Paridade PWA (`tests/pwa_integrity.test.js`) | ✅ | `4/4` (`sw.js` `english-v1145`, `?v=1144`) |
+| Saneamento `v2-E1` (`tests/v2_e1_sanitation.test.js`) | ✅ | `9/9` |
+| Verificação visual/funcional ao vivo (`390×844` claro/escuro + `1280×800`) | ✅ | `13/13 PASS` via subagente browser (`0` console errors, `0` HTTP `>= 400`, `0` overflow, 5 botões `69.4×48px` sem overlap, Explore → Phrasal Verbs, `#stories` → Perfil, `#templos`, `/76`, zero `it-IT`/`{a}/{b}`/`🎧 🎧`, marca `"English Autentico"` visível com folga de `161.3px`) |
+| `npm run test:e2e` local (Playwright CLI) | ⚠️ | Bloqueio de ambiente WSL: `libnspr4.so` ausente (registrado como `B-11` em `docs/05-buracos.md`) |
+
+**5 Porquês (desvio `.logo-txt-full` oculto no mobile em `v2-E1`):**
+1. Por que a marca não apareceu no primeiro QA mobile? Porque `.logo-txt-full` ainda estava `display: none`.
+2. Por que `css/header.css` não prevaleceu? Porque `css/components.css:214` carregado depois também declarava `display: none`.
+3. Por que não refletiu após corrigir `components.css`? Porque o Service Worker servia `css/components.css?v=1138` do cache.
+4. Por que o cache não atualizou? Porque não havíamos incrementado o `?v=` e o `CACHE` após o segundo ajuste.
+5. **Ação corretiva:** bump conjunto (`sw.js` `english-v1145` + `?v=1144` nos CSS alterados) e revalidação ao vivo confirmando `PASS`.
+
+**Rollback:** tag anotada `v2-e1-fechada` (sem migrations destrutivas; `data/temple-36.json` aditivo).

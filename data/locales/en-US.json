@@ -1,5 +1,5 @@
 {
-  "nav_inicio": "Temples",
+  "nav_inicio": "Home",
   "nav_dialogos": "Dialogues",
   "nav_canzoni": "Songs",
   "nav_imitacao": "Listen & Repeat",
@@ -236,7 +236,8 @@
   "storie_vocab_titulo": "📚 Vocabulary ({n})",
   "storie_btn_via_ia": "🤖 via AI",
   "ob_descricao": "This app is designed to take you from zero to spoken English in a simple, natural and highly effective way. Each session lasts about 10 minutes.",
-  "ob_como_comecar": "It is very easy to start your journey:",
+  "ob_como_comecar": "Where to start?",
+  "ob_como_comecar_sub": "In just a few steps you are already practicing:",
   "ob_get_started": "Get Started! 🚀",
   "fc_novas": "new",
   "fc_revisao": "to review",

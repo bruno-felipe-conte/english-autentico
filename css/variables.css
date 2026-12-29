@@ -35,10 +35,10 @@
 
   --app-header-h:         70px;
 
-  /* ── Typography Tokens ── */
-  --fonte-titulo:   'Playfair Display', 'Cinzel', serif;
-  --fonte-italiano: 'Lora', 'EB Garamond', Georgia, serif;
-  --fonte-ingles:   'Lora', 'EB Garamond', Georgia, serif;
+  /* ── Typography Tokens (Par Editorial Consolidado: Lora + Inter) ── */
+  --fonte-titulo:   'Lora', Georgia, serif;
+  --fonte-italiano: 'Lora', Georgia, serif;
+  --fonte-ingles:   'Lora', Georgia, serif;
   --fonte-ui:       'Inter', system-ui, -apple-system, sans-serif;
 
   /* ── Spacing Tokens ── */
@@ -76,6 +76,13 @@ body.dark-mode {
   --cor-inchiostro-claro: #B8A99A;
   --cor-pietra:           #A8988B; /* Higher contrast tone on dark bg (>= 5.7:1) */
   --cor-pietra-texto:     #A8988B;
+  --cor-toscano:          #D4A030;
+  --cor-oliva:            #5E8053;
+  --cor-terracota:        #D06B3A;
+  --cor-verde-certo:      #4D8A5A;
+  --sombra-sm: 0 1px 3px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.25);
+  --sombra-md: 0 4px 12px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.30);
+  --sombra-lg: 0 8px 24px rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.35);
 }
 
 /* Button Contrast Hardening for WCAG 2.1 AA */

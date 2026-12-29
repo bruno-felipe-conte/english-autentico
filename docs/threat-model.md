@@ -1,0 +1,23 @@
+# Threat Model (STRIDE) — English Autêntico PWA
+
+**Última atualização:** 2026-12-29 (Etapa `v2-E1`)  
+**Arquitetura:** Client-side PWA 100% offline-first (zero backend próprio). Camada BYOK opcional prevista apenas em `v2-E5`.
+
+## 1. Análise STRIDE por Fronteira de Confiança
+
+| Fronteira | Ameaça STRIDE | Risco | Mitigação Atual / Planejada | Status |
+|---|---|---|---|---|
+| **DOM / Renderização (`innerHTML`)** | **T**ampering / **I**nformation Disclosure (XSS) | Médio | `js/sanitize.js` (`escapeHtml`), CSP restritiva em `index.html:31` (`default-src 'self'`, `base-uri 'self'`, `form-action 'self'`). Novos conteúdos de `#mobile-explore-sheet` são estáticos sem interpolação de entrada do usuário. | ✅ Mitigado |
+| **`IAImport` (JSON / texto livre colado)** | **T**ampering / **S**poofing (JSON malicioso / XSS stored) | Médio | Validação de schema + sanitização antes de salvar em `localStorage` e renderizar. | ✅ Existente |
+| **`localStorage` / IndexedDB** | **T**ampering / **D**enial of Service (`QuotaExceededError`) | Baixo | Guards `Number.isFinite` no FSRS (`js/flashcards.js`), fallback de `QuotaExceededError` em `js/app/state.js` (`e1-fechada`), `BackupReminder`. | ✅ Mitigado |
+| **Fontes & CDN (`driver.js`, Google Fonts)** | **T**ampering (Supply Chain) | Baixo | Reduzido de 6 para 2 famílias de fonte em `v2-E1`; SW aplica `stale-while-revalidate`. *(Avaliar SRI / self-host em `v2-E4` — registrado em `docs/05-buracos.md`.)* | 🟡 Monitorado |
+| **Notificações / Microfone (`SpeechRecognition`, `MediaRecorder`)** | **I**nformation Disclosure (Privacidade de voz) | Baixo | Áudio permanece 100% no dispositivo; permissão só solicitada sob clique explícito do usuário; `verifyContextoSeguro()` em `pronunciation.js`. | ✅ Mitigado |
+| **Futura Camada BYOK (`v2-E5`)** | **I**nformation Disclosure (Vazamento de API Key) | Alto (futuro) | Chave apenas em armazenamento local sob opt-in explícito, nunca enviada a servidor próprio, nunca em logs/commits, botão de apagar em 1 clique. | 📋 Planejado `v2-E5` |
+
+## 2. Checklist OWASP ASVS / MASVS (Recorte PWA Offline)
+- [x] Zero segredos/credenciais em código-fonte, datasets ou `sw.js`.
+- [x] CSP definida em `index.html` (`default-src 'self'`).
+- [x] Sem `eval()` / `new Function()` no código da aplicação.
+- [x] Dados pessoais e de progresso ficam estritamente no dispositivo (LGPD: minimização + controle total de exportação/exclusão em `#profile`).
+- [x] Permissões de navegador (microfone, notificações) solicitadas apenas após ação explícita.
+- [x] Zoom e acessibilidade respeitados (`user-scalable=no` removido em `v2-E1`).

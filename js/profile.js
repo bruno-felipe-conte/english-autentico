@@ -62,6 +62,15 @@ const Profile = {
     // ── Build HTML ─────────────────────────────────────────
     const currentSpeed = (p.audio_rate !== undefined) ? p.audio_rate : 0.85;
 
+    const isEn = typeof I18n !== 'undefined' && I18n.idioma === 'en';
+    const totalTemplos = (typeof App !== 'undefined' && App.TEMPLO_NIVEL_MINIMO)
+      ? Object.keys(App.TEMPLO_NIVEL_MINIMO).length
+      : 76;
+    const comEmoji = (emoji, texto) => {
+      const s = String(texto || '');
+      return s.startsWith(emoji) ? s : `${emoji} ${s}`;
+    };
+
     container.innerHTML = `
       <!-- Stats grid -->
       <div class="profile-grid profilo-grid">
@@ -76,7 +85,7 @@ const Profile = {
           ${this._row(I18n.t('prof_palavras_dom'), `${totalDominadas}`)}
           ${this._row(I18n.t('prof_palavras_dif'), totalDificeis > 0 ? `<span style="color:#C0392B">⚠️ ${totalDificeis}</span>` : '0')}
           ${this._row(I18n.t('prof_tempo_est'), `${tempoEstimadoMin} min`)}
-          ${this._row(I18n.t('prof_templos_desb'), `${(p.templos_desbloqueados||[]).length} / 50`)}
+          ${this._row(I18n.t('prof_templos_desb'), `${(p.templos_desbloqueados||[]).length} / ${totalTemplos}`)}
           ${this._row(I18n.t('prof_acc_quiz'), quizAcuracia)}
         </div>
 
@@ -92,17 +101,19 @@ const Profile = {
 
         <!-- English Audio & Voice Settings -->
         <div class="profile-card profilo-card">
-          <div class="profile-card-title profilo-card-titulo">🎧 ${I18n.t('prof_velocidade_audio') || 'Audio & Voice Settings'}</div>
+          <div class="profile-card-title profilo-card-titulo">${comEmoji('🎧', I18n.t('prof_velocidade_audio') || (isEn ? 'Audio & Voice Settings' : 'Áudio e Voz'))}</div>
           
           <div style="margin-bottom: 1rem;">
             <label style="font-size: 0.85rem; font-weight: 700; color: var(--cor-inchiostro); display: block; margin-bottom: 0.35rem;">
-              🗣️ English Voice (Synthesizer)
+              ${isEn ? '🗣️ English Voice (Synthesizer)' : '🗣️ Voz em Inglês (Sintetizador)'}
             </label>
             <select id="select-english-voice" onchange="Profile.savePreferredVoice(this.value)" style="width: 100%; padding: 0.55rem 0.8rem; border-radius: 8px; border: 1.5px solid #dcd3c5; font-family: inherit; font-size: 0.9rem; background: var(--cor-pergamena, #fbf7ee); color: var(--cor-inchiostro);">
-              ${Profile.renderVoiceOptions ? Profile.renderVoiceOptions() : '<option value="">System Default</option>'}
+              ${Profile.renderVoiceOptions ? Profile.renderVoiceOptions() : `<option value="">${isEn ? 'System Default' : 'Padrão do Sistema'}</option>`}
             </select>
             <div style="font-size: 0.75rem; color: #7f6e5d; margin-top: 0.3rem;">
-              ✨ <em>Natural/Online/Neural</em> voices provide authentic human pronunciation.
+              ${isEn
+                ? '✨ <em>Natural/Online/Neural</em> voices provide authentic human pronunciation.'
+                : '✨ Vozes <em>Natural/Online/Neural</em> oferecem pronúncia humana autêntica.'}
             </div>
 
             <!-- Banner Voz Neural Offline WebAssembly -->
@@ -145,13 +156,13 @@ const Profile = {
           <div style="text-align:center; margin-top:5px; font-weight:bold; color: #1A365D;" id="audio-speed-display">${currentSpeed}x</div>
           
           <button class="btn-secondario" onclick="App.speak('Hello! This is a test of the English voice.')" style="margin-top:12px; width:100%;">
-            🔊 ${I18n.t('prof_testar_audio') || 'Test Audio'}
+            ${comEmoji('🔊', I18n.t('prof_testar_audio') || (isEn ? 'Test Audio' : 'Testar Áudio'))}
           </button>
         </div>
 
         <!-- O Espelho / Diagnóstico de Vocabulário -->
         <div class="profile-card profilo-card" id="profilo-card-espelho">
-          <div class="profile-card-title profilo-card-titulo">🔬 The Mirror • English CEFR & Real Vocabulary</div>
+          <div class="profile-card-title profilo-card-titulo">${isEn ? '🔬 The Mirror • English CEFR & Real Vocabulary' : '🔬 O Espelho • Nível CEFR e Vocabulário Real'}</div>
           ${(() => {
             const diag = (typeof App !== 'undefined' && App.estado?.progresso?.vocab_diagnostico);
             if (diag && diag.confiavel && diag.estimativa_passiva) {
@@ -162,24 +173,28 @@ const Profile = {
                   </div>
                   <div>
                     <div style="font-weight:700;font-size:1.05rem;color:var(--cor-inchiostro, #2C1810);">
-                      ${diag.estimativa_passiva.toLocaleString()} words recognized
+                      ${diag.estimativa_passiva.toLocaleString()} ${isEn ? 'words recognized' : 'palavras reconhecidas'}
                     </div>
-                    <div style="font-size:0.82rem;color:#666;margin-top:2px;">
-                      Active production: ~${diag.estimativa_ativa.toLocaleString()} lemmata • ${Math.round((diag.estimativa_passiva / 3000) * 100)}% of autonomy (Laufer 95%)
+                    <div style="font-size:0.82rem;color:var(--cor-pietra, #5C4D3E);margin-top:2px;">
+                      ${isEn
+                        ? `Active production: ~${diag.estimativa_ativa.toLocaleString()} lemmata • ${Math.round((diag.estimativa_passiva / 3000) * 100)}% of autonomy (Laufer 95%)`
+                        : `Produção ativa: ~${diag.estimativa_ativa.toLocaleString()} palavras • ${Math.round((diag.estimativa_passiva / 3000) * 100)}% de autonomia`}
                     </div>
                   </div>
                 </div>
                 <button type="button" class="btn-secondario" style="width:100%;font-size:0.85rem;margin-top:0.5rem;" onclick="VocabDiagnostic.iniciar()">
-                  🔄 Retake Vocabulary Diagnostic (&lt; 3 min)
+                  ${isEn ? '🔄 Retake Vocabulary Diagnostic (&lt; 3 min)' : '🔄 Refazer Diagnóstico (&lt; 3 min)'}
                 </button>
               `;
             } else {
               return `
-                <p style="font-size:0.85rem;color:#666;margin:0.5rem 0 0.75rem 0;line-height:1.5;">
-                  You haven't measured your objective vocabulary gap yet. Take the 3-minute adaptive test to discover your CEFR level (A1→C2) and distance to autonomous fluency!
+                <p style="font-size:0.85rem;color:var(--cor-pietra, #5C4D3E);margin:0.5rem 0 0.75rem 0;line-height:1.5;">
+                  ${isEn
+                    ? "You haven't measured your objective vocabulary gap yet. Take the 3-minute adaptive test to discover your CEFR level (A1→C2) and distance to autonomous fluency!"
+                    : 'Você ainda não mediu seu nível de vocabulário. Faça o teste rápido de 3 minutos para descobrir seu nível CEFR (A1→C2) e quanto falta para ler com autonomia!'}
                 </p>
                 <button type="button" class="btn-primario" style="width:100%;font-size:0.88rem;" onclick="VocabDiagnostic.iniciar()">
-                  ⚡ Quick Diagnostic (&lt; 3 min)
+                  ${isEn ? '⚡ Quick Diagnostic (&lt; 3 min)' : '⚡ Diagnóstico Rápido (&lt; 3 min)'}
                 </button>
               `;
             }
@@ -323,9 +338,10 @@ const Profile = {
       return autoOpcao + '<option value="">Padrão do Sistema</option>';
     }
 
+    const isEn = typeof I18n !== 'undefined' && I18n.idioma === 'en';
     const vozes = VoiceEngine.getBestEnglishVoices();
     if (!vozes.length) {
-      return autoOpcao + '<option value="">Padrão do Navegador (it-IT)</option>';
+      return autoOpcao + `<option value="">${isEn ? 'Browser Default (en-US)' : 'Padrão do Navegador (en-US)'}</option>`;
     }
 
     const opcoesNativas = vozes.map(v => {

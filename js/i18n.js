@@ -1819,8 +1819,8 @@ const I18n = {
     "en": "Listen & Repeat"
   },
   "nav_inicio": {
-    "pt": "Templos",
-    "en": "Temples"
+    "pt": "Início",
+    "en": "Home"
   },
   "nav_quiz": {
     "pt": "Quiz",
@@ -2035,8 +2035,12 @@ const I18n = {
     "en": "All temples unlocked! 🎉"
   },
   "ob_como_comecar": {
-    "pt": "É muito fácil começar sua jornada:",
-    "en": "It is very easy to start your journey:"
+    "pt": "Por onde começar?",
+    "en": "Where to start?"
+  },
+  "ob_como_comecar_sub": {
+    "pt": "Em poucos passos você já está praticando:",
+    "en": "In just a few steps you are already practicing:"
   },
   "ob_descricao": {
     "pt": "Este aplicativo foi projetado para levar você do zero ao inglês falado de forma simples, natural e altamente eficaz. Cada sessão dura cerca de 10 minutos.",
@@ -2335,7 +2339,7 @@ const I18n = {
     "en": "Test Voice"
   },
   "prof_tot_sessoes": {
-    "pt": "Total de sessoes",
+    "pt": "Total de sessões",
     "en": "Total Sessions"
   },
   "prof_traguardi": {

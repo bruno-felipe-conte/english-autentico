@@ -6,16 +6,16 @@
 //   • Google Fonts   → stale-while-revalidate (cached after 1st load)
 // ============================================================
 
-const CACHE = 'english-v1143';
+const CACHE = 'english-v1145';
 
 // All critical assets required for 100% offline functionality
 const STATIC = [
   './',
   './index.html',
   './css/variables.css',
-  './css/variables.css?v=1125',
+  './css/variables.css?v=1144',
   './css/header.css',
-  './css/header.css?v=1125',
+  './css/header.css?v=1144',
   './css/modals.css',
   './css/modals.css?v=1125',
   './css/flashcard.css',
@@ -27,9 +27,9 @@ const STATIC = [
   './css/stories.css',
   './css/stories.css?v=1125',
   './css/english.css',
-  './css/english.css?v=1125',
+  './css/english.css?v=1144',
   './css/components.css',
-  './css/components.css?v=1138',
+  './css/components.css?v=1144',
   './css/phrasal_verbs.css',
   './css/phrasal_verbs.css?v=1129',
   './css/theme_studio.css',

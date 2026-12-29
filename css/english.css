@@ -363,9 +363,10 @@ body.dark-mode .nav-tab.ativa { color: #4A90E2; border-bottom-color: #4A90E2; }
 }
 
 /* ===============================================================
-   BOTTOM NAV — mobile: 9 botões cabem sem scroll
+   BOTTOM NAV — mobile: 5 botões ergonômicos (thumb-zone >= 44px)
    =============================================================== */
 .bottom-nav { display: none; }
+.mobile-explore-sheet { display: none; }
 
 @media (max-width: 1023px) {
   /* Oculta top nav, mostra bottom nav */
@@ -376,20 +377,13 @@ body.dark-mode .nav-tab.ativa { color: #4A90E2; border-bottom-color: #4A90E2; }
     position: fixed;
     bottom: 0; left: 0; right: 0;
     z-index: 2000;
-    /* Fundo, borda e sombra movidos para ::after para desacoplar do overflow */
     background: transparent;
-    /* Safe area iOS */
-    padding: 0.3rem max(env(safe-area-inset-right), 2px) calc(0.4rem + env(safe-area-inset-bottom)) max(env(safe-area-inset-left), 2px);
-    /* padding-top extra: dá espaço físico para o botão ativo subir sem ser cortado */
-    padding-top: 10px;
-    justify-content: stretch;
-    align-items: center;
-    /* overflow: visible é a chave — permite transforms saírem da caixa */
+    padding: 0.35rem max(env(safe-area-inset-right), 6px) calc(0.4rem + env(safe-area-inset-bottom)) max(env(safe-area-inset-left), 6px);
+    gap: 4px;
+    justify-content: space-around;
+    align-items: stretch;
     overflow: visible;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
   }
-  /* Fundo real da barra — elemento separado que NÃO interfere no overflow */
   .bottom-nav::after {
     content: '';
     position: absolute;
@@ -400,62 +394,50 @@ body.dark-mode .nav-tab.ativa { color: #4A90E2; border-bottom-color: #4A90E2; }
     z-index: -1;
     pointer-events: none;
   }
-  .bottom-nav::-webkit-scrollbar { display: none; }
-
   body.dark-mode .bottom-nav::after {
     background: #1C1816;
     border-top-color: #2D2723;
     box-shadow: 0 -2px 12px rgba(0,0,0,0.35);
   }
 
-  /* Cada botão ocupa 1/9 da largura disponível */
   .bottom-nav button {
     flex: 1 1 0;
     min-width: 0;
+    min-height: 48px;
     position: relative;
     background: transparent;
-    border: none;
+    border: 1px solid transparent;
     color: var(--cor-pietra);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 3px;
+    font-family: var(--fonte-ui);
     font-size: 1.15rem;
     line-height: 1;
     cursor: pointer;
-    padding: 0.3rem 0.1rem 0.2rem;
-    border-radius: 8px;
-    opacity: 0.5;
-    filter: grayscale(0.5);
-    transition:
-      top 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 0.18s ease,
-      filter 0.18s ease,
-      box-shadow 0.18s ease;
+    padding: 0.35rem 0.25rem;
+    border-radius: 12px;
+    opacity: 0.78;
+    transition: transform 0.14s ease, opacity 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
   }
-  body.dark-mode .bottom-nav button { color: #A09088; }
+  body.dark-mode .bottom-nav button { color: var(--cor-pietra); }
 
-  /* Hover: sobe levemente */
-  .bottom-nav button:hover:not(.ativa) {
-    top: -4px;
-    opacity: 0.82;
-    filter: grayscale(0.1);
-  }
-
-  /* Press: afunda */
   .bottom-nav button:active {
-    top: 2px;
-    transform: scale(0.88);
-    opacity: 0.9;
-    transition-duration: 0.07s;
+    transform: scale(0.95);
   }
 
-  .bottom-nav button span {
+  .bottom-nav button .bn-ico {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .bottom-nav button span.bn-lbl,
+  .bottom-nav button span:last-child {
     display: block;
-    font-size: 0.53rem;
-    font-weight: 700;
+    font-size: 0.68rem;
+    font-weight: 600;
     letter-spacing: 0.01em;
     color: inherit;
     white-space: nowrap;
@@ -465,48 +447,120 @@ body.dark-mode .nav-tab.ativa { color: #4A90E2; border-bottom-color: #4A90E2; }
     text-align: center;
   }
 
-  /* ── Botão ativo: cresce suavemente a partir da barra ── */
   .bottom-nav button.ativa {
-    /* Sobe apenas 8px — discreto, integrado */
-    top: -8px;
     opacity: 1;
-    filter: grayscale(0);
     color: var(--cor-veneziano);
-    /* Mesma linguagem da barra: fundo levemente tingido, sem borda forte */
-    background: rgba(0, 62, 138,0.09);
-    border: 1px solid rgba(0, 62, 138,0.2);
-    border-radius: 12px;
-    width: 50px;
-    height: 50px;
-    padding: 4px 2px 3px;
-    font-size: 1.2rem;
-    gap: 2px;
-    justify-content: center;
-    overflow: visible;
-    /* Sombra suave — não dramatiza, só separa levemente */
-    box-shadow: 0 4px 12px rgba(0, 62, 138,0.18), 0 1px 3px rgba(0, 62, 138,0.1);
+    background: rgba(0, 62, 138, 0.10);
+    border-color: rgba(0, 62, 138, 0.22);
+    font-weight: 700;
   }
-  .bottom-nav button.ativa span {
-    position: static;
-    transform: none;
-    left: auto; top: auto;
+  .bottom-nav button.ativa span.bn-lbl,
+  .bottom-nav button.ativa span:last-child {
     color: var(--cor-veneziano);
-    font-weight: 800;
-    font-size: 0.48rem;
-    white-space: nowrap;
+    font-weight: 700;
   }
 
   body.dark-mode .bottom-nav button.ativa {
-    background: rgba(212,168,67,0.1);
-    border-color: rgba(212,168,67,0.22);
-    color: var(--cor-toscano);
-    box-shadow: 0 4px 12px rgba(212,168,67,0.18), 0 1px 3px rgba(212,168,67,0.1);
+    background: rgba(40, 112, 196, 0.22);
+    border-color: rgba(133, 184, 242, 0.35);
+    color: #B8D6F8;
   }
-  body.dark-mode .bottom-nav button.ativa span { color: var(--cor-toscano); }
+  body.dark-mode .bottom-nav button.ativa span.bn-lbl,
+  body.dark-mode .bottom-nav button.ativa span:last-child {
+    color: #B8D6F8;
+  }
+
+  /* Hub Explorar Mobile (Bottom Sheet) */
+  .mobile-explore-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 2100;
+    background: rgba(16, 12, 10, 0.58);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .mobile-explore-sheet.aberto {
+    display: flex;
+  }
+  .explore-sheet-panel {
+    width: 100%;
+    max-width: 520px;
+    background: var(--cor-marmore);
+    color: var(--cor-inchiostro);
+    border-radius: 20px 20px 0 0;
+    padding: 1rem 1rem calc(1.2rem + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.28);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    font-family: var(--fonte-ui);
+  }
+  body.dark-mode .explore-sheet-panel {
+    background: var(--cor-marmore);
+    border-top-color: rgba(255, 255, 255, 0.12);
+  }
+  .explore-sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+  }
+  .explore-sheet-header h3 {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.05rem;
+    color: var(--cor-inchiostro);
+  }
+  .explore-sheet-close {
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: transparent;
+    color: var(--cor-inchiostro);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  body.dark-mode .explore-sheet-close {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .explore-sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.55rem;
+  }
+  .explore-sheet-item {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: var(--cor-pergaminho);
+    color: var(--cor-inchiostro);
+    font-family: var(--fonte-ui);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+  body.dark-mode .explore-sheet-item {
+    background: #1C1816;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+  .explore-sheet-item:active {
+    transform: scale(0.97);
+  }
+  .esi-ico {
+    font-size: 1.15rem;
+    flex-shrink: 0;
+  }
 
   /* Garante que o conteúdo não fique atrás da bottom nav */
   .app-footer {
-    margin-bottom: calc(var(--nav-height, 56px) + env(safe-area-inset-bottom));
+    margin-bottom: calc(64px + env(safe-area-inset-bottom));
   }
 
   /* Remove gap entre footer e bottom-nav */
@@ -1031,24 +1085,7 @@ body.dark-mode .vocab-exemplo.vocab-exemplo-tocando {
   }
 }
 
-/* 14. DARK MODE --- controlado pela classe body.dark-mode (não pelo SO) */
-body.dark-mode {
-  --cor-pergaminho:       #1A1510;
-  --cor-marmore:          #221C16;
-  --cor-marmore-escuro:   #2E261D;
-  --cor-inchiostro:       #EDE5D8;
-  --cor-inchiostro-claro: #C4A98A;
-  --cor-pietra:           #5A4D40;
-  --cor-veneziano:        #4A90E2;
-  --cor-veneziano-escuro: #003E8A;
-  --cor-toscano:          #D4A030;
-  --cor-oliva:            #5E8053;
-  --cor-terracota:        #D06B3A;
-  --cor-verde-certo:      #4D8A5A;
-  --sombra-sm:0 1px 3px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.25);
-  --sombra-md:0 4px 12px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.30);
-  --sombra-lg:0 8px 24px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.35);
-}
+/* 14. DARK MODE --- tokens centralizados em css/variables.css (fonte única WCAG AA) */
 body.dark-mode { background-image:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(201,149,42,.03) 28px,rgba(201,149,42,.03) 29px); }
 
 /* 15. RESPONSIVE */

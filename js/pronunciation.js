@@ -602,13 +602,13 @@ const Pronunciation = {
 
           <div class="dojo-info-grid">
             <div class="dojo-info-box contexto">
-              <div class="dojo-info-title">🏛️ Context & Cultural Origin</div>
+              <div class="dojo-info-title">${(typeof I18n !== 'undefined' && I18n.idioma === 'en') ? '🏛️ Context & Cultural Origin' : '🏛️ Contexto e Origem Cultural'}</div>
               <div class="dojo-info-content">${contexto}</div>
             </div>
 
             <div class="dojo-info-box fonetica">
-              <div class="dojo-info-title">🎵 Rhythm & Intonation Tip</div>
-              <div class="dojo-info-content">${item.dica_fonetica || 'Speak with clear articulation and natural rhythm.'}</div>
+              <div class="dojo-info-title">${(typeof I18n !== 'undefined' && I18n.idioma === 'en') ? '🎵 Rhythm & Intonation Tip' : '🎵 Dica de Ritmo e Entonação'}</div>
+              <div class="dojo-info-content">${item.dica_fonetica || ((typeof I18n !== 'undefined' && I18n.idioma === 'en') ? 'Speak with clear articulation and natural rhythm.' : 'Fale com articulação clara e ritmo natural.')}</div>
             </div>
           </div>
 
