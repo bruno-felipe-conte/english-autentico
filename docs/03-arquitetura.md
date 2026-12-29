@@ -56,7 +56,15 @@ flowchart TD
 | **`classificarFilaAntiAvalanche`** | Lê lista de cartas + `flashcardData` | O(n log n) em memória local | Não muta cartas; retorna `{ avalancheAtiva, novasPermitidas, filaHoje, backlog }` | `js/habit_engine.js` | Consumido por `Flashcards` e Hero `"Hoje"` |
 | **`avaliarStreakCompassivo` / `repararStreak`** | Datas locais `YYYY-MM-DD` (compensando fuso horário) | Sem timer; avaliado sob demanda | Atualiza `streak` / `streak_broken_repairable` de forma aditiva | `js/habit_engine.js` | Dispara `iniciarDiaCorrido()` ao reparar |
 
-## 5. Task List Atômica (`v2-E1` — Concluída `v2-e1-fechada` & `v2-E2` — Atual)
+## 5. Tabela das 5 Fronteiras — Etapa `v2-E3` (`i+1`, Mining & Shadowing 2.0)
+
+| Operação | **Leitura** | **Tempo** | **Estado** | **Módulo** | **Ciclo** |
+|---|---|---|---|---|---|
+| **`_analisarCoberturaHistoria(s)` + `abrirPreAquecimento(id)`** | Extrai `s.testo` / `s.capitulos` e cruza com `CoverageMeter.getUserKnownLemmas()` | Memoizado em memória por sessão | Não muta dados nem `localStorage` | `js/stories/renderer.js` | Reusa `CoverageMeter` e `TextNormalizer` |
+| **`StoriesTranslator.mineSentence(...)`** | Valida `word` não vazio; recorta frase em ≤ 220 chars | Síncrono; idempotente (evita duplicata case-insensitive) | Aditivo em `en_vocab_custom` e `flashcardData` (`_mined: true`, `exemplo`) | `js/stories/translator.js` | Compatível com `Flashcards` FSRS-5 |
+| **`Pronunciation.prev()` / `next()` / `evaluatePronunciation()`** | Lê índice `_listaAtual`; trata wrap seguro | Síncrono; limpa áudio anterior | Não altera schema salvo | `js/pronunciation.js` | Expõe aliases `anterior` / `avancar` |
+
+## 6. Task List Atômica (`v2-E1` & `v2-E2` fechadas · `v2-E3` atual)
 1. **[T1]** Popular `data/temple-36.json` (20 palavras B2) + corrigir `TEMPLO_NIVEL_MINIMO[36] = 7`, interpolação `{a}/{b}` em `js/app/templos.js` e `/ 50` dinâmico em `js/profile.js`.
 2. **[T2]** WCAG 2.2 AA & Tipografia em `index.html`, `css/variables.css`, `css/english.css`, `css/header.css` e `css/components.css` (remover `user-scalable=no`, consolidar `Inter` + `Lora`, remover sobrescrita dark mode em `english.css`, corrigir contraste `.onb-card h3`, remover textos italianos residuais em HTML e `ia-box-livro`).
 3. **[T3]** Coerência PT/EN e bugs em `js/profile.js`, `js/i18n.js`, `data/locales/pt-BR.json`, `data/locales/en-US.json`, `js/notificacoes.js` e `js/pronunciation.js`.

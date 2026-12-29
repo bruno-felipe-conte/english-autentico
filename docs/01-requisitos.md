@@ -82,9 +82,9 @@
 | **RF-06** | FSRS-5 + anti-avalanche + interleaving | P1–P3 | Offline | `v2-E2` | `tests/v2_e2_habit_fsrs.test.js` + `fsrs_integrity.test.js` | `CONCLUÍDO (v2-E2)` |
 | **RF-07** | Lembretes *Se–Então*, pré-sono, Streak Repair | P1–P2 | Offline | `v2-E2` | `tests/v2_e2_habit_fsrs.test.js` + `notificacoes.js` | `CONCLUÍDO (v2-E2)` |
 | **RF-15** | Métricas de competência real (anti-overjustification) | P1–P3 | Offline | `v2-E2` | `tests/v2_e2_habit_fsrs.test.js` + QA ao vivo | `CONCLUÍDO (v2-E2)` |
-| **RF-08** | Ponte `i+1` (Laufer 95%) em Stories/Dialogues/Songs | P2–P3 | Offline | E3 | Unit + E2E | `DISCOVERY` |
-| **RF-09** | Mineração de frases em 1 toque para Flashcards | P2–P3 | Offline | E3 | E2E integração | `DISCOVERY` |
-| **RF-10** | Shadowing 2.0 + Output baixa ansiedade | P1–P3 | Offline | E3 | Unit + E2E | `DISCOVERY` |
+| **RF-08** | Ponte `i+1` (Laufer 95%) em Stories/Dialogues/Songs | P2–P3 | Offline | `v2-E3` | `tests/v2_e3_i1_mining_shadowing.test.js` + QA ao vivo | `CONCLUÍDO (v2-E3)` |
+| **RF-09** | Mineração de frases em 1 toque para Flashcards | P2–P3 | Offline | `v2-E3` | `tests/v2_e3_i1_mining_shadowing.test.js` | `CONCLUÍDO (v2-E3)` |
+| **RF-10** | Shadowing 2.0 + Output baixa ansiedade | P1–P3 | Offline | `v2-E3` | `tests/v2_e3_i1_mining_shadowing.test.js` + QA ao vivo | `CONCLUÍDO (v2-E3)` |
 | **RF-11** | Micro-lições NMA 7 passos com *step scrubber* | P1–P2 | Offline | E4 | E2E Grammar | `DISCOVERY` |
 | **RF-12** | Modo Foco Imersivo + View Transitions + filtros | P2–P3 | Offline | E4 | E2E + visual | `DISCOVERY` |
 | **RNF-07** | View Transitions com fallback e reduced-motion | P1–P3 | Offline | E4 | E2E | `DISCOVERY` |

@@ -6,7 +6,7 @@
 //   • Google Fonts   → stale-while-revalidate (cached after 1st load)
 // ============================================================
 
-const CACHE = 'english-v1146';
+const CACHE = 'english-v1147b';
 
 // All critical assets required for 100% offline functionality
 const STATIC = [
@@ -27,7 +27,7 @@ const STATIC = [
   './css/stories.css',
   './css/stories.css?v=1125',
   './css/english.css',
-  './css/english.css?v=1144',
+  './css/english.css?v=1147',
   './css/components.css',
   './css/components.css?v=1144',
   './css/phrasal_verbs.css',
@@ -59,7 +59,7 @@ const STATIC = [
   './js/voice_engine.js?v=1125',
   './js/tts_worker.js?v=1125',
   './js/songs.js?v=1125',
-  './js/pronunciation.js?v=1125',
+  './js/pronunciation.js?v=1147',
   './js/ebbinghaus.js',
   './js/ebbinghaus.js?v=1137',
   './js/flashcards.js?v=1146',
@@ -80,7 +80,7 @@ const STATIC = [
   './js/tour.js?v=1125',
   './js/stories/loader.js?v=1125',
   './js/stories/paginator.js?v=1125',
-  './js/stories/renderer.js?v=1125',
+  './js/stories/renderer.js?v=1147b',
   './js/stories/tts.js?v=1125',
   './js/text_normalizer.js?v=1139',
   './js/frequency.js?v=1139',
@@ -88,7 +88,7 @@ const STATIC = [
   './js/diagnostico.js?v=1139',
   './js/coverage_meter.js?v=1139',
   './data/frequency_3000.json',
-  './js/stories/translator.js?v=1125',
+  './js/stories/translator.js?v=1147',
   './js/stories.js?v=1125',
   './js/ia-import.js?v=1125',
   // Datasets

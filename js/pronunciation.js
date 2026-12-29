@@ -501,17 +501,17 @@ const Pronunciation = {
       if (typeof Progressao !== 'undefined') Progressao.ganhar(xpGanho);
       else if (typeof App !== 'undefined') App.ganharXP(xpGanho);
     } else if (precisao >= 50) {
-      titulo = 'Almost! 👍';
-      cor = '#E67E22';
+      titulo = 'Quase lá! 👍';
+      cor = '#C88A1E';
       xpGanho = Math.round((item.xp_recompensa || 15) * 0.5);
       if (typeof Progressao !== 'undefined') Progressao.ganhar(xpGanho);
     } else {
-      titulo = 'Try Again! 🔄';
-      cor = '#C0392B';
+      titulo = 'Boa tentativa! Tente reforçar as palavras destacadas 🔄';
+      cor = '#C88A1E';
     }
 
     resContainer.innerHTML = `
-      <div style="font-size:2rem;font-weight:700;color:${cor};margin-bottom:0.4rem;font-family:'Cinzel',serif">
+      <div style="font-size:1.45rem;font-weight:700;color:${cor};margin-bottom:0.4rem;font-family:var(--fonte-titulo)">
         ${titulo}
       </div>
       <div style="font-size:1.1rem;color:var(--cor-inchiostro);margin-bottom:1rem">
@@ -563,6 +563,13 @@ const Pronunciation = {
     resContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   },
 
+  prev() {
+    const lista = this._listaAtual || this.dados?.imitazioni || [];
+    if (!lista.length) return;
+    this.itemAtual = this.itemAtual <= 0 ? lista.length - 1 : this.itemAtual - 1;
+    this.showChallenge();
+  },
+
   next() {
     this.itemAtual++;
     const lista = this._listaAtual || this.dados?.imitazioni || [];
@@ -580,15 +587,20 @@ const Pronunciation = {
     const item = lista[this.itemAtual];
     if (!item) { this.showCompletion(); return; }
 
+    const isEn = typeof I18n !== 'undefined' && I18n.idioma === 'en';
     const frase = item.frase_ingles || item.sentence || item.phrase || item.frase;
     const traducao = item.frase_portugues || item.traducao;
     const contexto = item.contexto || 'Common conversational expression.';
 
     c.innerHTML = `
       <div class="pronunciation-dojo imitazione-dojo">
-        <div class="dojo-progress-hud">
-          <span>Frase <strong>${this.itemAtual + 1}</strong> de ${lista.length}</span>
-          <span style="background:rgba(26,54,93,0.1);color:#1A365D;padding:0.15rem 0.6rem;border-radius:999px;font-weight:700">${item.nivel || 'A1'}</span>
+        <div class="dojo-progress-hud" style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap">
+          <button type="button" class="btn-secondario" style="padding:0.25rem 0.65rem;font-size:0.78rem;min-height:34px" onclick="Pronunciation.prev()">← ${isEn ? 'Previous' : 'Anterior'}</button>
+          <div style="display:flex;align-items:center;gap:0.45rem">
+            <span>${isEn ? 'Phrase' : 'Frase'} <strong>${this.itemAtual + 1}</strong> ${isEn ? 'of' : 'de'} ${lista.length}</span>
+            <span style="background:rgba(26,54,93,0.1);color:#1A365D;padding:0.15rem 0.6rem;border-radius:999px;font-weight:700">${item.nivel || 'A1'}</span>
+          </div>
+          <button type="button" class="btn-secondario" style="padding:0.25rem 0.65rem;font-size:0.78rem;min-height:34px" onclick="Pronunciation.next()">${isEn ? 'Next' : 'Próxima'} →</button>
         </div>
 
         <div class="dojo-hero-card">
@@ -620,7 +632,7 @@ const Pronunciation = {
             <button class="btn-dojo-audio slow" onclick="Pronunciation.playModel(0.75)">
               <span>🐢</span> Didático Lento (0.75x)
             </button>
-            <div class="dojo-soundwave" id="dojo-wave">
+            <div class="dojo-soundwave" id="dojo-wave" aria-hidden="true" title="Indicador de reprodução de áudio">
               <span></span><span></span><span></span><span></span><span></span>
             </div>
           </div>
@@ -680,6 +692,7 @@ Pronunciation.tocarMinhaGravacao = () => Pronunciation.playMyRecording();
 Pronunciation.toggleGravacao = () => Pronunciation.toggleRecording();
 Pronunciation.avaliarPronuncia = (t) => Pronunciation.evaluatePronunciation(t);
 Pronunciation.avancar = () => Pronunciation.next();
+Pronunciation.anterior = () => Pronunciation.prev();
 
 window.Pronunciation = Pronunciation;
 window.Imitazione = Pronunciation;

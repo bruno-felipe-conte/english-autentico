@@ -178,11 +178,25 @@ const StoriesTranslator = {
     const jaSalva = this._verificarSalva(palavra);
     const tradInicial = trad;
 
+    // Captura a frase de contexto ao redor da palavra clicada (Sentence Mining)
+    let fraseContexto = '';
+    try {
+      const containerEl = wordEl && wordEl.closest ? wordEl.closest('p, .storie-paragrafo, .book-para, .antique-page') : null;
+      const rawTxt = (containerEl && containerEl.textContent || '').replace(/\s+/g, ' ').trim();
+      if (rawTxt) {
+        const sentencas = rawTxt.split(/(?<=[.!?])\s+/);
+        const match = sentencas.find(st => st.toLowerCase().includes(palavra.toLowerCase()));
+        fraseContexto = (match || rawTxt).slice(0, 220);
+      }
+    } catch (_) {}
+
     this._modalData = {
       palavra,
       ipa,
       trad: tradInicial,
-      cat
+      cat,
+      frase: fraseContexto,
+      source: 'story'
     };
 
     const buildPills = (t) => t
@@ -205,7 +219,7 @@ const StoriesTranslator = {
           onclick="Stories._saveModalDeck()">
           ${jaSalva
             ? `✅ ${isEn ? 'Already saved' : 'Já salva'}`
-            : `⭐ ${isEn ? 'Save for review' : 'Salvar para revisão'}`}
+            : `✨ + ${isEn ? 'Mine sentence to FSRS' : 'Salvar frase no FSRS'}`}
         </button>`;
     };
 
@@ -240,8 +254,24 @@ const StoriesTranslator = {
     this._saveWordToFlashcards(this._modalData.palavra, {
       ipa: this._modalData.ipa,
       trad: this._modalData.trad,
-      cat: this._modalData.cat
+      cat: this._modalData.cat,
+      frase: this._modalData.frase || '',
+      source: this._modalData.source || 'story'
     });
+  },
+
+  mineSentence({ word, translation = '', sentence = '', ipa = '', source = 'story' } = {}) {
+    const cleanWord = String(word || '').trim();
+    if (!cleanWord) return false;
+    if (this._verificarSalva(cleanWord)) return false;
+    this._saveWordToFlashcards(cleanWord, {
+      trad: String(translation || '').trim(),
+      frase: String(sentence || '').trim().slice(0, 220),
+      ipa: String(ipa || '').trim(),
+      cat: 'mined',
+      source
+    });
+    return true;
   },
 
   async _buscarTradAPI(palavra) {
@@ -321,17 +351,22 @@ const StoriesTranslator = {
   _saveWordToFlashcards(palavra, dados) {
     if (this._verificarSalva(palavra)) return;
 
-    const id = 'story_' + this._normWord(palavra).replace(/\W/g, '_') + '_' + Date.now();
+    const normFn = (w) => (typeof this._normWord === 'function' ? this._normWord(w) : String(w || '').toLowerCase().trim());
+    const id = 'story_' + normFn(palavra).replace(/\W/g, '_') + '_' + Date.now();
     const entrada = {
       id,
-      english:   palavra,
-      ingles:    palavra,
-      word:      palavra,
-      portugues: dados?.trad || '',
-      categoria: dados?.cat  || 'vocabulary',
+      english:    palavra,
+      ingles:     palavra,
+      word:       palavra,
+      portugues:  dados?.trad || '',
+      exemplo:    dados?.frase || '',
+      audio_ipa:  dados?.ipa || '',
+      categoria:  dados?.cat || 'vocabulary',
       templo_num: 0,
       _custom:    true,
       _from_story: true,
+      _mined:     true,
+      _source:    dados?.source || 'story'
     };
 
     try {

@@ -93,3 +93,19 @@
 No rascunho inicial de `HabitEngine`, cogitou-se `iniciarRevisaoGeral()`, mas a inspeção direta de `js/flashcards.js` mostrou `initRevisaoGeral()`. A correção antes da execução evitou falha em runtime.
 
 **Rollback:** tag anotada `v2-e2-fechada` (migração aditiva em `en_progress` + FSRS-5 compatível com cards antigos).
+
+### Fechamento Etapa `v2-E3` (`/check` + `/act` → tag `v2-e3-fechada`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Sintaxe JS (`node --check js/**/*.js`) | ✅ | `ALL JS SYNTAX OK` |
+| Testes `v2-E3` + `pwa_integrity` | ✅ | `8/8` (incluindo parse real de `data/stories.json` retornando 5 palavras-chave) |
+| `#stories` ordenação CEFR + sinopse PT + `⏱️ ~Xm` + `🎯 Ideal i+1` | ✅ | QA ao vivo: 4×A1 → 4×A2 → 3×B1 → 3×B2, pill redundante oculta, `0` overflow em `390×844` |
+| `🔑 5 Chaves` & `#story-prewarm-modal` | ✅ | 14 botões visíveis; modal abriu com 5 palavras e impacto %, botão abre leitor |
+| `#pronunciation` Shadowing 2.0 | ✅ | `← Anterior`/`Próxima →` funcionam, `#dojo-wave` oculto ocioso, `#dojo-btn-mic` `bottom=761.34px <= 800` |
+| Console / Rede | ✅ | `0` console errors, `0` HTTP `>= 400` |
+
+**5 Porquês (desvio `🔑 5 Chaves` ausente na 1ª passada de QA):**
+`_extractStoryText(s)` assumia `s.testo` como string, mas `data/stories.json` armazena `s.testo` como array de objetos `{ ingles, portugues, vocabulario }`. Corrigido + teste automatizado com o JSON real impedindo regressão.
+
+**Rollback:** tag anotada `v2-e3-fechada`.

@@ -3,6 +3,91 @@
 // ============================================================
 
 const StoriesRenderer = {
+  _filtroIPlusOne: false,
+  _covCache: {},
+
+  _cefrRank(nivel) {
+    const map = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+    return map[String(nivel || '').toUpperCase()] || 99;
+  },
+
+  _extractStoryText(s) {
+    if (!s) return '';
+    if (typeof s.testo === 'string' && s.testo.trim()) return s.testo;
+    if (Array.isArray(s.testo)) {
+      return s.testo
+        .map(item => (typeof item === 'string' ? item : (item && (item.ingles || item.english || item.italiano || item.texto || item.text || ''))))
+        .filter(Boolean)
+        .join(' ');
+    }
+    if (Array.isArray(s.paragrafos)) {
+      return s.paragrafos
+        .map(item => (typeof item === 'string' ? item : (item && (item.ingles || item.english || item.texto || ''))))
+        .filter(Boolean)
+        .join(' ');
+    }
+    if (Array.isArray(s.capitulos)) {
+      return s.capitulos.map(c => Array.isArray(c.paragrafos) ? c.paragrafos.join(' ') : (c.testo || c.texto || '')).join(' ');
+    }
+    return '';
+  },
+
+  _analisarCoberturaHistoria(s, knownLemmas) {
+    const texto = this._extractStoryText(s);
+    const tokens = (typeof TextNormalizer !== 'undefined' && typeof TextNormalizer.tokenize === 'function')
+      ? TextNormalizer.tokenize(texto)
+      : (texto.match(/[A-Za-z']+/g) || []);
+    const tempoMin = Math.max(1, Math.round(tokens.length / 130));
+    const known = knownLemmas || (typeof CoverageMeter !== 'undefined' ? CoverageMeter.getUserKnownLemmas() : new Set());
+    let cov = { coveragePct: 0, unlockKeys: [], lauferGap: 95, badgeColor: 'red' };
+    if (typeof CoverageMeter !== 'undefined' && typeof CoverageMeter.calculate === 'function') {
+      cov = CoverageMeter.calculate(tokens, known);
+    }
+    return { ...cov, tempoMin, totalTokens: tokens.length };
+  },
+
+  abrirPreAquecimento(id) {
+    const todas = this.dados?.stories || this.dados?.storie || [];
+    const s = todas.find(x => x.id === id);
+    if (!s) return;
+    const cov = this._analisarCoberturaHistoria(s);
+    const isEn = typeof I18n !== 'undefined' && I18n.idioma === 'en';
+    let modal = document.getElementById('story-prewarm-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'story-prewarm-modal';
+      modal.className = 'modal-overlay ativo';
+      modal.style.zIndex = '2800';
+      modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+      document.body.appendChild(modal);
+    } else {
+      modal.classList.add('ativo');
+    }
+    const keysHtml = (cov.unlockKeys || []).map(k => `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0.45rem 0.7rem;border-radius:10px;background:var(--cor-pergaminho);border:1px solid rgba(0,0,0,0.08)">
+        <strong style="font-family:var(--fonte-titulo);color:var(--cor-inchiostro)">${this._escape(k.lemma)}</strong>
+        <span style="font-size:0.78rem;color:var(--cor-pietra)">${k.count}x · +${k.impactPct}%</span>
+      </div>
+    `).join('');
+    modal.innerHTML = `
+      <div class="tm-body" style="padding:1.4rem;max-width:420px;background:var(--cor-marmore);color:var(--cor-inchiostro)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem">
+          <h3 style="margin:0;font-family:var(--fonte-titulo);font-size:1.1rem">🔑 ${isEn ? '5 Unlock Keys' : '5 Palavras-Chave'}</h3>
+          <button type="button" onclick="document.getElementById('story-prewarm-modal')?.remove()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--cor-inchiostro)" aria-label="${isEn ? 'Close' : 'Fechar'}">×</button>
+        </div>
+        <p style="font-size:0.84rem;color:var(--cor-pietra);margin:0 0 0.8rem">
+          ${isEn
+            ? `Current coverage: <strong>${cov.coveragePct}%</strong>. Learn these words first to get closer to effortless reading (95%):`
+            : `Cobertura atual: <strong>${cov.coveragePct}%</strong>. Veja estas palavras antes de abrir para ler com mais fluidez:`}
+        </p>
+        <div style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1rem">${keysHtml}</div>
+        <button type="button" class="btn-primario" style="width:100%" onclick="document.getElementById('story-prewarm-modal')?.remove();Stories.abrirStoria('${this._escAttr(s.id)}')">
+          📖 ${isEn ? 'Read story now →' : 'Ler história agora →'}
+        </button>
+      </div>
+    `;
+  },
+
   async renderSelector() {
     await this.carregar();
     const c = document.getElementById('stories-container') || document.getElementById('storie-container');
@@ -13,7 +98,13 @@ const StoriesRenderer = {
     const counts = {};
     niveis.forEach(n => { counts[n] = todas.filter(s => s.nivel === n).length; });
 
-    let filtrate = todas;
+    const knownLemmas = (typeof CoverageMeter !== 'undefined' && typeof CoverageMeter.getUserKnownLemmas === 'function')
+      ? CoverageMeter.getUserKnownLemmas()
+      : new Set();
+    const covMap = new Map();
+    todas.forEach(s => covMap.set(s.id, this._analisarCoberturaHistoria(s, knownLemmas)));
+
+    let filtrate = [...todas];
     if (this._filtroNivel) {
       filtrate = filtrate.filter(s => s.nivel === this._filtroNivel);
     }
@@ -23,6 +114,7 @@ const StoriesRenderer = {
         (s.titulo && s.titulo.toLowerCase().includes(q)) ||
         (s.titulo_pt && s.titulo_pt.toLowerCase().includes(q)) ||
         (s.descricao && s.descricao.toLowerCase().includes(q)) ||
+        (s.descricao_pt && s.descricao_pt.toLowerCase().includes(q)) ||
         (s.autor && s.autor.toLowerCase().includes(q))
       );
     }
@@ -31,6 +123,25 @@ const StoriesRenderer = {
     } else if (this._filtroOrigem === 'nativo') {
       filtrate = filtrate.filter(s => !s._custom && !s.custom);
     }
+
+    if (this._filtroIPlusOne && filtrate.length > 0) {
+      const sweetSpot = filtrate.filter(s => {
+        const pct = (covMap.get(s.id) || {}).coveragePct || 0;
+        return pct >= 80 && pct <= 98;
+      });
+      if (sweetSpot.length > 0) {
+        filtrate = sweetSpot;
+      } else {
+        filtrate = [...filtrate].sort((a, b) => {
+          const pa = (covMap.get(a.id) || {}).coveragePct || 0;
+          const pb = (covMap.get(b.id) || {}).coveragePct || 0;
+          return pb - pa;
+        }).slice(0, 4);
+      }
+    }
+
+    // Ordenação estável por nível CEFR (A1 -> A2 -> B1 -> B2 -> C1 -> C2)
+    filtrate.sort((a, b) => this._cefrRank(a.nivel) - this._cefrRank(b.nivel));
 
     const corNivel = {
       A1: '#2A9D8F',
@@ -65,8 +176,12 @@ const StoriesRenderer = {
           const nN=todas.length-nC;
           const _o=this._filtroOrigem;
           const oP=(v,l,ct)=>`<button onclick="Stories._filtroOrigem='${v}';Stories.renderSelector()" style="padding:0.22rem 0.6rem;border-radius:999px;border:1.5px solid ${_o===v?'#7B68A0':'#ccc'};background:${_o===v?'#7B68A0':'transparent'};color:${_o===v?'#fff':'var(--cor-inchiostro)'};cursor:pointer;font-size:0.75rem;font-weight:600;white-space:nowrap;font-family:inherit">${l} (${ct})</button>`;
-          return oP('', labels.tut, todas.length)+(nC?oP('custom', labels.added, nC):'')+oP('nativo', labels.native, nN);
+          return oP('', labels.tut, todas.length)+(nC?oP('custom', labels.added, nC)+oP('nativo', labels.native, nN):'');
         })()}
+        <button onclick="Stories._filtroIPlusOne=!Stories._filtroIPlusOne;Stories.renderSelector()"
+          style="padding:0.22rem 0.65rem;border-radius:999px;border:1.5px solid ${this._filtroIPlusOne?'#2A9D8F':'var(--cor-pietra)'};background:${this._filtroIPlusOne?'#2A9D8F':'transparent'};color:${this._filtroIPlusOne?'#fff':'var(--cor-inchiostro)'};cursor:pointer;font-size:0.75rem;font-weight:700;white-space:nowrap;font-family:inherit">
+          🎯 ${isEn ? 'Ideal i+1' : 'Ideal i+1'}
+        </button>
         <select class="nivel-select${this._filtroNivel?' ativo':''}"
           onchange="Stories._filtroNivel=this.value;Stories.renderSelector()">
           <option value="">${labels.level}</option>
@@ -81,25 +196,31 @@ const StoriesRenderer = {
       const safeId = this._escAttr(s.id);
       const safeIcone = this._escape(s.icone || '📜');
       const safeTitulo = this._escape(s.titulo);
-      const safeAutor = this._escape(s.autor || '');
+      const sinopseRaw = isEn ? (s.descricao || '') : (s.descricao_pt || s.descricao || '');
+      const safeSinopse = this._escape(sinopseRaw);
+      const cov = covMap.get(s.id) || { coveragePct: 0, tempoMin: 2, unlockKeys: [] };
+      const covIcon = cov.coveragePct >= 92 ? '🟢' : (cov.coveragePct >= 70 ? '🟡' : '🔵');
+      const showPrewarm = cov.coveragePct < 95 && cov.unlockKeys && cov.unlockKeys.length > 0;
       html += `
         <div onclick="Stories.abrirStoria('${safeId}')"
-          style="background:var(--cor-marmore);border-radius:14px;padding:1.2rem 1rem;text-align:center;
+          style="background:var(--cor-marmore);border-radius:14px;padding:1.1rem 0.9rem;text-align:center;
                  box-shadow:0 3px 12px rgba(0,0,0,0.09);cursor:pointer;border:2px solid transparent;
                  transition:transform 0.18s,box-shadow 0.18s,border-color 0.18s;
                  display:flex;flex-direction:column;align-items:center;gap:0.35rem"
           onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 22px rgba(0,0,0,0.14)';this.style.borderColor='${corN}'"
           onmouseout="this.style.transform='';this.style.boxShadow='0 3px 12px rgba(0,0,0,0.09)';this.style.borderColor='transparent'">
-          <div style="font-size:2.4rem;line-height:1.1">${safeIcone}</div>
-          <div style="font-family:'Cinzel',serif;font-size:0.88rem;font-weight:700;color:var(--cor-veneziano-escuro);line-height:1.3">
+          <div style="font-size:2.1rem;line-height:1.1">${safeIcone}</div>
+          <div style="font-family:var(--fonte-titulo);font-size:0.9rem;font-weight:700;color:var(--cor-veneziano-escuro);line-height:1.3">
             ${safeTitulo}${isLida?'<span style="font-size:0.6rem;background:#2A9D8F;color:#fff;padding:0.08rem 0.35rem;border-radius:4px;margin-left:0.3rem;vertical-align:middle">✓</span>':''}${s._custom?'<span class="ia-custom-badge">IA</span>':''}
           </div>
+          ${safeSinopse ? `<div style="font-size:0.74rem;color:var(--cor-pietra);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${safeSinopse}</div>` : ''}
           ${s._custom?`<button class="ia-del-btn" onclick="event.stopPropagation();IAImport.excluir('storia','${safeId}')">🗑️ ${isEn ? 'Remove' : 'Remover'}</button>`:''}
-          <div style="font-size:0.72rem;color:var(--cor-pietra);font-style:italic">${safeAutor}</div>
-          <div style="display:flex;gap:0.4rem;align-items:center;margin-top:0.2rem">
-            <span style="font-size:0.7rem;font-weight:800;padding:0.1rem 0.5rem;border-radius:6px;background:${corN};color:#fff">${s.nivel}</span>
-            <span style="font-size:0.72rem;color:${corN};font-weight:700">+${s.xp_recompensa||50} XP</span>
+          <div style="display:flex;gap:0.32rem;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:auto;padding-top:0.25rem">
+            <span style="font-size:0.68rem;font-weight:800;padding:0.1rem 0.46rem;border-radius:6px;background:${corN};color:#fff">${s.nivel}</span>
+            <span style="font-size:0.68rem;color:var(--cor-pietra);font-weight:600">⏱️ ~${cov.tempoMin}m</span>
+            <span style="font-size:0.68rem;color:var(--cor-inchiostro);font-weight:700" title="Laufer 95%">${covIcon} ${cov.coveragePct}%</span>
           </div>
+          ${showPrewarm ? `<button type="button" onclick="event.stopPropagation();Stories.abrirPreAquecimento('${safeId}')" style="margin-top:0.2rem;padding:0.2rem 0.6rem;border-radius:999px;border:1px solid rgba(0,62,138,0.22);background:transparent;color:var(--cor-veneziano);font-size:0.7rem;font-weight:700;cursor:pointer;font-family:var(--fonte-ui)">🔑 ${isEn ? '5 Keys' : '5 Chaves'}</button>` : ''}
         </div>`;
     }
 
@@ -288,9 +409,14 @@ const StoriesRenderer = {
         </div>
 
         ${isFim ? `
-          <button class="book-nav-btn" style="background:#2A9D8F;border-color:#227D72" onclick="Stories._markAsRead()">
-            ✓ <span>${this.completate.includes(s.id) ? (isEn ? 'Completed' : 'Concluída') : `+${s.xp_recompensa || 50} XP`}</span>
-          </button>
+          <div style="display:flex;gap:0.4rem;align-items:center">
+            <button class="book-nav-btn" style="background:#003E8A;border-color:#002D65" onclick="Stories.closeReader();App.navegar('pronunciation')">
+              🗣️ <span>${isEn ? 'Practice speaking' : 'Praticar fala'}</span>
+            </button>
+            <button class="book-nav-btn" style="background:#2A9D8F;border-color:#227D72" onclick="Stories._markAsRead()">
+              ✓ <span>${this.completate.includes(s.id) ? (isEn ? 'Completed' : 'Concluída') : `+${s.xp_recompensa || 50} XP`}</span>
+            </button>
+          </div>
         ` : `
           <button class="book-nav-btn" onclick="Stories.nextPage()">
             <span>${isEn ? 'Next' : 'Próxima'}</span> ▶
