@@ -1055,8 +1055,8 @@ const I18n = {
     "en": "All cards studied today."
   },
   "fc_use_seletor": {
-    "pt": "↑ use o seletor acima",
-    "en": "↑ use the selector above"
+    "pt": "Selecione um templo para começar",
+    "en": "Select a temple to start"
   },
   "fc_vazio_retorno": {
     "pt": "⏰ Seus cartões voltam {quando}.",

@@ -11,24 +11,28 @@ const Notificacoes = {
   _montarCorpo(devidas, novas) {
     const isEn = this._isEn();
     const total = devidas + novas;
+    const ancora = (typeof HabitEngine !== 'undefined' && typeof HabitEngine.formatAncoraPhrase === 'function')
+      ? HabitEngine.formatAncoraPhrase()
+      : '';
+    const prefix = ancora ? `${ancora}: ` : '';
     if (total === 0) {
       return isEn
-        ? '✅ No cards due today — nice rhythm!'
-        : '✅ Nenhum card pendente hoje — ótimo ritmo!';
+        ? `${prefix}✅ No cards due today — nice rhythm!`
+        : `${prefix}✅ Nenhum card pendente hoje — ótimo ritmo!`;
     }
     if (devidas > 0 && novas > 0) {
       return isEn
-        ? `📚 ${devidas} review${devidas !== 1 ? 's' : ''} + ${novas} new word${novas !== 1 ? 's' : ''} ready for a quick 3-min session.`
-        : `📚 ${devidas} revis${devidas !== 1 ? 'ões' : 'ão'} + ${novas} palavra${novas !== 1 ? 's' : ''} nova${novas !== 1 ? 's' : ''} para uma sessão rápida de 3 min.`;
+        ? `${prefix}📚 ${devidas} review${devidas !== 1 ? 's' : ''} + ${novas} new word${novas !== 1 ? 's' : ''} ready for a quick 3-min session.`
+        : `${prefix}📚 ${devidas} revis${devidas !== 1 ? 'ões' : 'ão'} + ${novas} palavra${novas !== 1 ? 's' : ''} nova${novas !== 1 ? 's' : ''} para uma sessão rápida de 3 min.`;
     }
     if (devidas > 0) {
       return isEn
-        ? `⏰ ${devidas} card${devidas !== 1 ? 's' : ''} ready for a gentle 2-min review.`
-        : `⏰ ${devidas} card${devidas !== 1 ? 's' : ''} pronto${devidas !== 1 ? 's' : ''} para uma revisão leve de 2 min.`;
+        ? `${prefix}⏰ ${devidas} card${devidas !== 1 ? 's' : ''} ready for a gentle 2-min review.`
+        : `${prefix}⏰ ${devidas} card${devidas !== 1 ? 's' : ''} pronto${devidas !== 1 ? 's' : ''} para uma revisão leve de 2 min.`;
     }
     return isEn
-      ? `🌱 ${novas} new word${novas !== 1 ? 's' : ''} ready when you are.`
-      : `🌱 ${novas} palavra${novas !== 1 ? 's' : ''} nova${novas !== 1 ? 's' : ''} pronta${novas !== 1 ? 's' : ''} quando você puder.`;
+      ? `${prefix}🌱 ${novas} new word${novas !== 1 ? 's' : ''} ready when you are.`
+      : `${prefix}🌱 ${novas} palavra${novas !== 1 ? 's' : ''} nova${novas !== 1 ? 's' : ''} pronta${novas !== 1 ? 's' : ''} quando você puder.`;
   },
 
   async pedirPermissao() {

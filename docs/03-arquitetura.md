@@ -47,7 +47,16 @@ flowchart TD
 - **Aliases `hoje` e `toggleExploreHub()` em `AppNavigation`** *(previsto em `v2-E2`)*: permitem ligar a nova tela inicial e menus adaptativos por lente (`P1`/`P2`/`P3`).
 - **`estado.progresso`** *(previsto em `v2-E2`)*: preparado para receber campos aditivos (`perfil_lente`, `meta_minutos`, `ancora_habito`, `streak_shields`).
 
-## 4. Task List Atômica (`v2-E1` — ordem de dependência)
+## 4. Tabela das 5 Fronteiras — Etapa `v2-E2` (`HabitEngine` & `FSRS-5`)
+
+| Operação | **Leitura** | **Tempo** | **Estado** | **Módulo** | **Ciclo** |
+|---|---|---|---|---|---|
+| **`HabitEngine.setHabitPlan` / `setLens`** | Valida `lens ∈ {iniciante, intermediario, avancado}`, `metaMinutos ∈ {2,5,10}`, `ancoraId`, `HH:MM` | Síncrono; idempotente | Migração aditiva em `en_progress` (`perfil_lente`, `meta_minutos`, `ancora_habito`, `streak_shields`, `streak_broken_repairable`) | `js/habit_engine.js` API única | Compatível com `App.estado.progresso`, `Notificacoes` e `Profile` |
+| **`FSRS.review` (FSRS-5 `sameDayStability`)** | Valida `s`, `d`, `tDays`, `rating` com `Number.isFinite` | Ativa branch curto-prazo quando `state !== 'new' && tDays < 1` | Mantém `history.slice(-5)` e compatibilidade total com cards FSRS-4.5/SM-2 antigos | `js/flashcards.js` (`window.FSRS`) | `tests/fsrs_integrity.test.js` 100% preservado |
+| **`classificarFilaAntiAvalanche`** | Lê lista de cartas + `flashcardData` | O(n log n) em memória local | Não muta cartas; retorna `{ avalancheAtiva, novasPermitidas, filaHoje, backlog }` | `js/habit_engine.js` | Consumido por `Flashcards` e Hero `"Hoje"` |
+| **`avaliarStreakCompassivo` / `repararStreak`** | Datas locais `YYYY-MM-DD` (compensando fuso horário) | Sem timer; avaliado sob demanda | Atualiza `streak` / `streak_broken_repairable` de forma aditiva | `js/habit_engine.js` | Dispara `iniciarDiaCorrido()` ao reparar |
+
+## 5. Task List Atômica (`v2-E1` — Concluída `v2-e1-fechada` & `v2-E2` — Atual)
 1. **[T1]** Popular `data/temple-36.json` (20 palavras B2) + corrigir `TEMPLO_NIVEL_MINIMO[36] = 7`, interpolação `{a}/{b}` em `js/app/templos.js` e `/ 50` dinâmico em `js/profile.js`.
 2. **[T2]** WCAG 2.2 AA & Tipografia em `index.html`, `css/variables.css`, `css/english.css`, `css/header.css` e `css/components.css` (remover `user-scalable=no`, consolidar `Inter` + `Lora`, remover sobrescrita dark mode em `english.css`, corrigir contraste `.onb-card h3`, remover textos italianos residuais em HTML e `ia-box-livro`).
 3. **[T3]** Coerência PT/EN e bugs em `js/profile.js`, `js/i18n.js`, `data/locales/pt-BR.json`, `data/locales/en-US.json`, `js/notificacoes.js` e `js/pronunciation.js`.

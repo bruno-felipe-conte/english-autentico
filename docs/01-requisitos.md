@@ -76,12 +76,12 @@
 | **RNF-01** | WCAG 2.2 AA (zoom, contraste dark-mode, toque) | P1–P3 | Offline | `v2-E1` | `ux_ergonomics.test.js` + QA ao vivo | `CONCLUÍDO (v2-E1)` |
 | **RNF-02** | Mobile-first (header ≤ 56 px, 5 abas thumb-zone) | P1–P3 | Offline | `v2-E1` | `tests/v2_e1_sanitation.test.js` + QA ao vivo | `CONCLUÍDO (v2-E1)` |
 | **RNF-04** | Máx. 2 famílias de fonte + sem FOUC + SW íntegro | P1–P3 | Offline | `v2-E1` | `tests/pwa_integrity.test.js` + `v2_e1_sanitation.test.js` | `CONCLUÍDO (v2-E1)` |
-| **RF-03** | Onboarding `B=MAP` + `Se–Então` + diagnóstico | P1–P3 | Offline | E2 | E2E Onboarding | `DISCOVERY` |
-| **RF-04** | Tela `"Hoje"` + Modo Dia Corrido + Bento Grid | P1–P3 | Offline | E2 | E2E mobile/desktop | `DISCOVERY` |
-| **RF-05** | 3 lentes adaptativas sem trancar módulos | P1–P3 | Offline | E2 | Unit + E2E | `DISCOVERY` |
-| **RF-06** | FSRS-5/6 + anti-avalanche + interleaving | P1–P3 | Offline | E2 | `fsrs_integrity.test.js` | `DISCOVERY` |
-| **RF-07** | Lembretes *Se–Então*, pré-sono, Streak Repair | P1–P2 | Offline | E2 | Unit + simulação data | `DISCOVERY` |
-| **RF-15** | Métricas de competência real (anti-overjustification) | P1–P3 | Offline | E2 | Unit + E2E Profile | `DISCOVERY` |
+| **RF-03** | Onboarding `B=MAP` + `Se–Então` + diagnóstico | P1–P3 | Offline | `v2-E2` | `tests/v2_e2_habit_fsrs.test.js` + QA ao vivo | `CONCLUÍDO (v2-E2)` |
+| **RF-04** | Tela `"Hoje"` + Modo Dia Corrido + Bento Grid | P1–P3 | Offline | `v2-E2` | `tests/v2_e2_habit_fsrs.test.js` + QA ao vivo | `CONCLUÍDO (v2-E2)` |
+| **RF-05** | 3 lentes adaptativas sem trancar módulos | P1–P3 | Offline | `v2-E2` | `tests/v2_e2_habit_fsrs.test.js` + QA ao vivo | `CONCLUÍDO (v2-E2)` |
+| **RF-06** | FSRS-5 + anti-avalanche + interleaving | P1–P3 | Offline | `v2-E2` | `tests/v2_e2_habit_fsrs.test.js` + `fsrs_integrity.test.js` | `CONCLUÍDO (v2-E2)` |
+| **RF-07** | Lembretes *Se–Então*, pré-sono, Streak Repair | P1–P2 | Offline | `v2-E2` | `tests/v2_e2_habit_fsrs.test.js` + `notificacoes.js` | `CONCLUÍDO (v2-E2)` |
+| **RF-15** | Métricas de competência real (anti-overjustification) | P1–P3 | Offline | `v2-E2` | `tests/v2_e2_habit_fsrs.test.js` + QA ao vivo | `CONCLUÍDO (v2-E2)` |
 | **RF-08** | Ponte `i+1` (Laufer 95%) em Stories/Dialogues/Songs | P2–P3 | Offline | E3 | Unit + E2E | `DISCOVERY` |
 | **RF-09** | Mineração de frases em 1 toque para Flashcards | P2–P3 | Offline | E3 | E2E integração | `DISCOVERY` |
 | **RF-10** | Shadowing 2.0 + Output baixa ansiedade | P1–P3 | Offline | E3 | Unit + E2E | `DISCOVERY` |

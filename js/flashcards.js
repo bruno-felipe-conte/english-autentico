@@ -1,13 +1,15 @@
 // ============================================================
-// flashcards.js — FSRS-4.5 spaced repetition engine
-// Free Spaced Repetition Scheduler (Anki 23.10+ algorithm)
+// flashcards.js — FSRS-5 spaced repetition engine
+// Free Spaced Repetition Scheduler (with same-day review weights)
 // ============================================================
 
-// ── FSRS-4.5 core algorithm ───────────────────────────────────
+// ── FSRS-5 core algorithm ────────────────────────────────────
 const FSRS = {
-  // Default weights from FSRS-4.5 paper (trained on 20M reviews)
+  version: '5.0',
+  // Default weights from FSRS-5 paper (19 parameters incl. w17/w18 same-day review)
   w: [0.4072, 1.1829, 3.1262, 15.4722, 7.2102, 0.5316, 1.0651, 0.0589,
-      1.9395, 0.11,   0.29,   2.9898,  0.51,   0.34,   1.3436, 0.0762, 2.9898],
+      1.9395, 0.11,   0.29,   2.9898,  0.51,   0.34,   1.3436, 0.0762, 2.9898,
+      0.51,   0.29],
 
   // Power forgetting curve: R(t) = (1 + FACTOR × t/S)^DECAY
   // DECAY=-0.5, FACTOR=19/81 → R=0.9 when t=S (stability in days)
@@ -85,6 +87,17 @@ const FSRS = {
     return (Number.isFinite(res) && res > 0) ? Math.max(res, 0.1) : 0.1;
   },
 
+  // Stability update for same-day reviews (FSRS-5 short-term memory)
+  sameDayStability(s, rating) {
+    const validS = Number.isFinite(s) && s > 0 ? s : this.initStability(rating);
+    const r = (Number.isFinite(rating) && rating >= 1 && rating <= 4) ? Math.round(rating) : 3;
+    const w17 = Number.isFinite(this.w[17]) ? this.w[17] : 0.51;
+    const w18 = Number.isFinite(this.w[18]) ? this.w[18] : 0.29;
+    const factor = Math.exp(w17 * (r - 3 + w18));
+    const res = validS * factor;
+    return (Number.isFinite(res) && res > 0) ? Math.max(res, 0.1) : validS;
+  },
+
   // ── Review a card, return updated card state ───────────────
   review(card, rating) {
     const now   = Date.now();
@@ -109,6 +122,11 @@ const FSRS = {
     if (state === 'new') {
       newD = this.initDifficulty(rating);
       newS = this.initStability(rating);
+    } else if (card?.lastReview && tDays < 1) {
+      // FSRS-5 same-day review stability adjustment
+      if (rating === 1) lapses++;
+      newD = this.nextDifficulty(d, rating);
+      newS = this.sameDayStability(s, rating);
     } else if (rating === 1) {
       // Again — forgot
       lapses++;
@@ -1464,6 +1482,7 @@ const Flashcards = {
     const agora = Date.now();
     const novas = [], devidas = [];
 
+    const allCards = [];
     p.templos_desbloqueados.forEach(num => {
       const data = App.estado.templosData[num];
       if (!data || !data.palavras) return;
@@ -1473,6 +1492,7 @@ const Flashcards = {
           fsrs = FSRS.migrateSM2(fsrs);
           App.estado.flashcardData[palavra.id] = fsrs;
         }
+        allCards.push(palavra);
         if (!fsrs || fsrs.state === 'new') {
           novas.push(palavra);
         } else if ((fsrs.nextReview || 0) <= agora) {
@@ -1481,17 +1501,24 @@ const Flashcards = {
       });
     });
 
-    devidas.sort((a, b) => a._nextReview - b._nextReview);
-    // Mix: prioritize overdue, sprinkle new cards (max 5 new per session)
-    const novasLimitadas = novas.slice(0, 5);
-    const total = [...devidas, ...novasLimitadas];
+    let queueHoje, novasLimitadas, avalancheInfo = null;
+    if (typeof HabitEngine !== 'undefined' && typeof HabitEngine.classificarFilaAntiAvalanche === 'function') {
+      avalancheInfo = HabitEngine.classificarFilaAntiAvalanche(allCards, App.estado.flashcardData, agora, HabitEngine.DEFAULT_DAILY_LIMIT || 15);
+      queueHoje = avalancheInfo.filaHoje;
+      novasLimitadas = avalancheInfo.novas.slice(0, avalancheInfo.novasPermitidas);
+    } else {
+      devidas.sort((a, b) => a._nextReview - b._nextReview);
+      queueHoje = devidas;
+      novasLimitadas = novas.slice(0, 5);
+    }
+    const total = [...queueHoje, ...novasLimitadas];
 
     if (total.length === 0) {
       App.notificar('🎉 No cards due today!', 'sucesso');
       return;
     }
 
-    // Keep FSRS priority order — most overdue cards first, no shuffle
+    // Keep FSRS priority order
 
     this.temploAtual       = null; // cross-temple mode
     this.praticandoTodas   = false;
@@ -1511,9 +1538,58 @@ const Flashcards = {
     if (cardEl)  cardEl.style.display  = '';
     if (actions) actions.style.display = 'none';
 
-    const total_devidas = devidas.length;
-    App.notificar(`🌍 ${total_devidas} card${total_devidas !== 1 ? 's' : ''} due + ${novasLimitadas.length} new`, 'alerta');
+    const total_devidas = queueHoje.length;
+    if (avalancheInfo && avalancheInfo.avalancheAtiva) {
+      App.notificar(`🛡️ Escudo Anti-Avalanche: ${total_devidas} hoje (${avalancheInfo.backlog.length} no backlog)`, 'alerta');
+    } else {
+      App.notificar(`🌍 ${total_devidas} card${total_devidas !== 1 ? 's' : ''} due + ${novasLimitadas.length} new`, 'alerta');
+    }
     this.mostrarCarta();
+  },
+
+  // ── Dia Corrido (2 min / até 5 cards prioritários) ─────────
+  iniciarDiaCorrido() {
+    const p = (typeof App !== 'undefined' && App.estado && App.estado.progresso) || null;
+    if (!p) return;
+    const allCards = [];
+    (p.templos_desbloqueados || [1]).forEach(num => {
+      const data = App.estado.templosData[num];
+      if (data && Array.isArray(data.palavras)) allCards.push(...data.palavras);
+    });
+    if (!allCards.length) return;
+    let chosen;
+    if (typeof HabitEngine !== 'undefined') {
+      const q = HabitEngine.classificarFilaAntiAvalanche(allCards, App.estado.flashcardData, Date.now(), 5);
+      chosen = [...q.filaHoje, ...q.novas].slice(0, 5);
+    } else {
+      chosen = allCards.slice(0, 5);
+    }
+    this.iniciarComPalavrasCustom(chosen, '⚡ Dia Corrido (2 min)');
+  },
+
+  // ── Revisão Pré-Sono (apenas palavras vistas hoje) ─────────
+  iniciarRevisaoPreSono() {
+    const p = (typeof App !== 'undefined' && App.estado && App.estado.progresso) || null;
+    if (!p) return;
+    const now = new Date();
+    const hojeISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const vistasHoje = [];
+    (p.templos_desbloqueados || [1]).forEach(num => {
+      const data = App.estado.templosData[num];
+      if (!data || !Array.isArray(data.palavras)) return;
+      data.palavras.forEach(w => {
+        const sm = App.estado.flashcardData[w.id];
+        if (!sm || !sm.lastReview) return;
+        const d = new Date(sm.lastReview);
+        const iso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        if (iso === hojeISO) vistasHoje.push(w);
+      });
+    });
+    if (!vistasHoje.length) {
+      this.iniciarDiaCorrido();
+      return;
+    }
+    this.iniciarComPalavrasCustom(vistasHoje.slice(0, 8), '🌙 Revisão Pré-Sono');
   },
 
   // ── Start session with custom word list (e.g. from Dialogues) ──

@@ -483,6 +483,9 @@ const AppTemplos = {
       grid.appendChild(card);
     }
     this.renderizarParolaDia();
+    if (typeof HabitEngine !== 'undefined' && typeof HabitEngine.renderTodayHero === 'function') {
+      HabitEngine.renderTodayHero();
+    }
   },
 
   estudarTemplo(temploNum) {

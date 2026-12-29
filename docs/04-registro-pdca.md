@@ -75,3 +75,21 @@
 5. **Ação corretiva:** bump conjunto (`sw.js` `english-v1145` + `?v=1144` nos CSS alterados) e revalidação ao vivo confirmando `PASS`.
 
 **Rollback:** tag anotada `v2-e1-fechada` (sem migrations destrutivas; `data/temple-36.json` aditivo).
+
+### Fechamento Etapa `v2-E2` (`/check` + `/act` → tag `v2-e2-fechada`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Sintaxe JS (`node --check js/**/*.js`) | ✅ | `ALL JS SYNTAX OK` |
+| Suíte unitária/integração (`npm test`) | ✅ | `224/224` + `10/10` (`vocab.test.js`) — inclui `tests/v2_e2_habit_fsrs.test.js` (`8/8`) e `tests/fsrs_integrity.test.js` |
+| Paridade PWA (`tests/pwa_integrity.test.js`) | ✅ | `sw.js` `english-v1146` com `habit_engine.{css,js}?v=1146` |
+| Onboarding comportamental (`B=MAP` + `Se–Então`) | ✅ | QA ao vivo `http://localhost:8089/?cb=1146`: 3 passos interativos gravando lente, tempo mínimo e gatilho |
+| Hero `"Hoje"` acima da dobra + 3 Lentes + Bento Grid | ✅ | Mobile `390×844` claro/escuro (`y=167..560`), `0` overflow, `0` overlap, troca instantânea `B1–B2` → `A1–A2` |
+| Ação `"⚡ Dia Corrido (2 min)"` | ✅ | Abriu `#flashcards` com sessão real `1/5` (`hello`), sem estado vazio |
+| Perfil → Competência Real + Lentes | ✅ | Desktop `1280×800`: 4 métricas (≥21d, ≥7d, semana, A1–A2) + pílulas |
+| Console / Rede | ✅ | `0` erros de console, `0` HTTP `>= 400` |
+
+**5 Porquês (desvio de nome de método evitado antes do teste):**
+No rascunho inicial de `HabitEngine`, cogitou-se `iniciarRevisaoGeral()`, mas a inspeção direta de `js/flashcards.js` mostrou `initRevisaoGeral()`. A correção antes da execução evitou falha em runtime.
+
+**Rollback:** tag anotada `v2-e2-fechada` (migração aditiva em `en_progress` + FSRS-5 compatível com cards antigos).

@@ -6,7 +6,7 @@
 //   • Google Fonts   → stale-while-revalidate (cached after 1st load)
 // ============================================================
 
-const CACHE = 'english-v1145';
+const CACHE = 'english-v1146';
 
 // All critical assets required for 100% offline functionality
 const STATIC = [
@@ -34,6 +34,8 @@ const STATIC = [
   './css/phrasal_verbs.css?v=1129',
   './css/theme_studio.css',
   './css/theme_studio.css?v=1139',
+  './css/habit_engine.css',
+  './css/habit_engine.css?v=1146',
   // Decoupled i18n locales
   './data/locales/pt-BR.json',
   './data/locales/en-US.json',
@@ -48,7 +50,7 @@ const STATIC = [
   './js/app/navigation.js?v=1125',
   './js/app/xp.js?v=1125',
   './js/app/tts.js?v=1125',
-  './js/app/templos.js?v=1125',
+  './js/app/templos.js?v=1146',
   './js/app/bootstrap.js?v=1125',
   './js/core.js?v=1125',
   './js/dialogues.js?v=1125',
@@ -60,20 +62,21 @@ const STATIC = [
   './js/pronunciation.js?v=1125',
   './js/ebbinghaus.js',
   './js/ebbinghaus.js?v=1137',
-  './js/flashcards.js?v=1138',
+  './js/flashcards.js?v=1146',
   './js/grammar.js?v=1138',
   './js/phrasal_verbs.js',
   './js/phrasal_verbs.js?v=1129',
   './js/heatmap.js?v=1125',
-  './js/onboarding.js?v=1125',
+  './js/onboarding.js?v=1146',
+  './js/habit_engine.js?v=1146',
   './js/backup_reminder.js?v=1125',
-  './js/profile.js?v=1125',
+  './js/profile.js?v=1146',
   './js/progression.js?v=1125',
   './js/quiz.js?v=1138',
   './js/theme_studio.js?v=1139',
   './js/vocab.js?v=1138',
   './js/i18n.js?v=1125',
-  './js/notificacoes.js?v=1125',
+  './js/notificacoes.js?v=1146',
   './js/tour.js?v=1125',
   './js/stories/loader.js?v=1125',
   './js/stories/paginator.js?v=1125',

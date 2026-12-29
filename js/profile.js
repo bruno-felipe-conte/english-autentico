@@ -74,6 +74,7 @@ const Profile = {
     container.innerHTML = `
       <!-- Stats grid -->
       <div class="profile-grid profilo-grid">
+        ${typeof HabitEngine !== 'undefined' && typeof HabitEngine.renderCompetenciaCard === 'function' ? HabitEngine.renderCompetenciaCard() : ''}
 
         <!-- General stats -->
         <div class="profile-card profilo-card">
