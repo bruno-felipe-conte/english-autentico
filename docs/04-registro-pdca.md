@@ -127,3 +127,23 @@ No rascunho inicial de `HabitEngine`, cogitou-se `iniciarRevisaoGeral()`, mas a 
 `_htmlFase3Tabela()` injetava `u.tabela_visual` direto sem converter Markdown em `<table>`. Corrigido com `_renderTabelaVisual()` escapado + wrapper `overflow-x:auto` e coberto por teste unitário + QA ao vivo.
 
 **Rollback:** tag anotada `v2-e4-fechada`.
+
+### Fechamento Etapa `v2-E5` (`/check` + `/act` → tag `v2-e5-fechada`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Sintaxe JS (`node --check js/**/*.js`) | ✅ | `ALL JS SYNTAX OK` |
+| Scan de segurança (`eval` / `new Function` / chaves / `console.*getKey`) | ✅ | `SECURITY SCAN CLEAN` |
+| Suíte unitária/integração (`npm test`) | ✅ | `240/240` + `10/10` (`vocab.test.js`) — inclui `tests/v2_e5_byok_hybrid.test.js` (`7/7`), `tests/pwa_integrity.test.js` (`4/4`) e `tests/security.test.js` |
+| Paridade PWA (`sw.js` `english-v1149`) & CSP | ✅ | `connect-src` restrito a `generativelanguage.googleapis.com` e `api.openai.com` sem wildcards; `byok_ai.{css,js}?v=1149` e `profile.js?v=1149` pré-cacheados |
+| `#byok-profile-card` em Desktop `1280×800` e Mobile `390×844` | ✅ | QA ao vivo em `http://localhost:8089/?cb=1149#profile`: aviso local visível, status offline, `#byok-key-input` `type="password"`, `#byok-persist-check` desmarcado (`sessionStorage`), botão apagar em 1 clique, `0` overflow |
+| Modal Roleplay (`🎭 Abrir Roleplay` + `#mobile-explore-sheet`) | ✅ | 4 cenários reais (`airport`, `coffee`, `interview`, `restaurant`), troca de contexto, resposta rápida + feedback educativo offline em PT, fecha com `Escape`, `0` overflow mobile |
+| Modal Gerador `i+1` (`✨ Gerador i+1`) | ✅ | Prompt JSON compatível com `IAImport` (`"testo"`, `"parole"`, `"portugues"`), troca de nível `B1 → B2` atualiza `CEFR B2` |
+| Console / Rede | ✅ | `0` console errors, `0` pageerrors, `0` HTTP `>= 400` (50 requisições) |
+
+**5 Porquês (prevenção de vazamento de chave BYOK em URL/backup):**
+1. Por que evitamos query string `?key=` na API Gemini? Porque URLs podem aparecer em histórico, proxy logs ou diagnósticos de rede.
+2. Por que usamos `sessionStorage` por padrão? Para minimizar janela de exposição em dispositivos compartilhados (`localStorage` exige opt-in explícito).
+3. **Ação preventiva:** cabeçalho `x-goog-api-key` (Gemini) / `Authorization: Bearer` (OpenAI), exclusão garantida de `Profile.exportBackup()` e teste automatizado `tests/v2_e5_byok_hybrid.test.js`.
+
+**Rollback:** tag anotada `v2-e5-fechada` (módulo `js/byok_ai.js` 100% opcional e aditivo; nenhuma migration destrutiva).

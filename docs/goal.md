@@ -1,11 +1,11 @@
-# Meta da Etapa `v2-E4` — Craft Editorial Awwwards (Caminho B), NMA Step Scrubber, View Transitions & Modo Foco
+# Meta da Etapa `v2-E5` — Camada Híbrida Opcional (BYOK: Roleplay & Gerador `i+1` com Fallback Offline)
 
-**Objetivo (1 frase):** Elevar a experiência visual e de foco do English Autêntico ao padrão editorial (Caminho B), traduzindo os 30 títulos A1 de Gramática no modo `PT`, destacando a próxima lição (`✨ Comece aqui`), adicionando `Step Scrubber` NMA, `View Transitions API` (com fallback e `prefers-reduced-motion`) e **Modo Foco Imersivo**.
+**Objetivo (1 frase):** Entregar uma camada híbrida estritamente opcional e isolada (`js/byok_ai.js` + `css/byok_ai.css`) que habilita **Roleplay situacional** (4 cenários reais) e **Gerador de micro-histórias `i+1`** focado nas palavras difíceis do FSRS, com **degradação graciosa 100% offline** (prompt copiável compatível com `IAImport`), chave BYOK mantida localmente com exclusão em 1 clique e zero vazamento para backups/logs/código.
 
-## Resultados Mensuráveis
+## Resultados Mensáveis
 | Métrica | Valor-Alvo | Como Medir |
 |---|---|---|
-| `EditorialCraft` (`RNF-07`, `RF-12`) | `transition()` respeita `prefers-reduced-motion`; `toggleFocusMode()` oculta chrome e exibe `#focus-exit-bar` | `tests/v2_e4_editorial_nma.test.js` + QA ao vivo |
-| NMA `RF-11` | `GRAMMAR_PT_TITLES` (30 A1 em PT), badge `✨ Comece aqui` na 1ª lição pendente, `.nma-scrubber` + botão `🎯 Modo Foco` na lição aberta | `tests/v2_e4_editorial_nma.test.js` + QA ao vivo |
-| Tipografia Unificada (`B-09`) | Zero ocorrências de `'Cinzel'` hardcoded em `css/components.css` | `tests/v2_e4_editorial_nma.test.js` |
-| Regressão & PWA | `node --check` 0 erros, `npm test` 100% verde, `sw.js` `english-v1148` íntegro, `0` console errors | `npm test` + QA ao vivo |
+| Isolamento de Chave BYOK (`RNF-05`) | Chave em `sessionStorage` por padrão (`en_byok_key`), opt-in explícito em `localStorage`; `clearKey()` remove ambos; ausente em `Profile.exportBackup()`; zero log da chave | `tests/v2_e5_byok_hybrid.test.js` |
+| Roleplay Situacional (`RF-13`) | 4 cenários reais (`airport`, `coffee`, `interview`, `restaurant`), TTS via `App.speak`, avaliação/dica offline sem chave e integração opcional Gemini/OpenAI com chave | `tests/v2_e5_byok_hybrid.test.js` + QA ao vivo |
+| Gerador `i+1` Pessoal (`RF-14`) | `coletarPalavrasDificeis()` prioriza lapsos/erros e baixa estabilidade no FSRS; gera prompt JSON compatível com `IAImport` (fallback offline) ou história sanitizada em `en_stories_custom` via BYOK | `tests/v2_e5_byok_hybrid.test.js` + QA ao vivo |
+| CSP & Offline-First (`RNF-03`, `RNF-06`, `RNF-08`) | `connect-src` adiciona apenas `https://generativelanguage.googleapis.com` e `https://api.openai.com`; `sw.js` `english-v1149` íntegro; zero dependências runtime em `package.json`; `npm test` 100% verde | `tests/pwa_integrity.test.js` + `tests/security.test.js` + `tests/v2_e5_byok_hybrid.test.js` |

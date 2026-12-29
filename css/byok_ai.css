@@ -1,0 +1,447 @@
+/* =============================================================================
+   CSS/BYOK_AI.CSS --- Camada Híbrida Opcional BYOK, Roleplay & Gerador i+1 (v2-E5)
+   ============================================================================= */
+
+.byok-card {
+  grid-column: 1 / -1;
+}
+
+.byok-privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #2E6A3E;
+  background: rgba(61, 122, 74, 0.12);
+  border: 1px solid rgba(61, 122, 74, 0.28);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  margin: 0.25rem 0 0.65rem;
+}
+
+body.dark-mode .byok-privacy-badge {
+  color: #8FD6A1;
+  background: rgba(61, 122, 74, 0.22);
+  border-color: rgba(143, 214, 161, 0.34);
+}
+
+.byok-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.2rem 0.62rem;
+  background: rgba(0, 62, 138, 0.08);
+  color: var(--cor-veneziano);
+  border: 1px solid rgba(0, 62, 138, 0.2);
+}
+
+body.dark-mode .byok-status-pill {
+  background: rgba(133, 184, 242, 0.14);
+  color: #B8D6F8;
+  border-color: rgba(133, 184, 242, 0.32);
+}
+
+.byok-status-pill.ativa {
+  background: rgba(61, 122, 74, 0.14);
+  color: #2E6A3E;
+  border-color: rgba(61, 122, 74, 0.34);
+}
+
+body.dark-mode .byok-status-pill.ativa {
+  color: #8FD6A1;
+  background: rgba(61, 122, 74, 0.25);
+}
+
+.byok-desc {
+  font-size: 0.84rem;
+  color: var(--cor-pietra);
+  line-height: 1.5;
+  margin: 0 0 0.85rem;
+}
+
+.byok-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.8rem;
+}
+
+.byok-actions-row .btn-primario,
+.byok-actions-row .btn-secondario {
+  min-height: 42px;
+  font-size: 0.84rem;
+}
+
+.byok-details {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 0.7rem;
+  margin-top: 0.4rem;
+}
+
+body.dark-mode .byok-details {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.byok-details summary {
+  cursor: pointer;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--cor-inchiostro);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.byok-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.byok-form {
+  margin-top: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  background: var(--cor-pergaminho);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 0.85rem;
+}
+
+body.dark-mode .byok-form {
+  background: #1C1816;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.byok-field-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cor-inchiostro);
+  margin-bottom: 0.25rem;
+}
+
+.byok-input,
+.byok-select,
+.byok-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1.5px solid rgba(92, 77, 62, 0.28);
+  background: var(--cor-marmore);
+  color: var(--cor-inchiostro);
+  font-family: var(--fonte-ui);
+  font-size: 0.86rem;
+  padding: 0.55rem 0.7rem;
+}
+
+body.dark-mode .byok-input,
+body.dark-mode .byok-select,
+body.dark-mode .byok-textarea {
+  background: #12100E;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #FAF7F2;
+}
+
+.byok-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--cor-pietra);
+  line-height: 1.4;
+}
+
+.byok-checkbox-row input {
+  margin-top: 0.18rem;
+  flex-shrink: 0;
+}
+
+.byok-feedback {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  min-height: 1.1rem;
+  color: var(--cor-pietra);
+}
+
+.byok-feedback.ok {
+  color: #2E6A3E;
+  font-weight: 600;
+}
+
+body.dark-mode .byok-feedback.ok {
+  color: #8FD6A1;
+}
+
+.byok-feedback.warn {
+  color: #8F5E10;
+  font-weight: 600;
+}
+
+body.dark-mode .byok-feedback.warn {
+  color: #F2C97D;
+}
+
+/* Modais (Roleplay & Gerador i+1) */
+.byok-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3200;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.byok-modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  background: var(--cor-marmore);
+  color: var(--cor-inchiostro);
+  border: 1px solid rgba(0, 62, 138, 0.16);
+  padding: 1.2rem 1.25rem;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+  font-family: var(--fonte-ui);
+}
+
+body.dark-mode .byok-modal-box {
+  background: #1B1816;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #FAF7F2;
+}
+
+.byok-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.byok-modal-title {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  color: var(--cor-inchiostro);
+}
+
+.byok-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: var(--cor-pergaminho);
+  color: var(--cor-inchiostro);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+body.dark-mode .byok-modal-close {
+  background: #2A2522;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #FAF7F2;
+}
+
+.byok-scenarios-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+@media (max-width: 560px) {
+  .byok-scenarios-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.byok-scenario-btn {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(0, 0, 0, 0.1);
+  background: var(--cor-pergaminho);
+  color: var(--cor-inchiostro);
+  padding: 0.45rem 0.5rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+body.dark-mode .byok-scenario-btn {
+  background: #26211E;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #FAF7F2;
+}
+
+.byok-scenario-btn.ativo {
+  border-color: var(--cor-veneziano);
+  background: rgba(0, 62, 138, 0.1);
+  color: var(--cor-veneziano);
+}
+
+body.dark-mode .byok-scenario-btn.ativo {
+  border-color: #85B8F2;
+  background: rgba(133, 184, 242, 0.16);
+  color: #D2E7FF;
+}
+
+.byok-chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 0.7rem;
+  border-radius: 12px;
+  background: var(--cor-pergaminho);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  margin-bottom: 0.7rem;
+}
+
+body.dark-mode .byok-chat-log {
+  background: #12100E;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.byok-msg {
+  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  max-width: 92%;
+}
+
+.byok-msg.npc {
+  align-self: flex-start;
+  background: var(--cor-marmore);
+  border: 1px solid rgba(0, 62, 138, 0.16);
+  color: var(--cor-inchiostro);
+}
+
+body.dark-mode .byok-msg.npc {
+  background: #231F1D;
+  border-color: rgba(133, 184, 242, 0.25);
+  color: #FAF7F2;
+}
+
+.byok-msg.user {
+  align-self: flex-end;
+  background: var(--cor-veneziano);
+  color: #FFFFFF;
+}
+
+.byok-msg-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.85;
+  margin-bottom: 0.2rem;
+}
+
+.byok-speak-btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.78rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 6px;
+}
+
+.byok-msg-feedback {
+  margin-top: 0.35rem;
+  padding-top: 0.3rem;
+  border-top: 1px dashed rgba(92, 77, 62, 0.25);
+  font-size: 0.77rem;
+  color: var(--cor-pietra);
+}
+
+.byok-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.byok-chip {
+  border: 1px solid rgba(0, 62, 138, 0.25);
+  background: rgba(0, 62, 138, 0.06);
+  color: var(--cor-veneziano);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.dark-mode .byok-chip {
+  border-color: rgba(133, 184, 242, 0.35);
+  background: rgba(133, 184, 242, 0.12);
+  color: #D2E7FF;
+}
+
+.byok-words-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin: 0.5rem 0 0.8rem;
+}
+
+.byok-word-pill {
+  font-size: 0.76rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(200, 138, 30, 0.14);
+  border: 1px solid rgba(200, 138, 30, 0.35);
+  color: #7A4F07;
+  font-weight: 600;
+}
+
+body.dark-mode .byok-word-pill {
+  color: #F6CF83;
+  background: rgba(200, 138, 30, 0.2);
+}
+
+.byok-prompt-pre {
+  background: var(--cor-pergaminho);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding: 0.7rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow-y: auto;
+  color: var(--cor-inchiostro);
+  margin: 0 0 0.65rem;
+}
+
+body.dark-mode .byok-prompt-pre {
+  background: #12100E;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #EAE2D6;
+}

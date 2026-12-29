@@ -72,7 +72,16 @@ flowchart TD
 | **`EditorialCraft.toggleFocusMode`** | Estado booleano `body.focus-mode` | Listener único `Escape` | Não persistido (sempre sai ao voltar para `temples`/`profile`) | `js/editorial_craft.js` | Acionado em `Grammar` |
 | **NMA `GRAMMAR_PT_TITLES` + `.nma-scrubber`** | Lê `I18n.idioma` e `etapaAtual` | Síncrono | Preserva `grammatica_completadas` | `js/grammar.js` | Zero alteração em `data/grammar.json` |
 
-## 7. Task List Atômica (`v2-E1`..`v2-E3` fechadas · `v2-E4` atual)
+## 7. Tabela das 5 Fronteiras — Etapa `v2-E5` (`ByokAI` Híbrido Opcional)
+
+| Operação | **Leitura** | **Tempo** | **Estado** | **Módulo** | **Ciclo** |
+|---|---|---|---|---|---|
+| **`saveKey` / `getKey` / `hasKey` / `clearKey`** | Lê/grava `en_byok_config` (somente `{ provider, persist }`) e chave em `sessionStorage['en_byok_key']` (padrão) ou `localStorage['en_byok_key']` (opt-in explícito) | Síncrono; nunca registra chave em log | Excluído de `Profile.exportBackup()`; `clearKey()` remove ambos os armazenamentos | `js/byok_ai.js` API única | Nunca obrigatório; app segue 100% offline |
+| **`sendRoleplayTurn(scenarioId, level, userReply)`** | Valida cenário (`airport`, `coffee`, `interview`, `restaurant`), sanitiza entrada e saída | Offline instantâneo se sem chave/rede; `fetch` com timeout `15s` e abort seguro se chave configurada | Histórico apenas em memória da sessão do modal | `js/byok_ai.js` | Degrada graciosamente para feedback educativo + prompt copiável `IAImport` |
+| **`coletarPalavrasDificeis` / `buildIPlusOneStoryPrompt`** | Lê `flashcardData` e `vocabCache` (somente leitura) | Síncrono O(n log n) | Não muta saves; ao importar história gerada via BYOK, sanitiza e adiciona de forma aditiva em `en_stories_custom` | `js/byok_ai.js` | Schema 100% compatível com `StoriesLoader._normalize` e `IAImport` |
+| **CSP `connect-src`** | Lista explícita de domínios em `index.html:31` | Estático | Adiciona apenas `https://generativelanguage.googleapis.com` e `https://api.openai.com` | `index.html` | Sem wildcards; sem backend próprio |
+
+## 8. Task List Atômica (`v2-E1`..`v2-E4` fechadas · `v2-E5` atual)
 1. **[T1]** Popular `data/temple-36.json` (20 palavras B2) + corrigir `TEMPLO_NIVEL_MINIMO[36] = 7`, interpolação `{a}/{b}` em `js/app/templos.js` e `/ 50` dinâmico em `js/profile.js`.
 2. **[T2]** WCAG 2.2 AA & Tipografia em `index.html`, `css/variables.css`, `css/english.css`, `css/header.css` e `css/components.css` (remover `user-scalable=no`, consolidar `Inter` + `Lora`, remover sobrescrita dark mode em `english.css`, corrigir contraste `.onb-card h3`, remover textos italianos residuais em HTML e `ia-box-livro`).
 3. **[T3]** Coerência PT/EN e bugs em `js/profile.js`, `js/i18n.js`, `data/locales/pt-BR.json`, `data/locales/en-US.json`, `js/notificacoes.js` e `js/pronunciation.js`.

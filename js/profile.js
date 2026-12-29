@@ -255,6 +255,9 @@ const Profile = {
         <!-- Personalização de Aparência & Arte Vetorial IA -->
         ${(typeof ThemeStudio !== 'undefined' && typeof ThemeStudio.renderCard === 'function') ? ThemeStudio.renderCard() : ''}
 
+        <!-- Camada Híbrida Opcional BYOK (Roleplay & Gerador i+1) -->
+        ${(typeof ByokAI !== 'undefined' && typeof ByokAI.renderProfileCard === 'function') ? ByokAI.renderProfileCard() : ''}
+
       </div>`;
 
     // Render conquistas badges

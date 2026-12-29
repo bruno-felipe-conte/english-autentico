@@ -1,7 +1,7 @@
 # Threat Model (STRIDE) — English Autêntico PWA
 
-**Última atualização:** 2026-12-29 (Etapa `v2-E1`)  
-**Arquitetura:** Client-side PWA 100% offline-first (zero backend próprio). Camada BYOK opcional prevista apenas em `v2-E5`.
+**Última atualização:** 2026-12-29 (Etapa `v2-E5`)  
+**Arquitetura:** Client-side PWA 100% offline-first (zero backend próprio). Camada BYOK opcional entregue e isolada em `js/byok_ai.js` (`v2-E5`).
 
 ## 1. Análise STRIDE por Fronteira de Confiança
 
@@ -12,7 +12,7 @@
 | **`localStorage` / IndexedDB** | **T**ampering / **D**enial of Service (`QuotaExceededError`) | Baixo | Guards `Number.isFinite` no FSRS (`js/flashcards.js`), fallback de `QuotaExceededError` em `js/app/state.js` (`e1-fechada`), `BackupReminder`. | ✅ Mitigado |
 | **Fontes & CDN (`driver.js`, Google Fonts)** | **T**ampering (Supply Chain) | Baixo | Reduzido de 6 para 2 famílias de fonte em `v2-E1`; SW aplica `stale-while-revalidate`. *(Avaliar SRI / self-host em `v2-E4` — registrado em `docs/05-buracos.md`.)* | 🟡 Monitorado |
 | **Notificações / Microfone (`SpeechRecognition`, `MediaRecorder`)** | **I**nformation Disclosure (Privacidade de voz) | Baixo | Áudio permanece 100% no dispositivo; permissão só solicitada sob clique explícito do usuário; `verifyContextoSeguro()` em `pronunciation.js`. | ✅ Mitigado |
-| **Futura Camada BYOK (`v2-E5`)** | **I**nformation Disclosure (Vazamento de API Key) | Alto (futuro) | Chave apenas em armazenamento local sob opt-in explícito, nunca enviada a servidor próprio, nunca em logs/commits, botão de apagar em 1 clique. | 📋 Planejado `v2-E5` |
+| **Camada Híbrida BYOK (`v2-E5`)** | **I**nformation Disclosure (Vazamento de API Key) / **T**ampering (XSS em resposta de LLM) | Alto (mitigado) | Chave isolada em `sessionStorage` por padrão (opt-in explícito para `localStorage`), jamais enviada a servidor próprio, jamais logada nem incluída em `Profile.exportBackup()`, botão de limpeza em 1 clique (`clearKey()`). CSP `connect-src` restrita a `generativelanguage.googleapis.com` e `api.openai.com`. Toda resposta/história gerada é sanitizada via `Sanitize.escapeHtml` antes de renderizar ou salvar. | ✅ Mitigado (`v2-E5`) |
 
 ## 2. Checklist OWASP ASVS / MASVS (Recorte PWA Offline)
 - [x] Zero segredos/credenciais em código-fonte, datasets ou `sw.js`.
