@@ -85,9 +85,9 @@
 | **RF-08** | Ponte `i+1` (Laufer 95%) em Stories/Dialogues/Songs | P2–P3 | Offline | `v2-E3` | `tests/v2_e3_i1_mining_shadowing.test.js` + QA ao vivo | `CONCLUÍDO (v2-E3)` |
 | **RF-09** | Mineração de frases em 1 toque para Flashcards | P2–P3 | Offline | `v2-E3` | `tests/v2_e3_i1_mining_shadowing.test.js` | `CONCLUÍDO (v2-E3)` |
 | **RF-10** | Shadowing 2.0 + Output baixa ansiedade | P1–P3 | Offline | `v2-E3` | `tests/v2_e3_i1_mining_shadowing.test.js` + QA ao vivo | `CONCLUÍDO (v2-E3)` |
-| **RF-11** | Micro-lições NMA 7 passos com *step scrubber* | P1–P2 | Offline | E4 | E2E Grammar | `DISCOVERY` |
-| **RF-12** | Modo Foco Imersivo + View Transitions + filtros | P2–P3 | Offline | E4 | E2E + visual | `DISCOVERY` |
-| **RNF-07** | View Transitions com fallback e reduced-motion | P1–P3 | Offline | E4 | E2E | `DISCOVERY` |
+| **RF-11** | Micro-lições NMA 7 passos com *step scrubber* | P1–P2 | Offline | `v2-E4` | `tests/v2_e4_editorial_nma.test.js` + QA ao vivo | `CONCLUÍDO (v2-E4)` |
+| **RF-12** | Modo Foco Imersivo + View Transitions + filtros | P2–P3 | Offline | `v2-E4` | `tests/v2_e4_editorial_nma.test.js` + QA ao vivo | `CONCLUÍDO (v2-E4)` |
+| **RNF-07** | View Transitions com fallback e reduced-motion | P1–P3 | Offline | `v2-E4` | `tests/v2_e4_editorial_nma.test.js` | `CONCLUÍDO (v2-E4)` |
 | **RF-13** | Roleplay conversacional opcional (BYOK / IAImport) | P2–P3 | Híbrida | E5 | Unit mock + offline fallback | `DISCOVERY` |
 | **RF-14** | Gerador opcional de conteúdo `i+1` (BYOK / IAImport) | P2–P3 | Híbrida | E5 | Unit mock + offline fallback | `DISCOVERY` |
 | **RNF-03** | Offline-first & zero runtime deps no núcleo | P1–P3 | Offline | E1–E5 | `package.json` + E2E offline | `DISCOVERY` |

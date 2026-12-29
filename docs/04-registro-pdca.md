@@ -109,3 +109,21 @@ No rascunho inicial de `HabitEngine`, cogitou-se `iniciarRevisaoGeral()`, mas a 
 `_extractStoryText(s)` assumia `s.testo` como string, mas `data/stories.json` armazena `s.testo` como array de objetos `{ ingles, portugues, vocabulario }`. Corrigido + teste automatizado com o JSON real impedindo regressão.
 
 **Rollback:** tag anotada `v2-e3-fechada`.
+
+### Fechamento Etapa `v2-E4` (`/check` + `/act` → tag `v2-e4-fechada`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Sintaxe JS (`node --check js/**/*.js`) | ✅ | `ALL JS SYNTAX OK` |
+| Suíte unitária/integração (`npm test`) | ✅ | `233/233` + `10/10` (`vocab.test.js`) |
+| `tests/v2_e4_editorial_nma.test.js` + `pwa_integrity` | ✅ | `9/9` (`sw.js` `english-v1148b`) |
+| `#grammar` 30 títulos A1 em PT + badge `✨ Comece aqui` | ✅ | QA ao vivo em `1280×800` e `390×844` |
+| `.nma-scrubber` + tabela Markdown → `<table>` HTML real | ✅ | `Etapa X de 4` / `%`; `tableCount: 1` (5 colunas × 7 linhas), zero `|---|` cru, scroll interno em `390×844` |
+| Modo Foco Imersivo (`🎯 Modo Foco` / `✕ Sair`) | ✅ | Header e bottom-nav ocultos em foco; restaurados ao sair |
+| Tipografia unificada em `css/components.css` | ✅ | `42 → 0` ocorrências de `'Cinzel'` hardcoded |
+| Console / Rede | ✅ | `0` console errors, `0` HTTP `>= 400`, `0` overflow |
+
+**5 Porquês (desvio `|---|` cru em `Fase 3: Tabela`):**
+`_htmlFase3Tabela()` injetava `u.tabela_visual` direto sem converter Markdown em `<table>`. Corrigido com `_renderTabelaVisual()` escapado + wrapper `overflow-x:auto` e coberto por teste unitário + QA ao vivo.
+
+**Rollback:** tag anotada `v2-e4-fechada`.

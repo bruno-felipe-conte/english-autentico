@@ -6,7 +6,7 @@
 //   • Google Fonts   → stale-while-revalidate (cached after 1st load)
 // ============================================================
 
-const CACHE = 'english-v1147b';
+const CACHE = 'english-v1148b';
 
 // All critical assets required for 100% offline functionality
 const STATIC = [
@@ -29,13 +29,15 @@ const STATIC = [
   './css/english.css',
   './css/english.css?v=1147',
   './css/components.css',
-  './css/components.css?v=1144',
+  './css/components.css?v=1148',
   './css/phrasal_verbs.css',
   './css/phrasal_verbs.css?v=1129',
   './css/theme_studio.css',
   './css/theme_studio.css?v=1139',
   './css/habit_engine.css',
   './css/habit_engine.css?v=1146',
+  './css/editorial_craft.css',
+  './css/editorial_craft.css?v=1148',
   // Decoupled i18n locales
   './data/locales/pt-BR.json',
   './data/locales/en-US.json',
@@ -47,7 +49,7 @@ const STATIC = [
   './js/audio.js?v=1125',
   './js/conquistas.js?v=1125',
   './js/app/state.js?v=1125',
-  './js/app/navigation.js?v=1125',
+  './js/app/navigation.js?v=1148',
   './js/app/xp.js?v=1125',
   './js/app/tts.js?v=1125',
   './js/app/templos.js?v=1146',
@@ -63,12 +65,13 @@ const STATIC = [
   './js/ebbinghaus.js',
   './js/ebbinghaus.js?v=1137',
   './js/flashcards.js?v=1146',
-  './js/grammar.js?v=1138',
+  './js/grammar.js?v=1148b',
   './js/phrasal_verbs.js',
   './js/phrasal_verbs.js?v=1129',
   './js/heatmap.js?v=1125',
   './js/onboarding.js?v=1146',
   './js/habit_engine.js?v=1146',
+  './js/editorial_craft.js?v=1148',
   './js/backup_reminder.js?v=1125',
   './js/profile.js?v=1146',
   './js/progression.js?v=1125',

@@ -108,6 +108,9 @@ const AppNavigation = {
 
     // Fecha overlays que podem cobrir ou interceptar a nova seção
     this.fecharExploreHub();
+    if (typeof EditorialCraft !== 'undefined' && (secao === 'temples' || secao === 'profile')) {
+      EditorialCraft.exitFocusMode();
+    }
     if (typeof Stories !== 'undefined' && typeof Stories.closeReader === 'function') {
       const readerOverlay = document.getElementById('book-reader-overlay');
       if (readerOverlay && readerOverlay.style.display !== 'none' && secao !== 'stories') {
@@ -121,23 +124,31 @@ const AppNavigation = {
       try { history.replaceState(null, '', '#' + secao); } catch (e) { console.error('[core:nav] history error:', e); }
     }
 
-    // Update sidebar tab buttons
-    document.querySelectorAll('.nav-tab').forEach(btn => {
-      const s = sectionMap[String(btn.dataset.section || '').toLowerCase()] || btn.dataset.section;
-      btn.classList.toggle('ativa', s === secao);
-    });
+    const applyNavDOM = () => {
+      // Update sidebar tab buttons
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const s = sectionMap[String(btn.dataset.section || '').toLowerCase()] || btn.dataset.section;
+        btn.classList.toggle('ativa', s === secao);
+      });
 
-    // Update bottom nav buttons (5-tab thumb zone mapping)
-    const activeGroup = this._bottomNavGroup(secao);
-    document.querySelectorAll('#bottom-nav button').forEach(btn => {
-      const s = btn.dataset.section;
-      btn.classList.toggle('ativa', s === activeGroup);
-    });
+      // Update bottom nav buttons (5-tab thumb zone mapping)
+      const activeGroup = this._bottomNavGroup(secao);
+      document.querySelectorAll('#bottom-nav button').forEach(btn => {
+        const s = btn.dataset.section;
+        btn.classList.toggle('ativa', s === activeGroup);
+      });
 
-    // Show/hide sections
-    document.querySelectorAll('.section').forEach(sec => {
-      sec.classList.toggle('active', sec.id === `sec-${secao}`);
-    });
+      // Show/hide sections
+      document.querySelectorAll('.section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `sec-${secao}`);
+      });
+    };
+
+    if (typeof EditorialCraft !== 'undefined' && typeof EditorialCraft.transition === 'function') {
+      EditorialCraft.transition(applyNavDOM);
+    } else {
+      applyNavDOM();
+    }
 
     // Scroll to top when switching sections
     if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {

@@ -6,6 +6,39 @@
 // XP: +8 por acerto · +60 bônus por capítulo concluído
 // ============================================================
 
+const GRAMMAR_PT_TITLES = {
+  'a1-lez1': 'Pronomes Pessoais e Verbo To Be (Afirmativa)',
+  'a1-lez2': 'Verbo To Be (Negativa e Perguntas)',
+  'a1-lez3': 'Pronomes Demonstrativos (This, That, These, Those)',
+  'a1-lez4': 'Artigos (A, An, The ou sem artigo)',
+  'a1-lez5': 'Plural dos Substantivos (Regular e Irregular)',
+  'a1-lez6': 'Adjetivos Possessivos (My, Your, His…)',
+  'a1-lez7': 'Pronomes Possessivos e Caso Genitivo (\'s)',
+  'a1-lez8': 'Palavras Interrogativas 1 (Who, What, Where…)',
+  'a1-lez9': 'Presente Simples (Afirmativa)',
+  'a1-lez10': 'Presente Simples (He/She/It)',
+  'a1-lez11': 'Presente Simples (Negativa)',
+  'a1-lez12': 'Presente Simples (Perguntas)',
+  'a1-lez13': 'Advérbios de Frequência (Always, Never…)',
+  'a1-lez14': 'Palavras Interrogativas 2',
+  'a1-lez15': 'Pronomes Objeto (Me, Him, Her, Us…)',
+  'a1-lez16': 'Have Got vs. Have (Posse)',
+  'a1-lez17': 'There is vs. There are (Haver / Existir)',
+  'a1-lez18': 'Preposições de Lugar (In, On, At…)',
+  'a1-lez19': 'Preposições de Tempo (In, On, At)',
+  'a1-lez20': 'Substantivos Contáveis e Incontáveis',
+  'a1-lez21': 'Quantificadores 1: Some vs. Any',
+  'a1-lez22': 'Quantificadores 2: Much, Many, A lot of',
+  'a1-lez23': 'How Much vs. How Many',
+  'a1-lez24': 'Present Continuous (Afirmativa)',
+  'a1-lez25': 'Present Continuous (Negativa e Perguntas)',
+  'a1-lez26': 'Present Simple vs. Present Continuous',
+  'a1-lez27': 'Verbo Modal Can (Habilidade / Permissão)',
+  'a1-lez28': 'Imperativos (Comandos e Dicas)',
+  'a1-lez29': 'Conjunções Básicas (And, But, Because…)',
+  'a1-lez30': 'Adjetivos e Ordem das Palavras'
+};
+
 const Grammatica = {
   dados: null,
   moduloAtual: null,
@@ -105,17 +138,24 @@ const Grammatica = {
       html += '</div>';
 
       // Grid of lezione cards (id para colapso)
+      const isEn = typeof I18n !== 'undefined' && I18n.idioma === 'en';
+      const firstPending = mod.lezioni.find(x => !completadas.includes(x.id));
       html += `<div class="gram-lezioni-grid" id="gram-grid-${mod.id}">`;
       for (const u of mod.lezioni) {
         const feita = completadas.includes(u.id);
+        const isNext = !!(firstPending && firstPending.id === u.id);
         const nEx = (u.exercicios || []).length;
         const nCards = (u.observacao_cards || []).length;
-        html += `<button class="gram-lez-card${feita ? ' feita' : ''}" onclick="Grammatica.abrirUnidade('${mod.id}','${u.id}')">`;
-        html += `<span class="gram-lez-icon">${feita ? '✅' : '📘'}</span>`;
+        const ptTitle = (!isEn && GRAMMAR_PT_TITLES[u.id]) ? GRAMMAR_PT_TITLES[u.id] : '';
+        const mainTitle = ptTitle || u.titulo;
+        html += `<button class="gram-lez-card${feita ? ' feita' : ''}${isNext ? ' proxima-recomendada' : ''}" onclick="Grammatica.abrirUnidade('${mod.id}','${u.id}')">`;
+        html += `<span class="gram-lez-icon">${feita ? '✅' : (isNext ? '✨' : '📘')}</span>`;
         html += `<span class="gram-lez-info">`;
+        if (isNext) html += `<span class="gram-next-badge">${isEn ? '✨ Start here' : (completadas.length > 0 ? '▶ Continuar' : '✨ Comece aqui')}</span>`;
         if (u.num) html += `<span class="gram-lez-num-label">${u.num}</span>`;
-        html += `<span class="gram-lez-titulo">${u.titulo}</span>`;
-        html += `<span class="gram-lez-meta">📖 Teoria${nCards ? ` · ${nCards} cards` : ''} · ✏️ ${nEx} exercícios</span>`;
+        html += `<span class="gram-lez-titulo">${mainTitle}</span>`;
+        if (ptTitle) html += `<span class="gram-lez-en-sub">${u.titulo}</span>`;
+        html += `<span class="gram-lez-meta">📖 ${isEn ? 'Theory' : 'Teoria'}${nCards ? ` · ${nCards} cards` : ''} · ✏️ ${nEx} ${isEn ? 'exercises' : 'exercícios'}</span>`;
         html += `</span>`;
         html += `<span class="gram-lez-arrow">›</span>`;
         html += '</button>';
@@ -276,15 +316,36 @@ const Grammatica = {
     // Nav superior
     html += '<div class="gram-lesson-nav">';
     html += `<button class="gram-btn-back" onclick="Grammatica.voltarSeletor()">‹ Todos os módulos</button>`;
+    html += `<div style="display:flex;align-items:center;gap:0.5rem">`;
     html += `<div class="gram-lesson-breadcrumb"><span>${mod.id}</span>${u.num ? ` › <span>${u.num}</span>` : ''}</div>`;
+    html += `<button type="button" class="btn-focus-toggle" onclick="if(typeof EditorialCraft!=='undefined')EditorialCraft.toggleFocusMode()">🎯 Modo Foco</button>`;
+    html += `</div>`;
     html += '</div>';
 
     // Cabeçalho da lição
+    const isEnL = typeof I18n !== 'undefined' && I18n.idioma === 'en';
+    const ptLTitle = (!isEnL && GRAMMAR_PT_TITLES[u.id]) ? GRAMMAR_PT_TITLES[u.id] : '';
     html += '<div class="gram-lesson-header">';
     if (u.num) html += `<div class="gram-lesson-eyebrow">${u.num}</div>`;
-    html += `<h2 class="gram-lesson-title">${u.titulo}</h2>`;
-    if (u.subtitulo) html += `<p class="gram-lesson-subtitle">${u.subtitulo}</p>`;
+    html += `<h2 class="gram-lesson-title">${ptLTitle || u.titulo}</h2>`;
+    if (ptLTitle) html += `<p class="gram-lesson-subtitle">${u.titulo}</p>`;
+    else if (u.subtitulo) html += `<p class="gram-lesson-subtitle">${u.subtitulo}</p>`;
     html += '</div>';
+
+    // Step Scrubber tátil (progresso contínuo nas 4 etapas)
+    const stepOrder = ['inducao', 'aprender', 'exemplos', 'praticar'];
+    const stepIdx = Math.max(0, stepOrder.indexOf(this.etapaAtual));
+    const stepPct = Math.round(((stepIdx + 1) / stepOrder.length) * 100);
+    html += `
+      <div class="nma-scrubber" aria-hidden="true">
+        <div class="nma-scrubber-meta">
+          <span>Etapa ${stepIdx + 1} de ${stepOrder.length}</span>
+          <span>${stepPct}%</span>
+        </div>
+        <div class="nma-scrubber-track">
+          <div class="nma-scrubber-fill" style="width:${stepPct}%"></div>
+        </div>
+      </div>`;
 
     // Barra de Navegação das Etapas Didáticas com Estágio 0: Desafio Indutivo
     html += `
@@ -1127,13 +1188,40 @@ const Grammatica = {
       </div>`;
   },
 
-  // ─── FASE 3: Tabela Visual (Sempre Visível) ───
+  // ─── FASE 3: Tabela Visual (suporta HTML existente e Markdown |---|) ───
+  _renderTabelaVisual(raw) {
+    if (!raw || typeof raw !== 'string') return '';
+    const trimmed = raw.trim();
+    if (!trimmed.includes('|') || /<table[\s>]/i.test(trimmed)) return trimmed;
+
+    const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(l => l.startsWith('|') && l.endsWith('|'));
+    if (lines.length < 2) return trimmed;
+
+    const escapeCell = (txt) => {
+      const esc = (typeof Sanitize !== 'undefined' && typeof Sanitize.escapeHtml === 'function')
+        ? Sanitize.escapeHtml(txt)
+        : String(txt).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return esc
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    };
+    const splitRow = (line) => line.slice(1, -1).split('|').map(c => c.trim());
+
+    const headerCells = splitRow(lines[0]);
+    const hasSep = /^[\s|:\-]+$/.test(lines[1]);
+    const bodyLines = hasSep ? lines.slice(2) : lines.slice(1);
+
+    const thead = `<thead><tr>${headerCells.map(c => `<th>${escapeCell(c)}</th>`).join('')}</tr></thead>`;
+    const tbody = `<tbody>${bodyLines.map(l => `<tr>${splitRow(l).map(c => `<td>${escapeCell(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    return `<div style="overflow-x:auto"><table class="gram-tabela-md" style="width:100%;border-collapse:collapse;font-size:0.86rem">${thead}${tbody}</table></div>`;
+  },
+
   _htmlFase3Tabela(u) {
     if (!u.tabela_visual) return '';
     return `
       <div class="gram-camada-bloco">
         <div class="gram-camada-label">📋 Fase 3: Tabela de Referência Rápida</div>
-        <div class="gram-tabela-sem-details">${u.tabela_visual}</div>
+        <div class="gram-tabela-sem-details">${this._renderTabelaVisual(u.tabela_visual)}</div>
       </div>`;
   },
 
@@ -1222,7 +1310,7 @@ const Grammatica = {
     return `<details class="gram-tabela-visual">
       <summary>📋 Consulta Rápida da Regra (clique se precisar lembrar durante os exercícios)</summary>
       <div class="gram-tabela-conteudo">
-        ${u.tabela_visual || ''}
+        ${this._renderTabelaVisual(u.tabela_visual || '')}
         ${u.tecnica ? `<div style="margin-top:0.85rem;padding-top:0.85rem;border-top:1px dashed #d9cbb8">${this._formatarTeoria(u.tecnica)}</div>` : ''}
       </div>
     </details>`;

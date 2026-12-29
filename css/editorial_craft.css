@@ -1,0 +1,188 @@
+/* =============================================================================
+   CSS/EDITORIAL_CRAFT.CSS --- Caminho B: Modo Foco, NMA Step Scrubber,
+   Grid Suíço & View Transitions Progressivas (v2-E4)
+   ============================================================================= */
+
+/* ── View Transitions API (progressivo + seguro para reduced-motion) ── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.18s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ── Modo Foco Imersivo (recolhe chrome durante estudo ativo) ── */
+body.focus-mode .app-header,
+body.focus-mode #daily-goal-bar,
+body.focus-mode #app-sidebar,
+body.focus-mode #bottom-nav,
+body.focus-mode .app-footer {
+  display: none !important;
+}
+
+body.focus-mode .app-main-wrapper {
+  margin-left: 0 !important;
+  padding-top: 3.4rem !important;
+}
+
+.focus-exit-bar {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2200;
+  padding: calc(0.45rem + env(safe-area-inset-top, 0px)) 0.9rem 0.45rem;
+  background: var(--cor-marmore);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: var(--sombra-sm);
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--fonte-ui);
+}
+
+body.dark-mode .focus-exit-bar {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+body.focus-mode .focus-exit-bar {
+  display: flex;
+}
+
+.focus-exit-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cor-pietra);
+  letter-spacing: 0.03em;
+}
+
+.focus-exit-btn {
+  min-height: 34px;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--cor-veneziano);
+  background: transparent;
+  color: var(--cor-veneziano);
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.dark-mode .focus-exit-btn {
+  border-color: #85B8F2;
+  color: #B8D6F8;
+}
+
+.btn-focus-toggle {
+  min-height: 34px;
+  padding: 0.25rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 62, 138, 0.28);
+  background: transparent;
+  color: var(--cor-veneziano);
+  font-family: var(--fonte-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+body.dark-mode .btn-focus-toggle {
+  border-color: rgba(133, 184, 242, 0.4);
+  color: #B8D6F8;
+}
+
+/* ── Grid Suíço + Badge "Comece aqui" em Gramática NMA ── */
+.gram-lez-card.proxima-recomendada {
+  border: 2px solid var(--cor-veneziano) !important;
+  box-shadow: 0 4px 16px rgba(0, 62, 138, 0.14);
+}
+
+.gram-next-badge {
+  display: inline-block;
+  margin-bottom: 0.22rem;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  background: var(--cor-veneziano);
+  color: #FFFFFF;
+  font-family: var(--fonte-ui);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.gram-lez-en-sub {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--cor-pietra);
+  font-weight: 500;
+  margin-top: 0.1rem;
+}
+
+/* ── NMA Step Scrubber tátil (inspirado em Anime.js) ── */
+.nma-scrubber {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0.75rem;
+}
+
+.nma-scrubber-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(0, 62, 138, 0.14);
+  overflow: hidden;
+}
+
+body.dark-mode .nma-scrubber-track {
+  background: rgba(133, 184, 242, 0.2);
+}
+
+.nma-scrubber-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--cor-veneziano);
+  transition: width 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nma-scrubber-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  color: var(--cor-pietra);
+  font-weight: 600;
+}
+
+/* Tabela Markdown renderizada na Fase 3 da Gramática */
+.gram-tabela-md th,
+.gram-tabela-md td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  text-align: left;
+  vertical-align: top;
+}
+
+.gram-tabela-md th {
+  background: rgba(0, 62, 138, 0.08);
+  color: var(--cor-inchiostro);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body.dark-mode .gram-tabela-md th {
+  background: rgba(40, 112, 196, 0.2);
+}
+
+body.dark-mode .gram-tabela-md th,
+body.dark-mode .gram-tabela-md td {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}

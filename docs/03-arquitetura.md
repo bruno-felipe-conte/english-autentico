@@ -64,7 +64,15 @@ flowchart TD
 | **`StoriesTranslator.mineSentence(...)`** | Valida `word` não vazio; recorta frase em ≤ 220 chars | Síncrono; idempotente (evita duplicata case-insensitive) | Aditivo em `en_vocab_custom` e `flashcardData` (`_mined: true`, `exemplo`) | `js/stories/translator.js` | Compatível com `Flashcards` FSRS-5 |
 | **`Pronunciation.prev()` / `next()` / `evaluatePronunciation()`** | Lê índice `_listaAtual`; trata wrap seguro | Síncrono; limpa áudio anterior | Não altera schema salvo | `js/pronunciation.js` | Expõe aliases `anterior` / `avancar` |
 
-## 6. Task List Atômica (`v2-E1` & `v2-E2` fechadas · `v2-E3` atual)
+## 6. Tabela das 5 Fronteiras — Etapa `v2-E4` (`EditorialCraft` & NMA)
+
+| Operação | **Leitura** | **Tempo** | **Estado** | **Módulo** | **Ciclo** |
+|---|---|---|---|---|---|
+| **`EditorialCraft.transition(fn)`** | Checa `startViewTransition` e `prefers-reduced-motion: reduce` | Síncrono se indisponível ou reduzido; animação ≤ 180ms caso contrário | Não muta `localStorage` | `js/editorial_craft.js` | Usado em `js/app/navigation.js` |
+| **`EditorialCraft.toggleFocusMode`** | Estado booleano `body.focus-mode` | Listener único `Escape` | Não persistido (sempre sai ao voltar para `temples`/`profile`) | `js/editorial_craft.js` | Acionado em `Grammar` |
+| **NMA `GRAMMAR_PT_TITLES` + `.nma-scrubber`** | Lê `I18n.idioma` e `etapaAtual` | Síncrono | Preserva `grammatica_completadas` | `js/grammar.js` | Zero alteração em `data/grammar.json` |
+
+## 7. Task List Atômica (`v2-E1`..`v2-E3` fechadas · `v2-E4` atual)
 1. **[T1]** Popular `data/temple-36.json` (20 palavras B2) + corrigir `TEMPLO_NIVEL_MINIMO[36] = 7`, interpolação `{a}/{b}` em `js/app/templos.js` e `/ 50` dinâmico em `js/profile.js`.
 2. **[T2]** WCAG 2.2 AA & Tipografia em `index.html`, `css/variables.css`, `css/english.css`, `css/header.css` e `css/components.css` (remover `user-scalable=no`, consolidar `Inter` + `Lora`, remover sobrescrita dark mode em `english.css`, corrigir contraste `.onb-card h3`, remover textos italianos residuais em HTML e `ia-box-livro`).
 3. **[T3]** Coerência PT/EN e bugs em `js/profile.js`, `js/i18n.js`, `data/locales/pt-BR.json`, `data/locales/en-US.json`, `js/notificacoes.js` e `js/pronunciation.js`.
