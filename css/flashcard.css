@@ -29,7 +29,7 @@
   inset: 0;
   backface-visibility: hidden;
   border-radius: var(--raio-lg);
-  padding: 1.8rem 1.4rem;
+  padding: 1.2rem 1rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -67,13 +67,23 @@
 /* ── FSRS 4-button rating bar ── */
 .fsrs-rating-bar {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
   max-width: 520px;
   margin: 1rem auto;
 }
 
+@media (min-width: 480px) {
+  .flashcard-face {
+    padding: 1.8rem 1.4rem;
+  }
+  .fsrs-rating-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .btn-fsrs {
+  min-height: 44px;
   padding: 0.65rem 0.5rem;
   border: none;
   border-radius: var(--raio-md);

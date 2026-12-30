@@ -206,6 +206,7 @@ body.dark-mode .byok-feedback.warn {
   width: 100%;
   max-width: 640px;
   max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
   border-radius: 18px;
   background: var(--cor-marmore);
@@ -238,8 +239,8 @@ body.dark-mode .byok-modal-box {
 }
 
 .byok-modal-close {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   border: 1px solid rgba(0, 0, 0, 0.12);
   background: var(--cor-pergaminho);
@@ -258,18 +259,26 @@ body.dark-mode .byok-modal-close {
 
 .byok-scenarios-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.45rem;
   margin-bottom: 0.85rem;
 }
 
-@media (max-width: 560px) {
+@media (min-width: 640px) {
   .byok-scenarios-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .byok-modal-close {
+    width: 36px;
+    height: 36px;
   }
 }
 
 .byok-scenario-btn {
+  min-width: 0;
   min-height: 44px;
   border-radius: 12px;
   border: 1.5px solid rgba(0, 0, 0, 0.1);

@@ -7,9 +7,6 @@
 .app-dynamic-bg {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
   z-index: -1;
   pointer-events: none;
   background-repeat: repeat;
@@ -44,6 +41,12 @@
   margin-top: 1.5rem;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
   font-family: var(--fonte-ui);
+}
+
+@media (max-width: 479px) {
+  .theme-studio-card {
+    padding: 1rem;
+  }
 }
 
 .theme-studio-header {

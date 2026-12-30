@@ -654,15 +654,35 @@ body.dark-mode .phrasal-chip-badge,
   opacity: 0.85;
 }
 
-/* ── Cards Grid (4 colunas no desktop) ── */
+/* ── Cards Grid (Mobile-First) ── */
 .phrasal-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1fr;
   gap: 0.75rem;
+}
+@media (min-width: 480px) {
+  .phrasal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+}
+@media (min-width: 768px) {
+  .phrasal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+}
+@media (min-width: 1280px) {
+  .phrasal-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
 }
 
 /* ── Phrasal Card Denso & Expansível ── */
 .phrasal-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: var(--cor-marmore, #FAF7F2);
   border: 1px solid var(--cor-marmore-escuro, #EDE5D8);
   border-radius: var(--raio-md, 8px);
@@ -1036,10 +1056,7 @@ body.dark-mode .phrasal-action-btn.flashcard-added,
 /* ── Modal Mini-Game "O Pronome no Meio" ── */
 .phrasal-modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
   background: rgba(46, 27, 14, 0.65);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -1056,6 +1073,9 @@ body.dark-mode .phrasal-action-btn.flashcard-added,
   border-radius: var(--raio-lg, 12px);
   max-width: 520px;
   width: 100%;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
   padding: 1.35rem;
   box-shadow: var(--sombra-lg);
   display: flex;
@@ -1272,10 +1292,5 @@ body.dark-mode .phrasal-game-score,
     min-width: 0;
     padding: 0.35rem 0.45rem;
     font-size: 0.74rem;
-  }
-
-  .phrasal-grid {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
   }
 }

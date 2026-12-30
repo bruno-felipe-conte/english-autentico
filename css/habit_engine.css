@@ -63,7 +63,7 @@ body.dark-mode .lens-pills {
 }
 
 .lens-pill {
-  min-height: 30px;
+  min-height: 40px;
   padding: 0.22rem 0.68rem;
   border-radius: 999px;
   border: none;
@@ -249,7 +249,7 @@ body.dark-mode .habit-alert-banner {
 }
 
 .habit-alert-btn {
-  min-height: 32px;
+  min-height: 40px;
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
   border: none;
@@ -263,18 +263,28 @@ body.dark-mode .habit-alert-banner {
 /* Bento Grid de Habilidades (Dropbox Brand) */
 .today-bento {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
   margin-top: 0.85rem;
 }
 
-@media (max-width: 900px) {
+@media (min-width: 768px) {
+  .lens-pill {
+    min-height: 32px;
+  }
+  .habit-alert-btn {
+    min-height: 34px;
+  }
+}
+
+@media (min-width: 1120px) {
   .today-bento {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 .bento-tile {
+  min-width: 0;
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 14px;
   padding: 0.72rem 0.8rem;
@@ -503,6 +513,7 @@ body.dark-mode .starter-expand-link {
   width: 100%;
   max-width: 480px;
   max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
   border-radius: 18px;
   background: var(--cor-marmore);
