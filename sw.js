@@ -6,7 +6,7 @@
 //   • Google Fonts   → stale-while-revalidate (cached after 1st load)
 // ============================================================
 
-const CACHE = 'english-v1164';
+const CACHE = 'english-v1167';
 
 // All critical assets required for 100% offline functionality
 const STATIC = [
@@ -48,6 +48,8 @@ const STATIC = [
   './css/ui_primitives.css?v=1158',
   './css/audio_ui.css',
   './css/audio_ui.css?v=1164',
+  './css/retention_ui.css',
+  './css/retention_ui.css?v=1167',
   // Decoupled i18n locales
   './data/locales/pt-BR.json',
   './data/locales/en-US.json',
@@ -73,19 +75,21 @@ const STATIC = [
   './js/voice_engine.js?v=1125',
   './js/audio_ui.js',
   './js/audio_ui.js?v=1160',
+  './js/retention_ui.js',
+  './js/retention_ui.js?v=1165',
   './js/tts_worker.js?v=1125',
   './js/songs.js?v=1158',
   './js/pronunciation.js?v=1150',
   './js/ebbinghaus.js',
   './js/ebbinghaus.js?v=1137',
-  './js/flashcards.js?v=1157',
+  './js/flashcards.js?v=1166',
   './js/grammar.js?v=1159',
   './js/phrasal_verbs.js',
   './js/phrasal_verbs.js?v=1129',
-  './js/heatmap.js?v=1125',
+  './js/heatmap.js?v=1165',
   './js/onboarding.js?v=1164',
   './js/habit_engine.js?v=1155',
-  './js/editorial_craft.js?v=1148',
+  './js/editorial_craft.js?v=1166',
   './js/backup_reminder.js?v=1164',
   './js/byok_ai.js?v=1155',
   './js/sync_engine.js?v=1153',
@@ -96,7 +100,7 @@ const STATIC = [
   './js/vocab.js?v=1138',
   './js/i18n.js?v=1150',
   './js/notificacoes.js?v=1150',
-  './js/tour.js?v=1125',
+  './js/tour.js?v=1165',
   './js/stories/loader.js?v=1155',
   './js/stories/paginator.js?v=1125',
   './js/stories/renderer.js?v=1154',
@@ -105,7 +109,7 @@ const STATIC = [
   './js/text_normalizer.js?v=1139',
   './js/frequency.js?v=1139',
   './js/production.js?v=1139',
-  './js/diagnostico.js?v=1158',
+  './js/diagnostico.js?v=1165',
   './js/coverage_meter.js?v=1158',
   './data/frequency_3000.json',
   './js/stories/translator.js?v=1158',

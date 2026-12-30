@@ -560,6 +560,10 @@ const VocabDiagnostic = {
     if (typeof Profile !== 'undefined' && typeof Profile.renderizarPerfil === 'function') {
       Profile.renderizarPerfil();
     }
+
+    if (resultado.confiavel && typeof RetentionUI !== 'undefined' && RetentionUI.Confetti) {
+      RetentionUI.Confetti.burst({ count: 24 });
+    }
   },
 
   fechar() {

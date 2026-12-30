@@ -133,9 +133,20 @@ Fluxo unidirecional: **`Profile / Dialogues → AudioUI → VoiceEngine / AppTTS
 | **`AudioUI.VoiceSelector.open/previewVoice/selectVoice/close`** | Lê `VoiceEngine.getBestEnglishVoices()` (fallback `speechSynthesis.getVoices()`) e `en_preferred_voice` | Modal com listener único (`Escape`, `Alt+1–4`) limpo no `close()` | `previewVoice` não altera `localStorage`; `selectVoice` delega para `Profile.savePreferredVoice` | `js/audio_ui.js` + `css/audio_ui.css` | Acionado via `#btn-open-voice-selector` em `Profile` |
 | **`AudioUI.DialoguePlayer.mount/playTurn/setRate/unmount`** | Lista `turns` do modo leitura de `Dialogues` e `localStorage['en_audio_speed']` | Sequencial via `SpeechSynthesisUtterance.onend`; atalhos `K`/`J`/`L`/`M` ignorados em inputs e limpos em `unmount()` | Atualiza `en_audio_speed` apenas em `setRate()`; destaque efêmero `data-active`/`aria-current="step"` | `js/audio_ui.js` + `css/audio_ui.css` | Integrado em `js/dialogues.js` e respeita `AppTTS.pronunciar` |
 
-## 14. Task List Atômica (`v2-E1`..`v4-E1` fechadas · `v4-E2` atual)
-1. **[v4-E2 · T1]** Criar `css/audio_ui.css` e `js/audio_ui.js` (UMD: `classifyVoice`, `filterVoices`, `VoiceSelector`, `DialoguePlayer`).
-2. **[v4-E2 · T2]** Integrar `#btn-open-voice-selector` em `js/profile.js`, `DialoguePlayer` + transcrição sincronizada em `js/dialogues.js` e voz preferida em `js/app/tts.js`.
-3. **[v4-E2 · T3]** Bump `index.html` e `sw.js` (`english-v1160`) + suíte `tests/v4_e2_audio_ui.test.js`.
-4. **[v4-E2 · T4]** `/check` independente (`node --check`, security scan, `npm test`, QA ao vivo `1280×800` e `390×844` claro/escuro).
-5. **[v4-E2 · T5]** `/act`: `docs/04-registro-pdca.md`, `graphify update .`, commit convencional e tag anotada `v4-e2-fechada` (sem `git push`).
+## 14. Tabela das 5 Fronteiras — Etapa `v4-E3` (`RetentionUI`)
+
+Fluxo unidirecional: **`Flashcards / VocabDiagnostic / Calor / Tour → RetentionUI → Sanitize`**. Zero dependências externas de runtime.
+
+| Operação | **Leitura** | **Tempo** | **Estado** | **Módulo** | **Ciclo** |
+|---|---|---|---|---|---|
+| **`RetentionUI.SurvivalTimer`** | `ms` e `limitMs` | Síncrono; `tabular-nums` a cada tick de 50ms | Puro; atualiza apenas `.ret-timer-val` e `data-state` | `js/retention_ui.js` + `css/retention_ui.css` | Integrado em `Flashcards` (Modo Sobrevivência) |
+| **`RetentionUI.Confetti.burst`** | `count` (clamp `8..36`), `origin`, `prefers-reduced-motion` | Auto-remoção via `setTimeout(1150ms)` | Container efêmero `aria-hidden="true"` em `document.body` | `js/retention_ui.js` | Acionado em `Flashcards` (Sobrevivência) e `VocabDiagnostic` |
+| **`RetentionUI.HeatmapLegend`** | Flag `isEn` | Síncrono, puro | HTML estático de 5 swatches `l0..l4` | `js/retention_ui.js` | Anexado em `Calor.renderizar()` (`js/heatmap.js`) |
+| **`RetentionUI.OfflineTour`** | `forcar` e `localStorage['en_tour_done']` | Listener único `Escape` limpo no `close()` | Atualiza apenas `en_tour_done = '1'` ao concluir/pular | `js/retention_ui.js` | Fallback offline quando `window.driver` está ausente (`js/tour.js`) |
+
+## 15. Task List Atômica (`v2-E1`..`v4-E2` fechadas · `v4-E3` atual)
+1. **[v4-E3 · T1]** Criar `css/retention_ui.css` e `js/retention_ui.js` (`SurvivalTimer`, `Confetti`, `HeatmapLegend`, `OfflineTour`).
+2. **[v4-E3 · T2]** Integrar em `js/flashcards.js`, `js/diagnostico.js`, `js/heatmap.js` e `js/tour.js`.
+3. **[v4-E3 · T3]** Bump `index.html` e `sw.js` (`english-v1165`) + suíte `tests/v4_e3_retention_ui.test.js`.
+4. **[v4-E3 · T4]** `/check` independente (`node --check`, security scan, `npm test`, QA ao vivo `1280×800` e `390×844` claro/escuro).
+5. **[v4-E3 · T5]** `/act`: `docs/04-registro-pdca.md`, `graphify update .`, commit convencional e tag anotada `v4-e3-fechada` (sem `git push`).

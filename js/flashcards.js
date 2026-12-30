@@ -2029,7 +2029,7 @@ const Flashcards = {
 
   _renderizarArenaSobrevivencia() {
     if (typeof document === 'undefined') return;
-    const palco = document.getElementById('sec-flashcard');
+    const palco = document.getElementById('sec-flashcards') || document.getElementById('sec-flashcard');
     if (!palco) return;
 
     const layoutPadrao = document.getElementById('fc-studio-layout');
@@ -2050,6 +2050,7 @@ const Flashcards = {
     arena.innerHTML = `
       <div class="fc-survival-topbar">
         <div class="fc-survival-vidas" id="fc-survival-vidas" aria-label="Vidas restantes">❤️❤️❤️</div>
+        ${typeof RetentionUI !== 'undefined' && RetentionUI.SurvivalTimer ? RetentionUI.SurvivalTimer.renderBadgeHTML(5000, 5000) : ''}
         <div class="fc-survival-combo-badge" id="fc-survival-combo">Combo: 0</div>
         <div class="fc-survival-score" id="fc-survival-score">Score: 0</div>
         <button type="button" class="fc-survival-sair-btn" onclick="Flashcards.encerrarSobrevivencia()">✖ Exit</button>
@@ -2089,6 +2090,7 @@ const Flashcards = {
     const elScore = document.getElementById('fc-survival-score');
     const elTermo = document.getElementById('fc-survival-termo');
     const elBar = document.getElementById('fc-survival-timer-bar');
+    const elTimer = document.getElementById('fc-survival-timer-display');
 
     if (elVidas) elVidas.innerHTML = '❤️'.repeat(Math.max(0, s.vidas)) + '🖤'.repeat(Math.max(0, 3 - s.vidas));
     if (elCombo) {
@@ -2100,6 +2102,9 @@ const Flashcards = {
     if (elBar) {
       elBar.style.width = '100%';
       elBar.classList.remove('urgencia-tempo');
+    }
+    if (elTimer && typeof RetentionUI !== 'undefined' && RetentionUI.SurvivalTimer) {
+      RetentionUI.SurvivalTimer.updateElement(elTimer, s.tempoRestanteMs, s.tempoLimiteMs);
     }
 
     const distratores = s.cartas
@@ -2133,6 +2138,9 @@ const Flashcards = {
         if (s.tempoRestanteMs <= 2000) {
           elBar.classList.add('urgencia-tempo');
         }
+      }
+      if (elTimer && typeof RetentionUI !== 'undefined' && RetentionUI.SurvivalTimer) {
+        RetentionUI.SurvivalTimer.updateElement(elTimer, s.tempoRestanteMs, s.tempoLimiteMs);
       }
 
       if (s.tempoRestanteMs <= 0) {
@@ -2225,6 +2233,9 @@ const Flashcards = {
     }
 
     const arena = document.getElementById('fc-survival-arena');
+    if ((s.cartasSobrevividas >= 3 || s.pontos >= 30) && typeof RetentionUI !== 'undefined' && RetentionUI.Confetti) {
+      RetentionUI.Confetti.burst({ count: 28 });
+    }
     if (arena) {
       let htmlLapsos = '';
       if (s.lapsosPressao.length > 0) {

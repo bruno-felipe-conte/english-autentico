@@ -1,0 +1,282 @@
+/* =============================================================================
+   CSS/RETENTION_UI.CSS --- Survival Timer, Confetti, Heatmap Legend & Offline Tour
+   Onda v4-E3 • Inspirada em shadcn.io • WCAG 2.2 AA • Light & Dark Mode
+   ============================================================================= */
+
+/* ── 1. Survival Timer Tabular ── */
+.ret-timer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  min-width: 72px;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  font-family: var(--fonte-ui, 'Inter', system-ui, sans-serif);
+  font-size: 0.84rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  border: 1.5px solid rgba(0, 62, 138, 0.28);
+  background: rgba(0, 62, 138, 0.1);
+  color: #003E8A;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.ret-timer-warning {
+  background: rgba(180, 83, 9, 0.14);
+  border-color: rgba(180, 83, 9, 0.45);
+  color: #92400E;
+}
+
+.ret-timer-critical {
+  background: rgba(192, 57, 43, 0.16);
+  border-color: #C0392B;
+  color: #991B1B;
+  animation: retTimerPulse 0.48s var(--ease-in-out-quart, ease-in-out) infinite alternate;
+}
+
+body.dark-mode .ret-timer-normal {
+  background: rgba(96, 165, 250, 0.18);
+  border-color: rgba(133, 184, 242, 0.45);
+  color: #DBEAFE;
+}
+
+body.dark-mode .ret-timer-warning {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #FDE68A;
+}
+
+body.dark-mode .ret-timer-critical {
+  background: rgba(248, 113, 113, 0.24);
+  border-color: #F87171;
+  color: #FEE2E2;
+}
+
+@keyframes retTimerPulse {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+
+/* Garante que a topbar de sobrevivência nunca cause overflow em 390px */
+.fc-survival-topbar {
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* Contraste WCAG AA em modo escuro na arena de sobrevivência */
+body.dark-mode .fc-survival-arena {
+  background: #24201D;
+  border-color: rgba(133, 184, 242, 0.4);
+  color: #EDE5D8;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode .fc-survival-score,
+body.dark-mode .fc-survival-prompt,
+body.dark-mode .fc-survival-termo {
+  color: #EDE5D8;
+}
+
+body.dark-mode .fc-survival-sair-btn {
+  color: #EDE5D8;
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ── 2. Confetti (camada efêmera, aria-hidden) ── */
+.ret-confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3400;
+  overflow: hidden;
+}
+
+.ret-confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  opacity: 1;
+  transform: translate(0, 0) rotate(0deg);
+  animation: retConfettiBurst var(--cf-dur, 1050ms) var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+}
+
+@keyframes retConfettiBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  75% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--cf-dx, 0px), var(--cf-dy, 120px)) rotate(var(--cf-rot, 360deg)) scale(0.75);
+  }
+}
+
+/* ── 3. Heatmap Legend & Keyboard Focus ── */
+.hm-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+  font-family: var(--fonte-ui, 'Inter', system-ui, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cor-pietra, #5C4D3E);
+}
+
+body.dark-mode .hm-legend-row {
+  color: #B8A99A;
+}
+
+.hm-legend-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.hm-cell[tabindex="0"] {
+  cursor: pointer;
+}
+
+.hm-cell[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--cor-veneziano, #003E8A);
+  outline-offset: 1px;
+  z-index: 2;
+}
+
+body.dark-mode .hm-cell[tabindex="0"]:focus-visible {
+  outline-color: #85B8F2;
+}
+
+/* ── 4. Offline Tour Fallback Modal ── */
+.ret-tour-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3350;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 12, 9, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.ret-tour-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 1.35rem 1.35rem 1.15rem;
+  border-radius: 16px;
+  background: var(--cor-marmore, #FAF7F2);
+  color: var(--cor-inchiostro, #2E1B0E);
+  border: 1px solid rgba(0, 62, 138, 0.22);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
+  font-family: var(--fonte-ui, 'Inter', system-ui, sans-serif);
+}
+
+body.dark-mode .ret-tour-card {
+  background: #24201D;
+  color: #EDE5D8;
+  border-color: rgba(133, 184, 242, 0.3);
+}
+
+.ret-tour-step-badge {
+  display: inline-block;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(0, 62, 138, 0.12);
+  color: var(--cor-veneziano, #003E8A);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+body.dark-mode .ret-tour-step-badge {
+  background: rgba(96, 165, 250, 0.2);
+  color: #BFDBFE;
+}
+
+.ret-tour-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--fonte-titulo, 'Lora', Georgia, serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--cor-veneziano, #003E8A);
+}
+
+body.dark-mode .ret-tour-title {
+  color: #85B8F2;
+}
+
+.ret-tour-desc {
+  margin: 0 0 1.05rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--cor-inchiostro, #2E1B0E);
+}
+
+body.dark-mode .ret-tour-desc {
+  color: #EDE5D8;
+}
+
+.ret-tour-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ret-tour-dots {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.ret-tour-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(46, 27, 14, 0.2);
+}
+
+.ret-tour-dot.ativo {
+  width: 18px;
+  border-radius: 999px;
+  background: var(--cor-veneziano, #003E8A);
+}
+
+body.dark-mode .ret-tour-dot {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+body.dark-mode .ret-tour-dot.ativo {
+  background: #60A5FA;
+}
+
+.ret-tour-actions {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+/* ── 5. Respeito a prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .ret-timer-critical {
+    animation: none !important;
+  }
+
+  .ret-confetti-layer {
+    display: none !important;
+  }
+}

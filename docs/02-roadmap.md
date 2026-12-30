@@ -61,8 +61,8 @@
 | Onda | Nome | Camada | Requisitos Cobertos | Tag de Fechamento |
 |---|---|---|---|---|
 | **v4-E1** | Primitivas UI (`Circular Progress`, `Annotation Text`, `Toggle Tooltip` & Motion Easings) | Offline | `RF-26`, `RF-27`, `RF-28`, `RNF-12` | `v4-e1-fechada` *(concluída)* |
-| **v4-E2** | Áudio & Pronúncia (*Voice Selector* US/UK/AU, *Transcription* sincronizada, *Audio Player* compacto) | Offline | `RF-29`, `RF-30`, `RF-31`, `RNF-13` | `v4-e2-fechada` *(atual)* |
-| **v4-E3** | Gamificação & Retenção (*Timer* tabular, *Confetti*, *Heatmap* FSRS, *Tour* sem trava de foco) | Offline | Planejado (Pacote 3) | `v4-e3-fechada` |
+| **v4-E2** | Áudio & Pronúncia (*Voice Selector* US/UK/AU, *Transcription* sincronizada, *Audio Player* compacto) | Offline | `RF-29`, `RF-30`, `RF-31`, `RNF-13` | `v4-e2-fechada` *(concluída)* |
+| **v4-E3** | Gamificação & Retenção (*Timer* tabular, *Confetti*, *Heatmap* FSRS acessível, *Tour* offline fallback) | Offline | `RF-32`, `RF-33`, `RF-34`, `RNF-14` | `v4-e3-fechada` *(atual)* |
 
 ### Contrato de Entrega (`v4-E1` → `v4-E2`)
 - `window.UIPrimitives` (`js/ui_primitives.js` + `css/ui_primitives.css`, UMD Browser/CommonJS, zero deps) expõe:

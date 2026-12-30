@@ -161,8 +161,11 @@ const Calor = {
         const tooltipTxt = value > 0
           ? `${dataFmt}: ${value} card${value !== 1 ? 's' : ''}${xpDia > 0 ? ` · +${xpDia} XP` : ''}`
           : `${dataFmt}: no study`;
-        const toastMsg = tooltipTxt.replace(/'/g, "\\'");
-        html += `<div class="hm-cell l${level}${isToday ? ' today' : ''}" title="${tooltipTxt}" onclick="App.notificar('${toastMsg}','alerta')"></div>`;
+        const safeTooltip = (typeof Sanitize !== 'undefined' && typeof Sanitize.escapeHtml === 'function')
+          ? Sanitize.escapeHtml(tooltipTxt)
+          : tooltipTxt.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        const toastMsg = tooltipTxt.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        html += `<div class="hm-cell l${level}${isToday ? ' today' : ''}" role="button" tabindex="0" title="${safeTooltip}" aria-label="${safeTooltip}" onclick="App.notificar('${toastMsg}','alerta')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"></div>`;
       }
 
       html += '</div>'; // hm-month-grid
@@ -173,6 +176,10 @@ const Calor = {
     html += '</div>'; // hm-months-row
     html += `<button class="hm-nav-btn" onclick="Calor.navegar(1)" ${canGoRight ? '' : 'disabled'} title="Next month">&gt;</button>`;
     html += '</div>'; // hm-nav-row
+    if (typeof RetentionUI !== 'undefined' && RetentionUI.HeatmapLegend && typeof RetentionUI.HeatmapLegend.renderLegendHTML === 'function') {
+      const isEn = typeof I18n !== 'undefined' && I18n.idioma === 'en';
+      html += RetentionUI.HeatmapLegend.renderLegendHTML(isEn);
+    }
     container.innerHTML = html;
 
     if (statsEl) {

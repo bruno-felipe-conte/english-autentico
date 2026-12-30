@@ -305,6 +305,34 @@ Cache SWR `en_swr_stories_v3` → `en_swr_stories_v4` garantiu carregamento imed
 4. Por que a verificação ao vivo pegou imediatamente? Porque abrimos a rota real `#dialogues` no navegador e checamos erros de console.
 5. **Ação corretiva:** removido o bloco duplicado de `renderizarSeletor()`, validado escopo com `grep`, bumped `sw.js` para `english-v1163` (`js/dialogues.js?v=1163`) e revalidado ciclo completo com `0` console errors.
 
+---
+
+## Ciclo `/auto-process` — Etapa `v4-E3` (Início: 2026-12-30 09:13 -03:00)
+
+- **Modo:** `/auto-process` continuado pelo usuário (`recomendada /auto-process`).
+- **Etapa atual:** `v4-E3` (Gamificação & Retenção: *Timer* tabular no Modo Sobrevivência, *Confetti* de conquistas, *Heatmap* FSRS acessível com legenda e *Tour* offline fallback).
+- **Portões de segurança ativos:** sem `git push`, sem deploy em produção, sem comandos destrutivos. Tag alvo: `v4-e3-fechada`.
+
+### Fechamento Etapa `v4-E3` (`/check` + `/act` → tag `v4-e3-fechada`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Sintaxe JS (`node --check`) | ✅ | `SYNTAX_OK` em `retention_ui.js`, `flashcards.js`, `diagnostico.js`, `heatmap.js`, `tour.js`, `editorial_craft.js` |
+| Scan de segurança (`eval` / `new Function` / segredos) | ✅ | `SECURITY_SCAN_CLEAN` |
+| Suíte `npm test` (regressão + `v4_e3_retention_ui.test.js` + `pwa_integrity.test.js`) | ✅ | `284/284` + `10/10` (`vocab.test.js`), `0` falhas |
+| `#flashcards` (`Survival Timer` tabular + contraste escuro) | ✅ | QA ao vivo `http://localhost:8095/?cb=1166`: `#fc-survival-arena` abre limpo, `#fc-survival-timer-display` (`role="timer"`, `4.0s → 0.8s` desktop, `4.4s → 2.5s` mobile), `data-state` `normal → warning → critical`, `0` overflow e `0` overlap em `1280×800` e `390×844` (claro e escuro), fecha limpo no `✖ Exit`. Polimento final dark mode aplicado em `css/retention_ui.css` (`?v=1167`). |
+| `#temples` (`Heatmap FSRS` legenda + teclado) | ✅ | Apenas **1** legenda (`.hm-legend-row` com `5` swatches `l0..l4`, `.heatmap-legend` legado removido); **91** células `.hm-cell[tabindex="0"][aria-label]` navegáveis por teclado; `Enter` dispara notificação; `0` overflow |
+| Onboarding vs. popup de backup | ✅ | `#onboarding-modal` visível e `#backup-popup-container` `count = 0` no 1º acesso |
+| Console / Rede | ✅ | `0` console errors (`AbortError` de ViewTransition corrigido em `js/editorial_craft.js`), `0` HTTP `>= 400` |
+| Service Worker & Rollback | ✅ | `sw.js` `english-v1167`; rollback via `git revert --no-commit v4-e3-fechada~1..v4-e3-fechada` + bump de `CACHE` |
+
+**5 Porquês (`#btn-modo-sobrevivencia` silencioso na 1ª passada de QA):**
+1. Por que clicar em `#btn-modo-sobrevivencia` não abria `#fc-survival-arena`? Porque `_renderizarArenaSobrevivencia()` retornava cedo em `if (!palco) return;`.
+2. Por que `palco` era `null`? Porque `js/flashcards.js:2032` buscava `getElementById('sec-flashcard')` (singular).
+3. Qual o ID real no DOM? `#sec-flashcards` (plural) em `index.html:231`.
+4. Por que os testes anteriores não pegaram? Porque `tests/cognitive_friction_en.test.js` mutava `Flashcards.sobrevivencia` diretamente sem renderizar no DOM real.
+5. **Ação corretiva:** corrigido para `getElementById('sec-flashcards') || getElementById('sec-flashcard')`, adicionada asserção de regressão em `tests/v4_e3_retention_ui.test.js`, removida legenda duplicada `.heatmap-legend` em `index.html`, silenciado `AbortError` de `startViewTransition` em `js/editorial_craft.js` e revalidado ao vivo com `0` erros.
+
 ### Polimento Responsivo & Touch Targets Mobile `v4-E2` (`?cb=1164`)
 
 | Item | Status | Evidência |

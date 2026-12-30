@@ -68,9 +68,15 @@
       }
 
       try {
-        document.startViewTransition(() => {
+        const vt = document.startViewTransition(() => {
           domUpdateFn();
         });
+        if (vt && vt.finished && typeof vt.finished.catch === 'function') {
+          vt.finished.catch(() => {});
+        }
+        if (vt && vt.ready && typeof vt.ready.catch === 'function') {
+          vt.ready.catch(() => {});
+        }
       } catch (_) {
         domUpdateFn();
       }

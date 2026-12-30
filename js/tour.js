@@ -11,7 +11,12 @@ const Tour = {
   },
 
   iniciar(forcar = false) {
-    if (!window.driver || !window.driver.js) return;
+    if (!window.driver || !window.driver.js) {
+      if (typeof RetentionUI !== 'undefined' && RetentionUI.OfflineTour && typeof RetentionUI.OfflineTour.start === 'function') {
+        RetentionUI.OfflineTour.start(forcar);
+      }
+      return;
+    }
     try {
       if (!forcar && localStorage.getItem(this.STORAGE_KEY)) return;
     } catch(e) {}
