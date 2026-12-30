@@ -154,7 +154,33 @@ No rascunho inicial de `HabitEngine`, cogitou-se `iniciarRevisaoGeral()`, mas a 
 |---|---|---|
 | Pré-voo (tags de fechamento) | ✅ | `v2-e1-fechada` (`e40de29`) · `v2-e2-fechada` (`6313469`) · `v2-e3-fechada` (`6c63e83`) · `v2-e4-fechada` (`aa28251`) · `v2-e5-fechada` (`e1d3273`) |
 | Versão SemVer & Changelog (`R1: a`) | ✅ | `package.json` / `package-lock.json` `1.0.0 → 2.0.0`, [CHANGELOG.md](file:///mnt/c/Users/bruno/Documents/english-autentico/CHANGELOG.md), tag anotada `v2.0.0` |
-| Destino de publicação (`R2: a`) | ⏳ | `origin/master` + tags + fast-forward seguro em `origin/gh-pages` (sem `--force`) |
+| Destino de publicação (`R2: a`) | ✅ | Push concluído: `origin/master` (`0f2cc9e`), `origin/gh-pages` (`0f2cc9e`, fast-forward), tags `v2-e1-fechada`..`v2-e5-fechada` e `v2.0.0` confirmadas via `git ls-remote` |
+| Smoke test pós-release em produção | ✅ | `https://bruno-felipe-conte.github.io/english-autentico/?cb=200` (`1280×800` e `390×844`): **100% PASS** — HTTP `200` em todos os assets relativos (`css/byok_ai.css`, `js/byok_ai.js`, `js/habit_engine.js`, `js/editorial_craft.js`, `data/temple-36.json`), `0` console/pageerror/CSP, `0` HTTP `>= 400`, Hero `"Hoje"` + `"⚡ Dia Corrido (2 min)"` acima da dobra, `14/14` `🔑 5 Chaves` em `A1→B2`, `#grammar` `tableCount: 1` sem `|---|`, `#byok-profile-card` offline, `#bottom-nav` com 5 abas e `#mobile-explore-sheet` com `Phrasal Verbs` + `🎭 Roleplay`, `0` overflow |
+
+---
+
+## Ciclo `/auto-process` — Evolução v3 (Pós-MiroFish | Início: 2026-12-30 01:42 -03:00)
+
+- **Modo:** `/auto-process` reativado pelo usuário (`execute recomendadas e execute todas as mudanças ... siga todas as recomendadas`).
+- **Base de decisão:** [analise-mirofish.md](file:///mnt/c/Users/bruno/Documents/english-autentico/docs/analise-mirofish.md) (8 personas × 2 rodadas + `ReportAgent`).
+- **Ondas:** `v3-E1` (Quick Wins + `.ics` + Fonética + SRS Avançado) → `v3-E2` (Modo Primeiros Passos) → `v3-E3` (Sync *local-first* + Merge) → `v3-E4` (Importador texto/`.srt`/Anki) → `v3-E5` (Corpus 14→32 `A1→C2` + Roleplay 4→8 ramificado) → preparo local `v3.0.0`.
+- **Portões de segurança ativos:** **ZERO `git push`**, **ZERO `force-push`**, **ZERO comandos destrutivos**, **ZERO deploy automático**, **ZERO deps runtime em `package.json`**.
+
+### Fechamento Etapa `v3-E1` (`/check` + `/act` → tag `v3-e1-fechada`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Sintaxe JS (`node --check js/**/*.js`) & Scan | ✅ | `ALL JS SYNTAX OK`, `SECURITY SCAN CLEAN` |
+| Suíte `npm test` | ✅ | `245/245` + `10/10` (`vocab.test.js`) — inclui `tests/v3_e1_quickwins.test.js`, `tests/fsrs_integrity.test.js` e `tests/pwa_integrity.test.js` |
+| QA ao vivo (`http://localhost:8089/?cb=1150`) | ✅ | Onboarding `.ics`, Flashcards sem `"Seleziona tempio"` + `⚡ Opções de ritmo (SRS)`, Pronúncia `🇧🇷 Pares Mínimos` (4 grupos), Perfil `.ics`/guia iOS, Roleplay selo offline honesto, `0` console errors, `0` pageerrors, `0` HTTP `>= 400`, `0` overflow mobile |
+| Correção pós-QA (`stor_001` SWR cache) | ✅ | Cache `en_swr_stories_v2` → `en_swr_stories_v3` em `js/stories/loader.js` + `sw.js` `english-v1150b` (eliminando exibição de `The New Neighbour` do cache antigo) |
+
+**5 Porquês (`The New Neighbour` no QA e 2 falhas no 1º `npm test`):**
+1. Por que `The New Neighbour` apareceu mesmo após corrigir `data/stories.json`? Porque `StoriesLoader` lia `localStorage['en_swr_stories_v2']` antes do fetch. Bump para `en_swr_stories_v3` invalida caches antigos.
+2. Por que `T4.1` falhou no 1º `npm test`? Porque inserir cartas `Again` em `indiceAtual + 3` deslocava o índice de um deck de 50 cartas. Mover a re-tentativa para `.push()` ao final da sessão preserva ordem e consolidação intra-diária.
+3. Por que `v2_e5_byok_hybrid.test.js` falhou? Assertava `?v=1149` fixo; ajustado para regex `\?v=\d+`.
+
+**Rollback:** tag anotada `v3-e1-fechada`.
 | Pendência `B-08` (`R3: a`) | ℹ️ | Mantida aberta em [05-buracos.md](file:///mnt/c/Users/bruno/Documents/english-autentico/docs/05-buracos.md) (CDN `driver.js` sem SRI já existia em `e1-fechada`) |
 | Service Worker / Migrations | ✅ | `sw.js` `english-v1149`; migrations 100% aditivas e retrocompatíveis com `1.0.0` |
 | Plano de Rollback | ✅ | `git revert --no-commit e24d8e5..HEAD` + bump de `CACHE` em `sw.js` (ex.: `english-v1150-rollback`) |

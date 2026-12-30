@@ -906,6 +906,14 @@ const I18n = {
     "pt": "Escolha um conjunto de vocabulário para estudar",
     "en": "Choose a vocabulary set to study"
   },
+  "fc_selecionar_templo": {
+    "pt": "-- Selecionar templo --",
+    "en": "-- Select temple --"
+  },
+  "fc_opcoes": {
+    "pt": "⚙️ Opções",
+    "en": "⚙️ Options"
+  },
   "fc_escuta_aguarde": {
     "pt": "Carregando cartão — aguarde.",
     "en": "Loading card — please wait."

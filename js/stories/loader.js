@@ -31,7 +31,7 @@ const StoriesLoader = {
   async carregar() {
     if (!this.dados) {
       try {
-        const cached = localStorage.getItem('en_swr_stories_v2') || localStorage.getItem('en_swr_stories');
+        const cached = localStorage.getItem('en_swr_stories_v3');
         if (cached) {
           const raw = JSON.parse(cached);
           const hasVocab = raw?.storie?.[0]?.testo?.[0]?.vocabulario || (raw?.storie?.[0]?.testo?.[0]?.parole && raw.storie[0].testo[0].parole.length > 0);
@@ -44,7 +44,7 @@ const StoriesLoader = {
                 if (fresh && Array.isArray(fresh.storie)) {
                   fresh.storie = fresh.storie.map(s => this._normalize(s));
                   this.dados = fresh;
-                  try { localStorage.setItem('en_swr_stories_v2', JSON.stringify(fresh)); } catch (_) {}
+                  try { localStorage.setItem('en_swr_stories_v3', JSON.stringify(fresh)); } catch (_) {}
                 }
               })
               .catch(() => {});
@@ -62,7 +62,7 @@ const StoriesLoader = {
           const raw = await r.json();
           raw.storie = (raw.storie || []).map(s => this._normalize(s));
           this.dados = raw;
-          try { localStorage.setItem('en_swr_stories_v2', JSON.stringify(raw)); } catch (_) {}
+          try { localStorage.setItem('en_swr_stories_v3', JSON.stringify(raw)); } catch (_) {}
         } else this.dados = { storie: [] };
       } catch { this.dados = { storie: [] }; }
     }

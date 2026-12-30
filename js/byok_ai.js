@@ -826,7 +826,13 @@ Rules: include 4 short paragraphs, translate every paragraph naturally to pt-BR,
           <div>
             <h2 class="byok-modal-title">🎭 Roleplay Situacional</h2>
             <div style="font-size:0.78rem;color:var(--cor-pietra);margin-top:0.15rem;">
-              ${this._esc(s.contexto_pt)} · <strong>${hasKey ? 'BYOK ativo' : 'Modo offline guiado'}</strong>
+              ${this._esc(s.contexto_pt)}
+            </div>
+            <div style="margin-top:0.35rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">
+              <span class="byok-status-pill ${hasKey ? 'ativa' : ''}" style="font-size:0.71rem;">
+                ${hasKey ? '⚡ BYOK ativo (respostas ao vivo)' : '🧭 Modo offline guiado · respostas pré-programadas (não é IA conversacional)'}
+              </span>
+              ${!hasKey ? `<button type="button" class="byok-chip" style="font-size:0.71rem;padding:0.15rem 0.55rem;" onclick="ByokAI.closeModals();if(typeof App!=='undefined'&&App.navegar)App.navegar('profile');">⚙️ Conectar chave BYOK</button>` : ''}
             </div>
           </div>
           <button type="button" class="byok-modal-close" aria-label="Fechar Roleplay" onclick="ByokAI.closeModals()">×</button>

@@ -242,6 +242,8 @@
   "fc_novas": "novas",
   "fc_revisao": "revisar",
   "fc_escolha_vocab": "Escolha um conjunto de vocabulário para estudar",
+  "fc_selecionar_templo": "-- Selecionar templo --",
+  "fc_opcoes": "⚙️ Opções",
   "fc_selecione_tempio": "Selecione um Templo",
   "fc_use_seletor": "Selecione um templo para começar",
   "fc_volte_amanha": "Volte amanhã para suas próximas revisões.",

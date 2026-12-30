@@ -2,13 +2,13 @@
   "storie": [
     {
       "id": "stor_001",
-      "titulo": "The New Neighbour",
+      "titulo": "The New Neighbor",
       "titulo_pt": "O Novo Vizinho",
       "nivel": "A1",
       "icone": "🏠",
       "autor": "English Autentico",
       "tema": "everyday life",
-      "descricao": "A short story about meeting someone new in your neighbourhood.",
+      "descricao": "A short story about meeting someone new in your neighborhood.",
       "descricao_pt": "Uma história curta sobre conhecer alguém novo no seu bairro.",
       "xp_recompensa": 80,
       "testo": [
@@ -33,7 +33,7 @@
         },
         {
           "id": "stor_001_p2",
-          "ingles": "One morning, I hear a knock at the door. It is my new neighbour, Tom.",
+          "ingles": "One morning, I hear a knock at the door. It is my new neighbor, Tom.",
           "portugues": "Uma manhã, ouço uma batida na porta. É meu novo vizinho, Tom.",
           "vocabulario": [
             {
@@ -43,7 +43,7 @@
               "categoria": "noun/verb"
             },
             {
-              "ingles": "neighbour",
+              "ingles": "neighbor",
               "traducao_portugues": "vizinho",
               "ipa": "/ˈneɪbər/",
               "categoria": "noun"
@@ -134,7 +134,7 @@
         },
         {
           "id": "stor_001_p7",
-          "ingles": "It is wonderful to have a friendly neighbour. I think we will be good friends.",
+          "ingles": "It is wonderful to have a friendly neighbor. I think we will be good friends.",
           "portugues": "É maravilhoso ter um vizinho amigável. Acho que seremos bons amigos.",
           "vocabulario": [
             {

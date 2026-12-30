@@ -214,8 +214,8 @@ const Profile = {
           ${typeof Conquistas !== 'undefined' ? Conquistas.renderizarPainelCompleto() : ''}
         </div>
 
-        <!-- Lembretes push — só renderiza se o módulo estiver carregado e a API disponível -->
-        ${(typeof Notificacoes !== 'undefined' && 'Notification' in window)
+        <!-- Lembretes & Guia iOS (.ics sempre disponível, mesmo sem Notification API) -->
+        ${(typeof Notificacoes !== 'undefined' && typeof Notificacoes.renderizarCard === 'function')
           ? `<div class="profilo-card" style="margin-top:0">${Notificacoes.renderizarCard()}</div>`
           : ''}
 

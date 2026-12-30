@@ -988,18 +988,47 @@ const Flashcards = {
       // Check achievements after each review
       if (typeof Conquistas !== 'undefined' && typeof Conquistas.verificar === 'function') Conquistas.verificar();
 
+      // Log compacto em chave separada en_fsrs_revlog (preserva card.history.slice(-5)!)
+      try {
+        if (typeof localStorage !== 'undefined') {
+          const rawLog = JSON.parse(localStorage.getItem('en_fsrs_revlog') || '[]');
+          const revlog = Array.isArray(rawLog) ? rawLog : [];
+          revlog.push({ id: carta.id, ts: Date.now(), r: rating, s: Number((updated.stability || 0).toFixed(2)), d: Number((updated.difficulty || 0).toFixed(2)) });
+          if (revlog.length > 2000) revlog.splice(0, revlog.length - 2000);
+          localStorage.setItem('en_fsrs_revlog', JSON.stringify(revlog));
+        }
+      } catch (_) {}
+
+      // Passo intra-diário no "Errei" (rating 1): recoloca a carta ao final da sessão (máx. 2x)
+      const adv = (typeof this.getAdvancedSettings === 'function')
+        ? this.getAdvancedSettings()
+        : { fastMode: false, dailyLimit: 15, intraDayAgain: true };
+      if (rating === 1 && adv.intraDayAgain !== false && Array.isArray(this.cartasDisponiveis)) {
+        const retries = Number(carta._intradayRetries || 0);
+        if (retries < 2) {
+          const requeued = Object.assign({}, carta, { _intradayRetries: retries + 1 });
+          this.cartasDisponiveis.push(requeued);
+        }
+      }
+
       // ── Animação imediata da Curva Ebbinghaus (Seta subindo até 100% ou 85%) ──
       this.atualizarEbbinghaus();
-      this._bloqueioAvaliacao = true;
-      const botoesAvaliar = document.querySelectorAll('.fc-btn-fsrs, .fc-action-btn, #btn-again, #btn-hard, #btn-good, #btn-easy');
-      botoesAvaliar.forEach(b => { if (b) b.disabled = true; });
-
-      // Micro-pausa de 650ms para absorção cognitiva visual da retenção restaurada
-      setTimeout(() => {
+      const delayMs = adv.fastMode ? 0 : 650;
+      if (delayMs === 0) {
         this._bloqueioAvaliacao = false;
-        botoesAvaliar.forEach(b => { if (b) b.disabled = false; });
         this.proxima();
-      }, 650);
+      } else {
+        this._bloqueioAvaliacao = true;
+        const botoesAvaliar = document.querySelectorAll('.fc-btn-fsrs, .fc-action-btn, #btn-again, #btn-hard, #btn-good, #btn-easy');
+        botoesAvaliar.forEach(b => { if (b) b.disabled = true; });
+
+        // Micro-pausa de 650ms para absorção cognitiva visual da retenção restaurada
+        setTimeout(() => {
+          this._bloqueioAvaliacao = false;
+          botoesAvaliar.forEach(b => { if (b) b.disabled = false; });
+          this.proxima();
+        }, delayMs);
+      }
     } catch (err) {
       console.error('[FSRS] avaliar() error:', err);
       if (typeof App !== 'undefined' && typeof App.notificar === 'function') {
@@ -1502,8 +1531,11 @@ const Flashcards = {
     });
 
     let queueHoje, novasLimitadas, avalancheInfo = null;
+    const advLimit = (typeof this.getAdvancedSettings === 'function')
+      ? this.getAdvancedSettings().dailyLimit
+      : 15;
     if (typeof HabitEngine !== 'undefined' && typeof HabitEngine.classificarFilaAntiAvalanche === 'function') {
-      avalancheInfo = HabitEngine.classificarFilaAntiAvalanche(allCards, App.estado.flashcardData, agora, HabitEngine.DEFAULT_DAILY_LIMIT || 15);
+      avalancheInfo = HabitEngine.classificarFilaAntiAvalanche(allCards, App.estado.flashcardData, agora, advLimit);
       queueHoje = avalancheInfo.filaHoje;
       novasLimitadas = avalancheInfo.novas.slice(0, avalancheInfo.novasPermitidas);
     } else {
@@ -2297,12 +2329,17 @@ if (typeof document !== 'undefined') {
         const secFc = document.getElementById('sec-flashcards');
         const isFcActive = !secFc || secFc.classList.contains('active');
         const modalOpen = document.querySelector('.modal.ativo, .modal.active, dialog[open]');
-        if (!isVirado && isFcActive && !modalOpen) {
-          if ('vibrate' in navigator) { try { navigator.vibrate(15); } catch(_) {} }
-          if (e.target.tagName !== 'BUTTON') {
+        if (isFcActive && !modalOpen) {
+          if (!isVirado) {
+            if ('vibrate' in navigator) { try { navigator.vibrate(15); } catch(_) {} }
+            if (e.target.tagName !== 'BUTTON') {
+              e.preventDefault();
+            }
+            Flashcards.virar();
+          } else if (e.key === ' ' && typeof Flashcards.getAdvancedSettings === 'function' && Flashcards.getAdvancedSettings().fastMode) {
             e.preventDefault();
+            Flashcards.avaliar(3);
           }
-          Flashcards.virar();
         }
         break;
       }
@@ -2355,6 +2392,55 @@ if (typeof Flashcards !== 'undefined') {
       return _fcOrigAvaliar.apply(this, arguments);
     };
   }
+}
+
+// Preset Avançado de SRS (v3-E1 / QW5) — padrão acolhedor preservado
+if (typeof Flashcards !== 'undefined') {
+  Flashcards.ADV_SETTINGS_KEY = 'en_fc_adv_settings';
+  Flashcards.getAdvancedSettings = function() {
+    const defaults = { fastMode: false, dailyLimit: 15, intraDayAgain: true };
+    try {
+      if (typeof localStorage === 'undefined') return defaults;
+      const saved = JSON.parse(localStorage.getItem(this.ADV_SETTINGS_KEY) || '{}');
+      const lim = Number(saved.dailyLimit);
+      return {
+        fastMode: saved.fastMode === true,
+        dailyLimit: Number.isFinite(lim) && lim >= 0 ? lim : 15,
+        intraDayAgain: saved.intraDayAgain !== false
+      };
+    } catch (_) {
+      return defaults;
+    }
+  };
+  Flashcards.setAdvancedSettings = function(partial = {}) {
+    const merged = Object.assign({}, this.getAdvancedSettings(), partial);
+    const lim = Number(merged.dailyLimit);
+    const clean = {
+      fastMode: merged.fastMode === true,
+      dailyLimit: Number.isFinite(lim) && lim >= 0 ? lim : 15,
+      intraDayAgain: merged.intraDayAgain !== false
+    };
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(this.ADV_SETTINGS_KEY, JSON.stringify(clean));
+      }
+    } catch (_) {}
+    return clean;
+  };
+  Flashcards.updateAdvSettingsFromUI = function() {
+    const fastEl = document.getElementById('fc-adv-fastmode');
+    const intraEl = document.getElementById('fc-adv-intraday');
+    const limEl = document.getElementById('fc-adv-limit');
+    const next = this.setAdvancedSettings({
+      fastMode: fastEl ? fastEl.checked : false,
+      intraDayAgain: intraEl ? intraEl.checked : true,
+      dailyLimit: limEl ? Number(limEl.value) : 15
+    });
+    if (typeof App !== 'undefined' && typeof App.notificar === 'function') {
+      App.notificar(`⚡ Ritmo SRS atualizado (${next.fastMode ? '0ms' : '650ms'} · limite ${next.dailyLimit === 0 ? 'ilimitado' : next.dailyLimit})`, 'sucesso');
+    }
+    return next;
+  };
 }
 
 if (typeof window !== 'undefined') {

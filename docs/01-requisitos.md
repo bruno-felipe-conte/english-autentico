@@ -111,5 +111,25 @@
 
 ---
 
-## 7. Convenção de Tags de Rollback (Evolução v2)
-A tag `e1-fechada` já existe no histórico git (`e24d8e5`). Para preservar imutabilidade e histórico limpo, esta evolução usa **`v2-e1-fechada` .. `v2-e5-fechada`**.
+## 7. Convenção de Tags de Rollback (Evolução v2 & v3)
+A tag `e1-fechada` já existe no histórico git (`e24d8e5`), a Evolução v2 usou `v2-e1-fechada` .. `v2-e5-fechada` (`v2.0.0`), e a **Evolução v3** (originada pela análise multi-agente [analise-mirofish.md](file:///mnt/c/Users/bruno/Documents/english-autentico/docs/analise-mirofish.md)) usa **`v3-e1-fechada` .. `v3-e5-fechada`** → **`v3.0.0`**.
+
+---
+
+## 8. Requisitos da Evolução v3 (Pós-MiroFish `v2.0.0`)
+
+| ID | Requisito | Origem MiroFish | Etapa Alvo | Teste Previsto | Status |
+|---|---|---|---|---|---|
+| **RF-16** | **Limpeza editorial & i18n**: remover `"-- Seleziona tempio --"`, `"⚙️ Options"`, `"PT→IT"`, padronizar `stor_001` para inglês americano (`neighbor`/`neighborhood`). | QW1 (Beatriz/Thiago) | `v3-E1` | `tests/v3_e1_quickwins.test.js` + QA ao vivo | `CONCLUÍDO (v3-E1)` |
+| **RF-17** | **iOS Safari honesto + Lembrete `.ics`**: detectar iOS Safari, exibir guia visual *Compartilhar → Adicionar à Tela Inicial* + aviso honesto e gerar arquivo `.ics` diário (RFC 5545) no Perfil e no Onboarding. | QW2 (Fernanda/Beatriz) | `v3-E1` | `tests/v3_e1_quickwins.test.js` + QA ao vivo | `CONCLUÍDO (v3-E1)` |
+| **RF-18** | **Shadowing honesto + Microdrills Fonéticos Brasileiros**: calibrar feedback ASR (`"Ótimo ritmo!"` + nota transparente contra falsa certificação) e incluir 4 microdrills de pares mínimos (`/θ/ vs /t/`, `/iː/ vs /ɪ/`, `-ed`, *schwa* `/ə/`). | QW3 + A2 (Marina/Camila) | `v3-E1` | `tests/v3_e1_quickwins.test.js` + QA ao vivo | `CONCLUÍDO (v3-E1)` |
+| **RF-19** | **Roleplay transparente & persistência BYOK**: avisar explicitamente no modal offline que não é IA conversacional e facilitar acesso à persistência opcional em `localStorage`. | QW4 (Rafael/Thiago) | `v3-E1` | `tests/v3_e1_quickwins.test.js` + QA ao vivo | `CONCLUÍDO (v3-E1)` |
+| **RF-20** | **Preset Avançado de SRS + `revlog`**: toggle Modo Rápido (`0ms` + `Espaço=Bom`), teto diário configurável (`15/30/50/ilimitado`), passo intra-diário no `Again` (máx. 2 re-tentativas/sessão) e log compacto em `en_fsrs_revlog` preservando `card.history.slice(-5)`. | QW5 (Lucas/Rafael/Marina) | `v3-E1` | `tests/v3_e1_quickwins.test.js` + `fsrs_integrity.test.js` | `CONCLUÍDO (v3-E1)` |
+| **RF-21** | **Modo Primeiros Passos (14 dias sem jargão) vs. Modo Completo**: esconder siglas técnicas e colapsar os 76 templos/11 módulos para iniciantes, com trilha guiada de 3 passos (3 palavras → 1 frase → micro-revisão) e alternador 1-toque. | E2 (Camila/Fernanda/Marina) | `v3-E2` | `tests/v3_e2_starter_mode.test.js` | `PLANEJADO` |
+| **RF-22** | **Sync *local-first* opt-in com *merge* determinístico + alerta iOS**: `SyncEngine.mergeStates()` sem sobrescrita destrutiva, código de transferência entre aparelhos, sync opcional via GitHub Gist privado (token nunca exportado) e banner preventivo iOS Safari. | E1 (Consenso 8/8) | `v3-E3` | `tests/v3_e3_sync_merge.test.js` | `PLANEJADO` |
+| **RF-23** | **Importação fluida direta (texto, `.srt`/`.vtt`, Anki `.tsv`/`.txt`)**: parsers offline seguros com preview de cobertura `i+1` (Laufer 95%) e limpeza de tags/cloze sem exigir prompt JSON manual. | E3 (Lucas/Beatriz/Danilo) | `v3-E4` | `tests/v3_e4_content_importer.test.js` | `PLANEJADO` |
+| **RF-24** | **Expansão editorial do corpus (`14 → 32` histórias `A1→C2`)**: adicionar 18 histórias em inglês americano autêntico cobrindo `A1`, `A2`, `B1`, `B2`, `C1` e `C2`. | E4 (Beatriz/Lucas/Marina) | `v3-E5` | `tests/v3_e5_corpus_roleplay.test.js` | `PLANEJADO` |
+| **RF-25** | **Roleplays profissionais ramificados (`4 → 8` cenários)**: adicionar `daily_standup`, `client_meeting`, `salary_negotiation` e `tech_presentation` com árvore ramificada offline e áudio TTS. | E4 (Rafael/Thiago) | `v3-E5` | `tests/v3_e5_corpus_roleplay.test.js` | `PLANEJADO` |
+| **RNF-09** | **Zero regressão `v2.0.0` + Zero runtime deps**: manter `package.json` sem deps de runtime, `fsrs_integrity`, `pwa_integrity`, `security` e `v2_e1..e5` 100% verdes. | Constituição | `v3-E1`–`v3-E5` | `npm test` | `EM EXECUÇÃO` |
+| **RNF-10** | **Isolamento estrito de segredos em Sync/BYOK**: `en_byok_key`, `en_byok_config` e `en_sync_token` nunca entram em backups JSON, códigos de transferência ou Gist sincronizado. | LGPD/STRIDE | `v3-E3` | `tests/v3_e3_sync_merge.test.js` | `PLANEJADO` |
+| **RNF-11** | **CSP mínima e explícita**: `connect-src` adiciona apenas `https://api.github.com` em `v3-E3` (sem wildcards). | OWASP | `v3-E3` | `tests/v3_e3_sync_merge.test.js` | `PLANEJADO` |

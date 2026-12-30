@@ -189,7 +189,7 @@ describe('🤖 v2-E5: Camada Híbrida Opcional BYOK (Roleplay & Gerador i+1)', (
     assert.ok(!csp.includes('*'), 'CSP não pode usar wildcard *');
     assert.ok(csp.includes('https://generativelanguage.googleapis.com'));
     assert.ok(csp.includes('https://api.openai.com'));
-    assert.ok(indexHtml.includes('css/byok_ai.css?v=1149'));
-    assert.ok(indexHtml.includes('js/byok_ai.js?v=1149'));
+    assert.ok(/css\/byok_ai\.css\?v=\d+/.test(indexHtml));
+    assert.ok(/js\/byok_ai\.js\?v=\d+/.test(indexHtml));
   });
 });

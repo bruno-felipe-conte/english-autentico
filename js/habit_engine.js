@@ -244,8 +244,10 @@
       devidas.sort((a, b) => b.retrievability - a.retrievability);
       const devidasCards = devidas.map(x => x.card);
 
-      const safeLimit = Math.max(1, Number(limiteDiario) || this.DEFAULT_DAILY_LIMIT);
-      const avalancheAtiva = devidasCards.length > safeLimit;
+      const numLimit = Number(limiteDiario);
+      const isUnlimited = limiteDiario === 0 || numLimit === 0;
+      const safeLimit = isUnlimited ? Infinity : Math.max(1, numLimit || this.DEFAULT_DAILY_LIMIT);
+      const avalancheAtiva = !isUnlimited && devidasCards.length > safeLimit;
 
       return {
         avalancheAtiva,

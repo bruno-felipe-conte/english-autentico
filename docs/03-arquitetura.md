@@ -81,7 +81,16 @@ flowchart TD
 | **`coletarPalavrasDificeis` / `buildIPlusOneStoryPrompt`** | Lê `flashcardData` e `vocabCache` (somente leitura) | Síncrono O(n log n) | Não muta saves; ao importar história gerada via BYOK, sanitiza e adiciona de forma aditiva em `en_stories_custom` | `js/byok_ai.js` | Schema 100% compatível com `StoriesLoader._normalize` e `IAImport` |
 | **CSP `connect-src`** | Lista explícita de domínios em `index.html:31` | Estático | Adiciona apenas `https://generativelanguage.googleapis.com` e `https://api.openai.com` | `index.html` | Sem wildcards; sem backend próprio |
 
-## 8. Task List Atômica (`v2-E1`..`v2-E4` fechadas · `v2-E5` atual)
+## 8. Tabela das 5 Fronteiras — Etapa `v3-E1` (Quick Wins v3)
+
+| Operação | **Leitura** | **Tempo** | **Estado** | **Módulo** | **Ciclo** |
+|---|---|---|---|---|---|
+| **`Notificacoes.gerarICS` / `baixarLembreteICS`** | Lê `hora` (`HH:MM`) e idioma | Síncrono; gera Blob `text/calendar` | Não altera `localStorage` | `js/notificacoes.js` | Acionado no Perfil e Onboarding (iOS/Android/Desktop) |
+| **`Pronunciation.abrirMicrodrills()`** | Lê catálogo estático `PHONETIC_DRILLS` | Síncrono; áudio sob clique (`App.speak`) | Sem persistência | `js/pronunciation.js` | Zero alteração em `data/pronunciation.json` |
+| **`Flashcards.setAdvancedSettings` / `en_fsrs_revlog`** | Lê `localStorage['en_fc_adv_settings']` | Síncrono; `0ms` só se `fastMode===true` | Aditivo (`en_fc_adv_settings`, `en_fsrs_revlog` máx. 2000) | `js/flashcards.js` | Preserva `card.history.slice(-5)` (`fsrs_integrity.test.js`) |
+| **`ByokAI` selo offline explícito** | `this.hasKey()` | Síncrono | Sem alteração de schema | `js/byok_ai.js` | Mantém isolamento BYOK |
+
+## 9. Task List Atômica (`v2-E1`..`v2-E5` fechadas · `v3-E1` atual)
 1. **[T1]** Popular `data/temple-36.json` (20 palavras B2) + corrigir `TEMPLO_NIVEL_MINIMO[36] = 7`, interpolação `{a}/{b}` em `js/app/templos.js` e `/ 50` dinâmico em `js/profile.js`.
 2. **[T2]** WCAG 2.2 AA & Tipografia em `index.html`, `css/variables.css`, `css/english.css`, `css/header.css` e `css/components.css` (remover `user-scalable=no`, consolidar `Inter` + `Lora`, remover sobrescrita dark mode em `english.css`, corrigir contraste `.onb-card h3`, remover textos italianos residuais em HTML e `ia-box-livro`).
 3. **[T3]** Coerência PT/EN e bugs em `js/profile.js`, `js/i18n.js`, `data/locales/pt-BR.json`, `data/locales/en-US.json`, `js/notificacoes.js` e `js/pronunciation.js`.

@@ -146,6 +146,7 @@ const Pronunciation = {
     bar.innerHTML = `
       <div class="dojo-level-pills">
         <button class="btn-ia-add" onclick="IAImport.openModal('pronunciation')" style="margin-right:0.3rem">🤖 + IA</button>
+        <button type="button" class="dojo-level-pill" id="btn-microdrills-br" onclick="Pronunciation.abrirMicrodrills()">🇧🇷 Pares Mínimos</button>
         ${pillOrigem('', 'Todas', todasRaw.length)}
         ${nC ? pillOrigem('custom', '🤖 Adicionadas', nC) : ''}
         ${nN ? pillOrigem('nativo', '📚 Nativas', nN) : ''}
@@ -155,6 +156,96 @@ const Pronunciation = {
         ${niveis.map(lvl => pillNivel(lvl)).join('')}
       </div>
     `;
+  },
+
+  // ── Microdrills Fonéticos para Brasileiros (v3-E1 / A2) ───
+  PHONETIC_DRILLS: [
+    {
+      id: 'th_vs_t',
+      titulo: '/θ/ vs /t/ (TH sem som de T)',
+      dica: 'Encoste suavemente a ponta da língua entre os dentes e sopre ar — nunca bata a língua no céu da boca.',
+      pares: [
+        ['think', 'tink', '/θɪŋk/ vs /tɪŋk/'],
+        ['three', 'tree', '/θriː/ vs /triː/'],
+        ['thank', 'tank', '/θæŋk/ vs /tæŋk/'],
+        ['bath', 'bat', '/bæθ/ vs /bæt/']
+      ]
+    },
+    {
+      id: 'ee_vs_i',
+      titulo: '/iː/ vs /ɪ/ (Vogal longa vs curta)',
+      dica: 'Em "sheep/leave" sorria e segure a vogal; em "ship/live" relaxe a boca em um som curto entre "i" e "ê".',
+      pares: [
+        ['sheep', 'ship', '/ʃiːp/ vs /ʃɪp/'],
+        ['leave', 'live', '/liːv/ vs /lɪv/'],
+        ['heat', 'hit', '/hiːt/ vs /hɪt/'],
+        ['feel', 'fill', '/fiːl/ vs /fɪl/']
+      ]
+    },
+    {
+      id: 'ed_ending',
+      titulo: 'Terminação -ed (/t/, /d/, /ɪd/)',
+      dica: 'Só pronuncie a sílaba extra /ɪd/ depois de som de T ou D (wanted, needed). Nos demais, o -ed é seco!',
+      pares: [
+        ['worked', 'wanted', '/wɜːrkt/ (/t/) vs /ˈwɑːntɪd/ (/ɪd/)'],
+        ['played', 'decided', '/pleɪd/ (/d/) vs /dɪˈsaɪdɪd/ (/ɪd/)'],
+        ['stopped', 'started', '/stɑːpt/ (/t/) vs /ˈstɑːrtɪd/ (/ɪd/)'],
+        ['watched', 'waited', '/wɑːtʃt/ (/t/) vs /ˈweɪtɪd/ (/ɪd/)']
+      ]
+    },
+    {
+      id: 'schwa',
+      titulo: 'Redução vocálica & Schwa /ə/',
+      dica: 'Sílabas átonas em inglês encolhem para um "uh" bem curto e relaxado — não leia cada vogal como no português.',
+      pares: [
+        ['about', 'banana', '/əˈbaʊt/ · /bəˈnænə/'],
+        ['comfortable', 'vegetable', '/ˈkʌmftərbəl/ · /ˈvɛdʒtəbəl/'],
+        ['photography', 'chocolate', '/fəˈtɑːɡrəfi/ · /ˈtʃɑːklət/'],
+        ['today', 'support', '/təˈdeɪ/ · /səˈpɔːrt/']
+      ]
+    }
+  ],
+
+  abrirMicrodrills() {
+    if (typeof document === 'undefined') return;
+    let modal = document.getElementById('phonetic-drills-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'phonetic-drills-modal';
+      modal.className = 'byok-modal-overlay';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
+      document.body.appendChild(modal);
+    }
+    const groupsHtml = this.PHONETIC_DRILLS.map(g => `
+      <div style="background:var(--cor-pergaminho);border:1px solid rgba(0,0,0,0.08);border-radius:12px;padding:0.75rem;margin-bottom:0.65rem;">
+        <div style="font-weight:700;font-size:0.9rem;color:var(--cor-inchiostro);margin-bottom:0.2rem;">${g.titulo}</div>
+        <div style="font-size:0.78rem;color:var(--cor-pietra);margin-bottom:0.5rem;line-height:1.4;">${g.dica}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+          ${g.pares.map(([a, b, ipa]) => `
+            <div style="display:flex;align-items:center;gap:0.25rem;background:var(--cor-marmore);border:1px solid rgba(0,62,138,0.16);border-radius:10px;padding:0.28rem 0.5rem;font-size:0.78rem;">
+              <button type="button" class="byok-speak-btn" onclick="App.speak('${a}')" title="Ouvir ${a}">🔊 <strong>${a}</strong></button>
+              <span style="opacity:0.45;">·</span>
+              <button type="button" class="byok-speak-btn" onclick="App.speak('${b}')" title="Ouvir ${b}">🔊 <strong>${b}</strong></button>
+              <span style="font-size:0.7rem;color:var(--cor-pietra);margin-left:0.2rem;">${ipa}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    modal.innerHTML = `
+      <div class="byok-modal-box">
+        <div class="byok-modal-header">
+          <div>
+            <h2 class="byok-modal-title">🇧🇷 Microdrills Fonéticos para Brasileiros</h2>
+            <div style="font-size:0.78rem;color:var(--cor-pietra);margin-top:0.15rem;">Toque em cada palavra para comparar os sons lado a lado e treinar o ouvido.</div>
+          </div>
+          <button type="button" class="byok-modal-close" aria-label="Fechar Microdrills" onclick="document.getElementById('phonetic-drills-modal')?.remove()">×</button>
+        </div>
+        ${groupsHtml}
+      </div>`;
   },
 
   // Reprodução em velocidade dupla do modelo nativo
@@ -494,19 +585,20 @@ const Pronunciation = {
     let cor = '';
     let xpGanho = 0;
 
+    const isEn = typeof I18n !== 'undefined' && I18n.idioma === 'en';
     if (precisao >= 80) {
-      titulo = 'Excellent! 🌟';
+      titulo = isEn ? 'Great rhythm! 🌟' : 'Ótimo ritmo! 🌟';
       cor = '#27AE60';
       xpGanho = item.xp_recompensa || 15;
       if (typeof Progressao !== 'undefined') Progressao.ganhar(xpGanho);
       else if (typeof App !== 'undefined') App.ganharXP(xpGanho);
     } else if (precisao >= 50) {
-      titulo = 'Quase lá! 👍';
+      titulo = isEn ? 'Getting close! 👍' : 'Quase lá! 👍';
       cor = '#C88A1E';
       xpGanho = Math.round((item.xp_recompensa || 15) * 0.5);
       if (typeof Progressao !== 'undefined') Progressao.ganhar(xpGanho);
     } else {
-      titulo = 'Boa tentativa! Tente reforçar as palavras destacadas 🔄';
+      titulo = isEn ? 'Nice try! Focus on the highlighted words 🔄' : 'Boa tentativa! Tente reforçar as palavras destacadas 🔄';
       cor = '#C88A1E';
     }
 
@@ -514,9 +606,14 @@ const Pronunciation = {
       <div style="font-size:1.45rem;font-weight:700;color:${cor};margin-bottom:0.4rem;font-family:var(--fonte-titulo)">
         ${titulo}
       </div>
-      <div style="font-size:1.1rem;color:var(--cor-inchiostro);margin-bottom:1rem">
-        Precisão de Dicção: <strong>${precisao}%</strong>
+      <div style="font-size:1.02rem;color:var(--cor-inchiostro);margin-bottom:0.45rem">
+        ${isEn ? 'Estimated Clarity' : 'Inteligibilidade Aproximada'}: <strong>${precisao}%</strong>
         ${xpGanho > 0 ? ` <span style="background:rgba(212,168,67,0.2);color:#003E8A;padding:0.15rem 0.6rem;border-radius:999px;font-weight:800;font-size:0.82rem;margin-left:0.5rem">+${xpGanho} XP</span>` : ''}
+      </div>
+      <div style="font-size:0.76rem;color:var(--cor-pietra);margin-bottom:0.85rem;padding:0.45rem 0.65rem;border-radius:8px;background:rgba(200,138,30,0.09);border:1px solid rgba(200,138,30,0.25);">
+        ℹ️ ${isEn
+          ? 'Note: browser speech recognition estimates intelligibility (not exact phonemes) — always compare your recording with the model audio.'
+          : 'Nota: o reconhecimento do navegador avalia inteligibilidade aproximada (não fonemas exatos) — compare sempre sua gravação com o áudio modelo.'}
       </div>
 
       <div style="font-size:0.85rem;color:var(--cor-pietra);margin-bottom:0.5rem">

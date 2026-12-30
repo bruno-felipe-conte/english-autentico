@@ -234,7 +234,7 @@
               <span class="fc-compact-counter" id="fc-compact-count">1/20</span>
             </div>
             <button type="button" class="fc-compact-toggle-btn" id="fc-compact-toggle-btn" onclick="Flashcards.toggleSeletor()" aria-label="Toggle options">
-              <span>⚙️ Options</span>
+              <span data-i18n="fc_opcoes">⚙️ Opções</span>
               <span class="fc-compact-chevron">▾</span>
             </button>
           </div>
@@ -245,7 +245,7 @@
               <div class="card-selecao-templo">
                 <label for="flashcard-templo-select" data-i18n="fc_estudando_label">Estudando:</label>
                 <select id="flashcard-temple-select" onchange="Flashcards.init(this.value === 'custom' || this.value === 'phrasal' ? this.value : parseInt(this.value))">
-                  <option value="">-- Seleziona tempio --</option>
+                  <option value="" data-i18n="fc_selecionar_templo">-- Selecionar templo --</option>
                 </select>
                 <button class="btn-ia-add" onclick="IAImport.abrir('vocab', 'flashcard')" title="Criar novos Flashcards com IA" style="margin-left:auto;white-space:nowrap;padding:0.35rem 0.65rem;font-size:0.78rem">🤖 via IA</button>
               </div>
@@ -257,7 +257,7 @@
               <button id="btn-modo-normal" class="fc-mode-pill ativo" onclick="Flashcards._limparModos();Flashcards.mostrarCarta();">
                 <span>🎴 Normal</span>
               </button>
-              <button id="btn-reverso" class="fc-mode-pill" onclick="Flashcards.toggleReverso()" title="Reverso: PT→IT" data-i18n-title="title_reverso">
+              <button id="btn-reverso" class="fc-mode-pill" onclick="Flashcards.toggleReverso()" title="Reverso: PT→EN" data-i18n-title="title_reverso">
                 <span>🔄 Reverso</span>
               </button>
               <button id="btn-contexto" class="fc-mode-pill" onclick="Flashcards.toggleContexto()" title="Contexto: frase com lacuna" data-i18n-title="title_contexto">
@@ -284,6 +284,30 @@
 
             <!-- Gráfico da Curva de Esquecimento (Ebbinghaus / FSRS) em Miniatura -->
             <div id="ebbinghaus-container" class="fc-ebbinghaus-wrapper"></div>
+
+            <!-- Preset Avançado de Revisão SRS (opcional — padrão acolhedor preservado) -->
+            <details class="fc-adv-details" id="fc-adv-details" style="margin-top:0.65rem;font-size:0.78rem;background:var(--cor-pergaminho);border:1px solid rgba(0,0,0,0.08);border-radius:10px;padding:0.45rem 0.6rem;">
+              <summary style="cursor:pointer;font-weight:700;color:var(--cor-inchiostro);">⚡ Opções de ritmo (SRS)</summary>
+              <div style="display:flex;flex-direction:column;gap:0.45rem;margin-top:0.5rem;color:var(--cor-pietra);">
+                <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;">
+                  <input type="checkbox" id="fc-adv-fastmode" onchange="Flashcards.updateAdvSettingsFromUI()">
+                  <span>Modo rápido (0 ms + Espaço = Bom)</span>
+                </label>
+                <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;">
+                  <input type="checkbox" id="fc-adv-intraday" checked onchange="Flashcards.updateAdvSettingsFromUI()">
+                  <span>Repetir "Errei" nesta sessão</span>
+                </label>
+                <label style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">
+                  <span>Limite diário:</span>
+                  <select id="fc-adv-limit" onchange="Flashcards.updateAdvSettingsFromUI()" style="border-radius:6px;border:1px solid rgba(0,0,0,0.18);padding:0.15rem 0.35rem;background:var(--cor-marmore);color:var(--cor-inchiostro);font-size:0.76rem;">
+                    <option value="15">15 (Suave)</option>
+                    <option value="30">30</option>
+                    <option value="50">50</option>
+                    <option value="0">Ilimitado</option>
+                  </select>
+                </label>
+              </div>
+            </details>
           </aside>
 
           <!-- Coluna 2: Palco do Flashcard (Deck 3D, Ferramentas e FSRS) -->
@@ -637,6 +661,7 @@
             <label for="onb-ancora-hora">Horário:</label>
             <input type="time" id="onb-ancora-hora" value="21:30" onchange="Onboarding.atualizarHoraCustom(this.value)">
           </div>
+          <button type="button" class="onb-diag-link" onclick="if(typeof Notificacoes!=='undefined')Notificacoes.baixarLembreteICS(Onboarding.plano.ancoraHora)">📅 Salvar lembrete no Calendário (.ics — iOS/Android)</button>
         </div>
       </div>
       
@@ -691,14 +716,14 @@
   <script defer src="js/constants.js?v=1125"></script>
   <script defer src="js/sanitize.js?v=1125"></script>
   <script defer src="js/error-boundary.js?v=1125"></script>
-  <script defer src="js/notificacoes.js?v=1146"></script>
+  <script defer src="js/notificacoes.js?v=1150"></script>
   <script defer src="js/audio.js?v=1125"></script>
   <script defer src="js/conquistas.js?v=1125"></script>
   <script defer src="js/onboarding.js?v=1146"></script>
-  <script defer src="js/habit_engine.js?v=1146"></script>
+  <script defer src="js/habit_engine.js?v=1150"></script>
   <script defer src="js/editorial_craft.js?v=1148"></script>
   <script defer src="js/backup_reminder.js?v=1125"></script>
-  <script defer src="js/i18n.js?v=1125"></script>
+  <script defer src="js/i18n.js?v=1150"></script>
   <script defer src="js/audio_cache.js?v=1125"></script>
   <script defer src="js/voice_engine.js?v=1125"></script>
   <script defer src="js/app/state.js?v=1125"></script>
@@ -715,19 +740,19 @@
   <script defer src="js/diagnostico.js?v=1139"></script>
   <script defer src="js/coverage_meter.js?v=1139"></script>
   <script defer src="js/ebbinghaus.js?v=1137"></script>
-  <script defer src="js/flashcards.js?v=1146"></script>
+  <script defer src="js/flashcards.js?v=1150"></script>
   <script defer src="js/quiz.js?v=1138"></script>
   <script defer src="js/vocab.js?v=1138"></script>
   <script defer src="js/heatmap.js?v=1125"></script>
   <script defer src="js/grammar.js?v=1148b"></script>
   <script defer src="js/phrasal_verbs.js?v=1129"></script>
   <script defer src="js/theme_studio.js?v=1139"></script>
-  <script defer src="js/byok_ai.js?v=1149"></script>
-  <script defer src="js/profile.js?v=1149"></script>
+  <script defer src="js/byok_ai.js?v=1150"></script>
+  <script defer src="js/profile.js?v=1150"></script>
   <script defer src="js/dialogues.js?v=1125"></script>
   <script defer src="js/songs.js?v=1125"></script>
-  <script defer src="js/pronunciation.js?v=1147"></script>
-  <script defer src="js/stories/loader.js?v=1125"></script>
+  <script defer src="js/pronunciation.js?v=1150"></script>
+  <script defer src="js/stories/loader.js?v=1151"></script>
   <script defer src="js/stories/paginator.js?v=1125"></script>
   <script defer src="js/stories/renderer.js?v=1147b"></script>
   <script defer src="js/stories/tts.js?v=1125"></script>

@@ -6,7 +6,7 @@
 //   • Google Fonts   → stale-while-revalidate (cached after 1st load)
 // ============================================================
 
-const CACHE = 'english-v1149';
+const CACHE = 'english-v1151';
 
 // All critical assets required for 100% offline functionality
 const STATIC = [
@@ -63,28 +63,28 @@ const STATIC = [
   './js/voice_engine.js?v=1125',
   './js/tts_worker.js?v=1125',
   './js/songs.js?v=1125',
-  './js/pronunciation.js?v=1147',
+  './js/pronunciation.js?v=1150',
   './js/ebbinghaus.js',
   './js/ebbinghaus.js?v=1137',
-  './js/flashcards.js?v=1146',
+  './js/flashcards.js?v=1150',
   './js/grammar.js?v=1148b',
   './js/phrasal_verbs.js',
   './js/phrasal_verbs.js?v=1129',
   './js/heatmap.js?v=1125',
   './js/onboarding.js?v=1146',
-  './js/habit_engine.js?v=1146',
+  './js/habit_engine.js?v=1150',
   './js/editorial_craft.js?v=1148',
   './js/backup_reminder.js?v=1125',
-  './js/byok_ai.js?v=1149',
-  './js/profile.js?v=1149',
+  './js/byok_ai.js?v=1150',
+  './js/profile.js?v=1150',
   './js/progression.js?v=1125',
   './js/quiz.js?v=1138',
   './js/theme_studio.js?v=1139',
   './js/vocab.js?v=1138',
-  './js/i18n.js?v=1125',
-  './js/notificacoes.js?v=1146',
+  './js/i18n.js?v=1150',
+  './js/notificacoes.js?v=1150',
   './js/tour.js?v=1125',
-  './js/stories/loader.js?v=1125',
+  './js/stories/loader.js?v=1151',
   './js/stories/paginator.js?v=1125',
   './js/stories/renderer.js?v=1147b',
   './js/stories/tts.js?v=1125',
