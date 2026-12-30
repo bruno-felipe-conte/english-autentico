@@ -89,6 +89,202 @@
       return safe;
     },
 
+    // ── 1b. Modo Primeiros Passos (14 dias sem jargão — RF-21) ─
+    STARTER_DAYS: [
+      { words: [['hello', 'olá', 'Hello, nice to meet you!'], ['water', 'água', 'Can I have some water?'], ['thanks', 'obrigado(a)', 'Thanks for your help!']], sentence: { prompt: 'Complete: "___ for your help!"', answer: 'Thanks', options: ['Thanks', 'Water', 'Hello'], pt: 'Obrigado(a) pela sua ajuda!' } },
+      { words: [['morning', 'manhã', 'Good morning!'], ['coffee', 'café', 'I drink coffee every day.'], ['please', 'por favor', 'Coffee, please.']], sentence: { prompt: 'Complete: "A cup of ___, please."', answer: 'coffee', options: ['morning', 'coffee', 'please'], pt: 'Uma xícara de café, por favor.' } },
+      { words: [['work', 'trabalho / trabalhar', 'I work in the morning.'], ['home', 'casa', 'I am going home now.'], ['tired', 'cansado(a)', 'I feel tired today.']], sentence: { prompt: 'Complete: "I am going ___ now."', answer: 'home', options: ['tired', 'home', 'work'], pt: 'Estou indo para casa agora.' } },
+      { words: [['friend', 'amigo(a)', 'She is my best friend.'], ['time', 'tempo / hora', 'Do you have time?'], ['today', 'hoje', 'Today is a good day.']], sentence: { prompt: 'Complete: "___ is a good day."', answer: 'Today', options: ['Today', 'Friend', 'Time'], pt: 'Hoje é um bom dia.' } },
+      { words: [['help', 'ajuda / ajudar', 'Can you help me?'], ['name', 'nome', 'My name is Ana.'], ['good', 'bom / boa', 'That is a good idea.']], sentence: { prompt: 'Complete: "Can you ___ me?"', answer: 'help', options: ['good', 'name', 'help'], pt: 'Você pode me ajudar?' } }
+    ],
+
+    getStarterDay() {
+      const p = _getProgresso();
+      const raw = Number((p && p.primeiros_passos_dia) || _getStorage('en_starter_day') || 1);
+      return Number.isFinite(raw) && raw >= 1 ? Math.min(raw, 14) : 1;
+    },
+
+    isStarterMode() {
+      const p = _getProgresso();
+      if (p && typeof p.modo_primeiros_passos === 'boolean') return p.modo_primeiros_passos;
+      const stored = _getStorage('en_starter_mode');
+      if (stored === 'true') return true;
+      if (stored === 'false') return false;
+      return this.getLens() === 'iniciante' && this.getStarterDay() <= 14;
+    },
+
+    setStarterMode(active, opts = {}) {
+      const flag = Boolean(active);
+      const p = _getProgresso();
+      if (p) {
+        p.modo_primeiros_passos = flag;
+        _salvarProgresso();
+      }
+      _setStorage('en_starter_mode', flag ? 'true' : 'false');
+      if (typeof document !== 'undefined' && document.body && document.body.classList) {
+        document.body.classList.toggle('starter-mode', flag);
+      }
+      if (!opts.silent) {
+        this.renderTodayHero();
+        if (typeof App !== 'undefined' && typeof App.notificar === 'function') {
+          App.notificar(flag ? '🌱 Modo Primeiros Passos ativado' : '🧭 Modo Completo ativado', 'sucesso');
+        }
+      }
+      return flag;
+    },
+
+    _getStarterPayload(dayNum) {
+      const idx = ((dayNum || 1) - 1) % this.STARTER_DAYS.length;
+      return this.STARTER_DAYS[idx];
+    },
+
+    _starterSession: null,
+
+    iniciarSessaoPrimeirosPassos() {
+      if (typeof document === 'undefined') return;
+      const day = this.getStarterDay();
+      const data = this._getStarterPayload(day);
+      this._starterSession = { day, step: 0, data, sentenceDone: false, quizIdx: 0, quizScore: 0 };
+
+      let host = document.getElementById('starter-session-modal');
+      if (!host) {
+        host = document.createElement('div');
+        host.id = 'starter-session-modal';
+        host.className = 'starter-modal-overlay';
+        host.setAttribute('role', 'dialog');
+        host.setAttribute('aria-modal', 'true');
+        host.addEventListener('click', (e) => { if (e.target === host) host.remove(); });
+        document.body.appendChild(host);
+      }
+      this._renderStarterSession();
+    },
+
+    _renderStarterSession() {
+      const host = document.getElementById('starter-session-modal');
+      const st = this._starterSession;
+      if (!host || !st) return;
+      const pct = st.step === 0 ? 33 : (st.step === 1 ? 66 : (st.step === 2 ? 90 : 100));
+
+      let bodyHtml = '';
+      if (st.step === 0) {
+        bodyHtml = `
+          <h3 class="starter-step-title">Passo 1 de 3 · Suas 3 palavras de hoje</h3>
+          <p class="starter-step-sub">Toque em cada botão para ouvir a pronúncia sem pressa.</p>
+          <div class="starter-words-list">
+            ${st.data.words.map(([en, pt, ex]) => `
+              <div class="starter-word-card">
+                <div>
+                  <div class="starter-word-en">${en}</div>
+                  <div class="starter-word-pt">${pt}</div>
+                  <div class="starter-word-ex">"${ex}"</div>
+                </div>
+                <button type="button" class="starter-audio-btn" onclick="if(typeof App!=='undefined'&&App.speak)App.speak('${en}. ${ex}')" aria-label="Ouvir ${en}">🔊</button>
+              </div>
+            `).join('')}
+          </div>
+          <button type="button" class="today-cta-primary" style="width:100%;margin-top:0.85rem;" onclick="HabitEngine._starterNext(1)">Próximo passo →</button>
+        `;
+      } else if (st.step === 1) {
+        const sent = st.data.sentence;
+        bodyHtml = `
+          <h3 class="starter-step-title">Passo 2 de 3 · Complete uma frase fácil</h3>
+          <p class="starter-step-sub">${sent.prompt}</p>
+          <p class="starter-word-ex" style="margin-bottom:0.75rem;">Tradução: ${sent.pt}</p>
+          <div class="starter-opts-grid">
+            ${sent.options.map(opt => `
+              <button type="button" class="starter-opt-btn" onclick="HabitEngine._starterAnswerSentence('${opt}')">${opt}</button>
+            `).join('')}
+          </div>
+          <div id="starter-feedback" class="starter-feedback" role="status" aria-live="polite"></div>
+        `;
+      } else if (st.step === 2) {
+        const target = st.data.words[st.quizIdx];
+        const allPts = st.data.words.map(w => w[1]);
+        bodyHtml = `
+          <h3 class="starter-step-title">Passo 3 de 3 · Revisão rápida (${st.quizIdx + 1}/3)</h3>
+          <p class="starter-step-sub">O que significa <strong style="font-size:1.15rem;color:var(--cor-inchiostro);">${target[0]}</strong>?</p>
+          <div class="starter-opts-grid">
+            ${allPts.map(pt => `
+              <button type="button" class="starter-opt-btn" onclick="HabitEngine._starterAnswerQuiz('${pt.replace(/'/g, "\\'")}')">${pt}</button>
+            `).join('')}
+          </div>
+          <div id="starter-feedback" class="starter-feedback" role="status" aria-live="polite"></div>
+        `;
+      } else {
+        bodyHtml = `
+          <div style="text-align:center;padding:0.7rem 0;">
+            <div style="font-size:2.4rem;">🎉</div>
+            <h3 class="starter-step-title" style="margin-top:0.4rem;">Dia ${st.day} concluído!</h3>
+            <p class="starter-step-sub">Você praticou 3 palavras reais, uma frase completa e uma revisão leve. Amanhã tem mais 3 minutinhos!</p>
+            <button type="button" class="today-cta-primary" style="width:100%;margin-top:0.9rem;" onclick="document.getElementById('starter-session-modal')?.remove();HabitEngine.renderTodayHero();">Voltar ao início</button>
+          </div>
+        `;
+      }
+
+      host.innerHTML = `
+        <div class="starter-modal-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.55rem;">
+            <span style="font-size:0.78rem;font-weight:700;color:var(--cor-pietra);">🌱 Primeiros Passos · Dia ${st.day}/14</span>
+            <button type="button" class="byok-modal-close" aria-label="Fechar" onclick="document.getElementById('starter-session-modal')?.remove()">×</button>
+          </div>
+          <div class="starter-progress-track"><div class="starter-progress-fill" style="width:${pct}%"></div></div>
+          ${bodyHtml}
+        </div>
+      `;
+    },
+
+    _starterNext(step) {
+      if (!this._starterSession) return;
+      this._starterSession.step = step;
+      this._renderStarterSession();
+    },
+
+    _starterAnswerSentence(chosen) {
+      const st = this._starterSession;
+      if (!st) return;
+      const fb = document.getElementById('starter-feedback');
+      if (chosen === st.data.sentence.answer) {
+        if (fb) { fb.textContent = '✨ Muito bem! Vamos para a revisão rápida.'; fb.className = 'starter-feedback ok'; }
+        setTimeout(() => this._starterNext(2), 550);
+      } else {
+        if (fb) { fb.textContent = `Sem problema! A resposta certa é "${st.data.sentence.answer}". Tente tocar nela.`; fb.className = 'starter-feedback warn'; }
+      }
+    },
+
+    _starterAnswerQuiz(chosenPt) {
+      const st = this._starterSession;
+      if (!st) return;
+      const target = st.data.words[st.quizIdx];
+      const fb = document.getElementById('starter-feedback');
+      if (chosenPt === target[1]) {
+        st.quizScore++;
+        if (st.quizIdx < st.data.words.length - 1) {
+          st.quizIdx++;
+          this._renderStarterSession();
+        } else {
+          // Conclui dia
+          const nextDay = Math.min(14, st.day + 1);
+          const p = _getProgresso();
+          if (p) {
+            p.primeiros_passos_dia = nextDay;
+            _salvarProgresso();
+          }
+          _setStorage('en_starter_day', nextDay);
+          if (typeof Progressao !== 'undefined' && typeof Progressao.ganhar === 'function') {
+            try { Progressao.ganhar(30); } catch (_) {}
+          }
+          if (typeof Calor !== 'undefined' && typeof Calor.registrar === 'function') {
+            try { Calor.registrar(3); } catch (_) {}
+          }
+          st.step = 3;
+          this._renderStarterSession();
+        }
+      } else if (fb) {
+        fb.textContent = `Quase! "${target[0]}" significa "${target[1]}". Toque nela para continuar.`;
+        fb.className = 'starter-feedback warn';
+      }
+    },
+
     // ── 2. Plano de Hábito B=MAP + Se–Então (RF-03, RF-07) ──
     setHabitPlan({ lens, metaMinutos, ancoraId, ancoraHora } = {}) {
       const p = _getProgresso();
@@ -480,8 +676,14 @@
       const horaAtual = new Date().getHours();
       const ancora = this.getAncora();
 
+      const starter = this.isStarterMode();
+      const starterDay = this.getStarterDay();
+
       if (document.body && document.body.dataset) {
         document.body.dataset.lens = lens;
+      }
+      if (document.body && document.body.classList) {
+        document.body.classList.toggle('starter-mode', starter);
       }
 
       const greetingByLens = isEn
@@ -557,6 +759,45 @@
         ? (isEn ? `${q.filaHoje.length} today${q.avalancheAtiva ? ' (shield)' : ''}` : `${q.filaHoje.length} hoje${q.avalancheAtiva ? ' (escudo)' : ''}`)
         : (isEn ? `${q.totalNovas} new ready` : `${q.totalNovas} novas prontas`);
 
+      if (starter) {
+        const subStarter = ancora
+          ? `Seu lembrete: ${this.formatAncoraPhrase(ancora)} (${ancora.hora})`
+          : 'Um passinho de 3 minutos por dia, sem pressão e sem anúncios.';
+        slot.innerHTML = `
+          <div class="today-hero today-hero-starter" id="today-hero-starter">
+            <div class="today-hero-top">
+              <div>
+                <div class="starter-day-badge">🌱 Primeiros Passos · Dia ${starterDay} de 14</div>
+                <h2 class="today-greeting">Olá! Que bom te ver hoje</h2>
+                <p class="today-sub">${subStarter}</p>
+              </div>
+              <button type="button" class="lens-pill" id="btn-toggle-complete-mode" onclick="HabitEngine.setStarterMode(false)">
+                🧭 Modo Completo
+              </button>
+            </div>
+
+            ${this._renderWeekDots()}
+
+            <div class="today-cta-row">
+              <button type="button" class="today-cta-primary" id="today-cta-starter" onclick="HabitEngine.iniciarSessaoPrimeirosPassos()">
+                Começar meus 3 minutos →
+              </button>
+              <button type="button" class="today-cta-quick" id="today-cta-quick" onclick="HabitEngine.iniciarDiaCorrido()">
+                ⚡ Revisão leve (2 min)
+              </button>
+            </div>
+
+            ${alertHtml}
+
+            <div class="starter-helper-row">
+              <span>Quer explorar mais lições, histórias ou temas?</span>
+              <button type="button" class="starter-expand-link" onclick="HabitEngine.setStarterMode(false)">Ver todos os 76 templos e módulos →</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
       slot.innerHTML = `
         <div class="today-hero">
           <div class="today-hero-top">
@@ -568,6 +809,7 @@
               <button type="button" class="lens-pill ${lens === 'iniciante' ? 'ativa' : ''}" onclick="HabitEngine.setLens('iniciante')">A1–A2</button>
               <button type="button" class="lens-pill ${lens === 'intermediario' ? 'ativa' : ''}" onclick="HabitEngine.setLens('intermediario')">B1–B2</button>
               <button type="button" class="lens-pill ${lens === 'avancado' ? 'ativa' : ''}" onclick="HabitEngine.setLens('avancado')">C1–C2</button>
+              <button type="button" class="lens-pill" id="btn-toggle-starter-mode" onclick="HabitEngine.setStarterMode(true)" title="Ativar modo simples sem jargões">🌱</button>
             </div>
           </div>
 

@@ -181,6 +181,19 @@ No rascunho inicial de `HabitEngine`, cogitou-se `iniciarRevisaoGeral()`, mas a 
 3. Por que `v2_e5_byok_hybrid.test.js` falhou? Assertava `?v=1149` fixo; ajustado para regex `\?v=\d+`.
 
 **Rollback:** tag anotada `v3-e1-fechada`.
+
+### Fechamento Etapa `v3-E2` (`/check` + `/act` → tag `v3-e2-fechada`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Sintaxe JS (`node --check js/habit_engine.js`) | ✅ | `0` erros |
+| Suíte `npm test` | ✅ | `248/248` + `10/10` (`vocab.test.js`) — inclui `tests/v3_e2_starter_mode.test.js` (`3/3`) |
+| QA ao vivo (`http://localhost:8089/?cb=1152`, `390×844` e `1280×800`) | ✅ | Hero `#today-hero-starter` sem jargões (`FSRS-5`/`Laufer`/`Abbott`/`i+1`/`BYOK`/`CEFR`), `#banner-diagnostico-cefr` e `#temples-grid` ocultos, trilha 3 passos concluída (`Dia 1 concluído!`, `+30 XP`), alternância `🧭 Modo Completo ↔ 🌱` funcional, **`The New Neighbor`** confirmado em `#stories`, `0` console errors, `0` HTTP `>= 400`, `0` overflow mobile |
+
+**5 Porquês (`ReferenceError: alertHtml` no 1º `npm test`):**
+Bloco `if (starter)` havia sido inserido antes da declaração de `alertHtml`. Movê-lo para logo após `alertHtml` corrigiu o erro e garantiu que alertas compassivos (Anti-Avalanche / Streak Repair) também apareçam no Modo Primeiros Passos.
+
+**Rollback:** tag anotada `v3-e2-fechada`.
 | Pendência `B-08` (`R3: a`) | ℹ️ | Mantida aberta em [05-buracos.md](file:///mnt/c/Users/bruno/Documents/english-autentico/docs/05-buracos.md) (CDN `driver.js` sem SRI já existia em `e1-fechada`) |
 | Service Worker / Migrations | ✅ | `sw.js` `english-v1149`; migrations 100% aditivas e retrocompatíveis com `1.0.0` |
 | Plano de Rollback | ✅ | `git revert --no-commit e24d8e5..HEAD` + bump de `CACHE` em `sw.js` (ex.: `english-v1150-rollback`) |

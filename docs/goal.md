@@ -1,13 +1,11 @@
-# Meta da Etapa `v3-E1` — Quick Wins Editorial, iOS `.ics`, Shadowing Honesto & Microdrills Fonéticos, Roleplay Transparente & SRS Avançado
+# Meta da Etapa `v3-E2` — Modo Primeiros Passos (A1–A2, 14 dias sem jargão) vs. Modo Completo
 
-**Objetivo (1 frase):** Eliminar os atritos imediatos apontados pela simulação MiroFish (`QW1`–`QW5` + microdrills fonéticos `A2`) mantendo 100% de compatibilidade retroativa com a `v2.0.0`.
+**Objetivo (1 frase):** Desacoplar a tela inicial por maturidade (`RF-21`): oferecer ao iniciante uma trilha guiada limpa de 14 dias sem siglas técnicas (`FSRS-5`, `CEFR`, `Laufer 95%`, `Abbott`, `i+1`, `BYOK`), mantendo acesso livre em 1 clique ao **Modo Completo**.
 
 ## Resultados Mensuráveis
 | Métrica | Valor-Alvo | Como Medir |
 |---|---|---|
-| Limpeza editorial/i18n (`RF-16`) | Zero `"Seleziona tempio"`, `"Options"`/`"PT→IT"` em `index.html`, zero `neighbour`/`neighbourhood` em `stor_001` | `tests/v3_e1_quickwins.test.js` |
-| iOS `.ics` (`RF-17`) | `Notificacoes.gerarICS('20:00')` válido (RFC 5545), `renderizarCard()` renderiza mesmo sem `Notification` API, botão `.ics` no Perfil e Onboarding | `tests/v3_e1_quickwins.test.js` + QA ao vivo |
-| Shadowing honesto & Fonética (`RF-18`) | Zero `'Excellent! 🌟'` em `js/pronunciation.js`; 4 microdrills de pares mínimos acessíveis no Dojo | `tests/v3_e1_quickwins.test.js` + QA ao vivo |
-| Roleplay transparente (`RF-19`) | Selo claro `"não é IA conversacional"` no modal offline + link rápido para configurar chave BYOK | `tests/v3_e1_quickwins.test.js` + QA ao vivo |
-| Preset Avançado SRS (`RF-20`) | `fastMode`, `dailyLimit`, `intraDayAgain`, `Espaço=Good` quando virado, `en_fsrs_revlog` preservando `card.history.slice(-5)` | `tests/v3_e1_quickwins.test.js` + `tests/fsrs_integrity.test.js` |
-| Regressão & PWA (`RNF-09`) | `node --check` 0 erros, `npm test` 100% verde, `sw.js` `english-v1150` íntegro, `0` console errors | `npm test` + QA ao vivo |
+| Zero jargão no Modo Primeiros Passos | Hero oculta `FSRS-5`, `i+1`, `Laufer`, `Abbott`, `CEFR`, `BYOK`; `body.starter-mode` recolhe `#banner-diagnostico-cefr` e `#temples-grid` | `tests/v3_e2_starter_mode.test.js` + QA ao vivo |
+| Trilha guiada de 3 passos | Modal `#starter-session-modal`: 3 palavras c/ áudio → 1 frase fácil interativa → micro-revisão 3 toques → celebração + `primeiros_passos_dia++` | `tests/v3_e2_starter_mode.test.js` + QA ao vivo |
+| Alternador livre 1-toque | `HabitEngine.setStarterMode(bool)` alterna instantaneamente entre `🌱 Primeiros Passos` e `🧭 Modo Completo` sem trancar conteúdo | `tests/v3_e2_starter_mode.test.js` + QA ao vivo |
+| Regressão & PWA | `node --check` 0 erros, `npm test` 100% verde, `sw.js` `english-v1152` íntegro | `npm test` + QA ao vivo |

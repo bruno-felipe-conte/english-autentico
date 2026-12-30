@@ -6,7 +6,7 @@
 //   • Google Fonts   → stale-while-revalidate (cached after 1st load)
 // ============================================================
 
-const CACHE = 'english-v1151';
+const CACHE = 'english-v1152';
 
 // All critical assets required for 100% offline functionality
 const STATIC = [
@@ -35,7 +35,7 @@ const STATIC = [
   './css/theme_studio.css',
   './css/theme_studio.css?v=1139',
   './css/habit_engine.css',
-  './css/habit_engine.css?v=1146',
+  './css/habit_engine.css?v=1152',
   './css/editorial_craft.css',
   './css/editorial_craft.css?v=1148',
   './css/byok_ai.css',
@@ -72,7 +72,7 @@ const STATIC = [
   './js/phrasal_verbs.js?v=1129',
   './js/heatmap.js?v=1125',
   './js/onboarding.js?v=1146',
-  './js/habit_engine.js?v=1150',
+  './js/habit_engine.js?v=1152',
   './js/editorial_craft.js?v=1148',
   './js/backup_reminder.js?v=1125',
   './js/byok_ai.js?v=1150',
