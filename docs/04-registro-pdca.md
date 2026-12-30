@@ -333,6 +333,18 @@ Cache SWR `en_swr_stories_v3` → `en_swr_stories_v4` garantiu carregamento imed
 4. Por que os testes anteriores não pegaram? Porque `tests/cognitive_friction_en.test.js` mutava `Flashcards.sobrevivencia` diretamente sem renderizar no DOM real.
 5. **Ação corretiva:** corrigido para `getElementById('sec-flashcards') || getElementById('sec-flashcard')`, adicionada asserção de regressão em `tests/v4_e3_retention_ui.test.js`, removida legenda duplicada `.heatmap-legend` em `index.html`, silenciado `AbortError` de `startViewTransition` em `js/editorial_craft.js` e revalidado ao vivo com `0` erros.
 
+---
+
+### Pré-Voo & Publicação Release `v4.0.0` (`/release`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Tags de fechamento | ✅ | `v4-e1-fechada` (`c88da10`) · `v4-e2-fechada` (`15c2d91`) · `v4-e3-fechada` (`41062d3`) |
+| Versão SemVer & Changelog | ✅ | `package.json` / `package-lock.json` `3.0.0 → 4.0.0`, `CHANGELOG.md`, tag anotada `v4.0.0` |
+| Service Worker / Cache | ✅ | `sw.js` `english-v1167` (todos os novos CSS/JS pré-cacheados) |
+| Migrations & Compatibilidade | ✅ | 100% aditivas e retrocompatíveis com `v3.0.0` / `v2.0.0` / `v1.0.0` |
+| Plano de Rollback | ✅ | `git revert --no-commit v3.0.0..v4.0.0` + bump de `CACHE` em `sw.js` |
+
 ### Polimento Responsivo & Touch Targets Mobile `v4-E2` (`?cb=1164`)
 
 | Item | Status | Evidência |

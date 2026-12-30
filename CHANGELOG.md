@@ -5,6 +5,40 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ---
 
+## [4.0.0] — 2026-12-30
+
+Entrega consolidada da **Evolução v4 (`v4-E1` → `v4-E3`)**, adaptando referências de UI, áudio, microinterações e acessibilidade inspiradas em `shadcn.io` em módulos **100% Vanilla HTML/CSS/JS, offline-first, zero backend próprio e zero dependências de runtime**, com Service Worker **`english-v1167`**.
+
+### Adicionado
+- **`v4-E1` (`c88da10` / `v4-e1-fechada`) — `UIPrimitives` & Motion Easings:**
+  - Tokens de movimento em `css/variables.css`: `--ease-out-expo`, `--ease-out-back`, `--ease-in-out-quart` e `--ease-spring-snappy`.
+  - Módulo isolado `js/ui_primitives.js` e `css/ui_primitives.css`:
+    - **`Circular Progress`** SVG acessível (`role="progressbar"`, tons Laufer) integrado em `CoverageMeter`, `VocabDiagnostic` e card "O Espelho" do `Profile`.
+    - **`Annotation Text` & `renderCorrectionDiff`** (`<mark>`/`<s>` com SVG determinístico em CSS puro) integrado no Desafio Indutivo da `Grammatica` e no Modo Sem Rede do `Quiz`.
+    - **`Toggle Tooltip`** touch-friendly (auto-flip, `aria-expanded`, `Escape`, áudio TTS e `+ Salvar no FSRS`) nas palavras das `Songs` e nas Chaves de Desbloqueio (`<button>`).
+- **`v4-E2` (`15c2d91` / `v4-e2-fechada`) — `AudioUI` (Vozes & Transcrição Sincronizada):**
+  - Módulo isolado `js/audio_ui.js` e `css/audio_ui.css`:
+    - **`VoiceSelector`** modal pesquisável (`US`/`UK`/`AU`, badges de qualidade, atalhos `Alt+1–4`, audição rápida sem fechar o modal) integrado ao `Profile`.
+    - **`DialoguePlayer`** barra compacta em pílula nos `Dialogues` (`0.75x / 1.0x / 1.25x`, mudo, atalhos `K`/`J`/`L`/`M`) com transcrição sincronizada (`data-active="true"`, `aria-current="step"`) e seek por clique.
+  - `AppTTS.pronunciar()` atualizado para respeitar a voz escolhida em `VoiceEngine.getSelectedVoice()`.
+- **`v4-E3` (`41062d3` / `v4-e3-fechada`) — `RetentionUI` (Gamificação & Retenção):**
+  - Módulo isolado `js/retention_ui.js` e `css/retention_ui.css`:
+    - **`SurvivalTimer`** tabular (`tabular-nums`, `role="timer"`, estados `normal`/`warning`/`critical`) no Modo Sobrevivência dos `Flashcards`.
+    - **`Confetti`** acessível (`aria-hidden="true"`, clamp `8..36` partículas, auto-limpeza e respeito a `prefers-reduced-motion`) ao encerrar Sobrevivência (`>= 3` cartas / `>= 30` pts) ou concluir Diagnóstico CEFR confiável.
+    - **`HeatmapLegend`** acessível (`Menos → Mais`, `l0..l4`) e 91 células navegáveis por teclado (`role="button"`, `tabindex="0"`, `aria-label`).
+    - **`OfflineTour`** fallback nativo de 3 passos quando a CDN `driver.js` está indisponível offline.
+
+### Corrigido & Polido
+- **`Quiz` Modo Sem Rede**: adicionado `<div id="quiz-feedback">` em `index.html` e criação defensiva em `js/quiz.js`, restaurando o feedback textual e visual (`Correction Diff`).
+- **`Dialogues`**: removido bloco duplicado `leituraTurns` em `renderizarSeletor()`.
+- **Onboarding vs. Popup de Backup (`ceed383`)**: `BackupReminder` agora bloqueia exibição sobre `#onboarding-modal` e modais ativos, e inicia a cadência de 3 dias ao concluir/pular o onboarding pela primeira vez.
+- **`Flashcards` Modo Sobrevivência**: corrigido `getElementById('sec-flashcard')` → `#sec-flashcards` (permitindo abrir a arena novamente) + contraste dark mode WCAG AA em `css/retention_ui.css`.
+- **`Heatmap`**: removida legenda legada duplicada `.heatmap-legend` de `index.html`.
+- **`View Transitions`**: silenciado `AbortError` em `vt.finished`/`vt.ready` em `js/editorial_craft.js`.
+- **Responsividade mobile (`c606ed0`, `57b80ee`)**: refinamentos de `dvh`, alvos `>= 40px` e realce de turno no mobile.
+
+---
+
 ## [3.0.0] — 2026-12-30
 
 Entrega consolidada da **Evolução v3 (`v3-E1` → `v3-E5`)**, guiada integralmente pela análise multi-agente **[analise-mirofish.md](docs/analise-mirofish.md)** (`8 personas × 2 rodadas + ReportAgent`). Mantém o núcleo **100% offline-first, Vanilla JS, zero backend próprio e zero dependências de runtime**, com Service Worker **`english-v1155`**.
