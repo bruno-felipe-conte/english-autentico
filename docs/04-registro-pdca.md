@@ -233,6 +233,16 @@ Eliminado o atrito manual de copiar prompt JSON no `IAImport` para leitura real 
 Cache SWR `en_swr_stories_v3` → `en_swr_stories_v4` garantiu carregamento imediato das 32 histórias; atualização documentada via ADR-0010 preservou os 4 cenários originais em `tests/v2_e5_byok_hybrid.test.js`.
 
 **Rollback:** tag anotada `v3-e5-fechada`.
+
+### Pré-Voo Release Local `v3.0.0` (SEM `git push`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Tags de fechamento | ✅ | `v3-e1-fechada` (`641ad9b`) · `v3-e2-fechada` (`d79e29c`) · `v3-e3-fechada` (`5007fe6`) · `v3-e4-fechada` (`9234fbe`) · `v3-e5-fechada` (`bcf3c63`) |
+| Versão SemVer & Changelog | ✅ | `package.json` / `package-lock.json` `2.0.0 → 3.0.0`, [CHANGELOG.md](file:///mnt/c/Users/bruno/Documents/english-autentico/CHANGELOG.md), tag anotada `v3.0.0` |
+| Service Worker / Cache | ✅ | `sw.js` `english-v1155` (`en_swr_stories_v4`), paridade validada |
+| `npm test` final | ✅ | `english-learning-app-pro@3.0.0`: `258/258` + `10/10` (`vocab.test.js`), `0` falhas |
+| `git push` / deploy em produção | 🔒 Pausado | Portão de segurança `/auto-process`: aguardando usuário rodar `git push` pela manhã |
 | Pendência `B-08` (`R3: a`) | ℹ️ | Mantida aberta em [05-buracos.md](file:///mnt/c/Users/bruno/Documents/english-autentico/docs/05-buracos.md) (CDN `driver.js` sem SRI já existia em `e1-fechada`) |
 | Service Worker / Migrations | ✅ | `sw.js` `english-v1149`; migrations 100% aditivas e retrocompatíveis com `1.0.0` |
 | Plano de Rollback | ✅ | `git revert --no-commit e24d8e5..HEAD` + bump de `CACHE` em `sw.js` (ex.: `english-v1150-rollback`) |

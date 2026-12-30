@@ -5,6 +5,39 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ---
 
+## [3.0.0] — 2026-12-30
+
+Entrega consolidada da **Evolução v3 (`v3-E1` → `v3-E5`)**, guiada integralmente pela análise multi-agente **[analise-mirofish.md](docs/analise-mirofish.md)** (`8 personas × 2 rodadas + ReportAgent`). Mantém o núcleo **100% offline-first, Vanilla JS, zero backend próprio e zero dependências de runtime**, com Service Worker **`english-v1155`**.
+
+### Adicionado
+- **`v3-E1` (`641ad9b` / `v3-e1-fechada`) — Quick Wins Editorial, iOS `.ics`, Fonética & SRS Avançado:**
+  - Lembrete diário **RFC 5545 (`.ics`)** e guia visual honesto para iPhone/iPad Safari em `js/notificacoes.js` (Perfil e Onboarding, visível mesmo sem `Notification` API).
+  - **4 Microdrills Fonéticos para Brasileiros** (`PHONETIC_DRILLS`: `/θ/ vs /t/`, `/iː/ vs /ɪ/`, `-ed`, *schwa* `/ə/`) em `js/pronunciation.js`.
+  - **Preset Avançado de SRS** em `js/flashcards.js` (`fastMode` 0 ms + `Espaço=Bom`, `dailyLimit` configurável `15/30/50/ilimitado`, repetição intra-sessão no `Again` via `.push()`, e log compacto em `en_fsrs_revlog` preservando `card.history.slice(-5)`).
+- **`v3-E2` (`d79e29c` / `v3-e2-fechada`) — Modo Primeiros Passos (14 dias sem jargão):**
+  - `body.starter-mode` automático para iniciantes ocultando siglas técnicas (`FSRS-5`, `Laufer`, `Abbott`, `i+1`, `BYOK`, `CEFR`), `#banner-diagnostico-cefr` e o paredão de 76 templos.
+  - Trilha linear guiada de 3 passos (`3 palavras c/ áudio → 1 frase fácil → micro-revisão 3 toques`) com alternador livre 1-toque para **Modo Completo**.
+- **`v3-E3` (`5007fe6` / `v3-e3-fechada`) — Sync *Local-First* Opt-In com *Merge* Determinístico:**
+  - Módulo isolado `js/sync_engine.js` e `css/sync_engine.css` integrado a `Profile._restaurarBackup()`.
+  - `mergeStates()` idempotente (união de listas, maior XP/nível, card FSRS mais recente, `Math.max` no diário).
+  - Transferência offline via código **`EA3:...`**, sync opt-in via **GitHub Gist privado** e alerta preventivo no iOS Safari.
+- **`v3-E4` (`9234fbe` / `v3-e4-fechada`) — Importação Fluida Direta (`ContentImporter`):**
+  - Módulo isolado `js/content_importer.js` e `css/content_importer.css` com modal de 3 abas: **Artigo/Texto**, **Legenda `.srt`/`.vtt`** e **Anki `.tsv`/`.txt`** (com limpeza de cloze e HTML + preview `i+1`).
+- **`v3-E5` (`bcf3c63` / `v3-e5-fechada`) — Corpus `A1→C2` (`32` Histórias) & Roleplay Ramificado (`8` Cenários):**
+  - Expansão de `data/stories.json` de **14 → 32 histórias** em inglês americano (`6 A1, 6 A2, 6 B1, 6 B2, 4 C1, 4 C2`) com `en_swr_stories_v4`.
+  - Expansão de `ByokAI.SCENARIOS` de **4 → 8 cenários** com 4 árvores profissionais ramificadas offline (`daily_standup`, `client_meeting`, `salary_negotiation`, `tech_presentation`).
+
+### Corrigido & Calibrado
+- Removidas sobras `"-- Seleziona tempio --"`, `"⚙️ Options"`, `"PT→IT"` em `index.html` e padronizado `stor_001` para inglês americano (`The New Neighbor` / `neighborhood`).
+- Feedback do Shadowing offline calibrado (`'Ótimo ritmo! 🌟'` + nota transparente sobre ASR aproximado).
+- Modal offline de Roleplay exibe selo explícito (`não é IA conversacional`) + atalho para configurar chave BYOK.
+
+### Segurança
+- `en_byok_key`, `en_byok_config` e `en_sync_token` são estritamente excluídos de backups JSON, códigos `EA3:...` e Gist sincronizado.
+- CSP `connect-src` adiciona apenas `https://api.github.com` (sem wildcards).
+
+---
+
 ## [2.0.0] — 2026-12-30
 
 Entrega consolidada da **Evolução v2 (`v2-E1` → `v2-E5`)**, mantendo o núcleo **100% offline-first, Vanilla JS e custo zero**, com migrations aditivas compatíveis com saves da `1.0.0` e Service Worker **`english-v1149`**.
