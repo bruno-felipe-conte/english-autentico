@@ -6,7 +6,7 @@
 //   • Google Fonts   → stale-while-revalidate (cached after 1st load)
 // ============================================================
 
-const CACHE = 'english-v1163';
+const CACHE = 'english-v1164';
 
 // All critical assets required for 100% offline functionality
 const STATIC = [
@@ -47,7 +47,7 @@ const STATIC = [
   './css/ui_primitives.css',
   './css/ui_primitives.css?v=1158',
   './css/audio_ui.css',
-  './css/audio_ui.css?v=1160',
+  './css/audio_ui.css?v=1163',
   // Decoupled i18n locales
   './data/locales/pt-BR.json',
   './data/locales/en-US.json',
@@ -83,10 +83,10 @@ const STATIC = [
   './js/phrasal_verbs.js',
   './js/phrasal_verbs.js?v=1129',
   './js/heatmap.js?v=1125',
-  './js/onboarding.js?v=1146',
+  './js/onboarding.js?v=1164',
   './js/habit_engine.js?v=1155',
   './js/editorial_craft.js?v=1148',
-  './js/backup_reminder.js?v=1125',
+  './js/backup_reminder.js?v=1164',
   './js/byok_ai.js?v=1155',
   './js/sync_engine.js?v=1153',
   './js/profile.js?v=1160',

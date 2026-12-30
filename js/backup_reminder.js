@@ -26,16 +26,50 @@ const BackupReminder = {
     }
   },
 
+  _temModalBloqueanteAberto() {
+    if (typeof Onboarding !== 'undefined' && typeof Onboarding.deveExibir === 'function') {
+      try {
+        if (Onboarding.deveExibir()) return true;
+      } catch (_) {}
+    }
+
+    if (typeof document === 'undefined' || typeof document.getElementById !== 'function') return false;
+
+    const idsBloqueantes = [
+      'onboarding-modal',
+      'modal-diagnostico-vocab',
+      'ui-voice-selector-modal',
+      'book-reader-overlay',
+      'content-importer-modal',
+      'byok-roleplay-modal'
+    ];
+
+    return idsBloqueantes.some(id => {
+      const el = document.getElementById(id);
+      if (!el) return false;
+      const inlineDisplay = el.style && el.style.display;
+      if (inlineDisplay && inlineDisplay !== 'none') return true;
+      if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+        try {
+          return window.getComputedStyle(el).display !== 'none';
+        } catch (_) {}
+      }
+      return inlineDisplay !== 'none';
+    });
+  },
+
   verificarLembrete() {
     if (this.deveExibir()) {
       if (typeof document === 'undefined') return;
+      if (this._temModalBloqueanteAberto()) return;
       setTimeout(() => this.exibir(), 1200);
     }
   },
 
   exibir() {
-    if (typeof document === 'undefined') return;
-    if (document.getElementById('backup-popup-container')) return;
+    if (typeof document === 'undefined') return false;
+    if (document.getElementById('backup-popup-container')) return false;
+    if (this._temModalBloqueanteAberto()) return false;
 
     this._tempoRestante = this.DURACAO_MS;
     this._isPausado = false;

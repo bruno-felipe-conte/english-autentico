@@ -18,6 +18,7 @@ global.document = {
     const el = {
       tagName: tag.toUpperCase(),
       className: '',
+      classList: { add() {}, remove() {}, contains() { return false; } },
       style: {},
       innerHTML: '',
       textContent: '',
@@ -226,6 +227,32 @@ test('📦 Profile exportBackup v4 e importBackup v4 salvam e restauram preferê
   assert.strictEqual(localStorage.getItem('en_word_of_the_day'), null);
 
   global.document.createElement = origCreateElement;
+});
+
+test('🛡️ BackupReminder não sobrepõe onboarding nem modais bloqueantes ativos', () => {
+  localStorage.clear();
+  global._mockDom = {};
+  global.document.body.children = [];
+
+  // Caso 1: #onboarding-modal visível no DOM
+  global._mockDom['onboarding-modal'] = { style: { display: 'flex' } };
+  assert.strictEqual(BackupReminder.exibir(), false);
+  assert.strictEqual(global.document.body.children.length, 0);
+
+  // Caso 2: modal fechado, mas Onboarding.deveExibir() retorna true (1º uso)
+  delete global._mockDom['onboarding-modal'];
+  const prevOnb = global.Onboarding;
+  global.Onboarding = { deveExibir: () => true };
+  assert.strictEqual(BackupReminder.exibir(), false);
+  assert.strictEqual(global.document.body.children.length, 0);
+
+  // Caso 3: onboarding concluído e nenhum modal aberto -> pode exibir
+  global.Onboarding = { deveExibir: () => false };
+  assert.strictEqual(BackupReminder._temModalBloqueanteAberto(), false);
+  BackupReminder.exibir();
+  assert.strictEqual(global.document.body.children.length, 1);
+  BackupReminder.fechar(false);
+  global.Onboarding = prevOnb;
 });
 
 test('🤖 IAImport schema flexível aceita turns/turni/turnos, testo/paragraphs e pronúncia', () => {

@@ -70,6 +70,12 @@ const Onboarding = {
     try {
       localStorage.setItem(this.STORAGE_KEY, '1');
     } catch (e) {}
+    if (typeof BackupReminder !== 'undefined' && typeof BackupReminder.registrarTimestamp === 'function') {
+      try {
+        const temAviso = localStorage.getItem(BackupReminder.CHAVE_STORAGE) || localStorage.getItem(BackupReminder.CHAVE_FALLBACK);
+        if (!temAviso) BackupReminder.registrarTimestamp();
+      } catch (_) {}
+    }
     if (typeof HabitEngine !== 'undefined' && typeof HabitEngine.setHabitPlan === 'function') {
       HabitEngine.setHabitPlan(this.plano);
     }
