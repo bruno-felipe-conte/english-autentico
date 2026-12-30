@@ -147,3 +147,14 @@ No rascunho inicial de `HabitEngine`, cogitou-se `iniciarRevisaoGeral()`, mas a 
 3. **Ação preventiva:** cabeçalho `x-goog-api-key` (Gemini) / `Authorization: Bearer` (OpenAI), exclusão garantida de `Profile.exportBackup()` e teste automatizado `tests/v2_e5_byok_hybrid.test.js`.
 
 **Rollback:** tag anotada `v2-e5-fechada` (módulo `js/byok_ai.js` 100% opcional e aditivo; nenhuma migration destrutiva).
+
+### Release `v2.0.0` (`/release`)
+
+| Item | Status | Evidência / Decisão |
+|---|---|---|
+| Pré-voo (tags de fechamento) | ✅ | `v2-e1-fechada` (`e40de29`) · `v2-e2-fechada` (`6313469`) · `v2-e3-fechada` (`6c63e83`) · `v2-e4-fechada` (`aa28251`) · `v2-e5-fechada` (`e1d3273`) |
+| Versão SemVer & Changelog (`R1: a`) | ✅ | `package.json` / `package-lock.json` `1.0.0 → 2.0.0`, [CHANGELOG.md](file:///mnt/c/Users/bruno/Documents/english-autentico/CHANGELOG.md), tag anotada `v2.0.0` |
+| Destino de publicação (`R2: a`) | ⏳ | `origin/master` + tags + fast-forward seguro em `origin/gh-pages` (sem `--force`) |
+| Pendência `B-08` (`R3: a`) | ℹ️ | Mantida aberta em [05-buracos.md](file:///mnt/c/Users/bruno/Documents/english-autentico/docs/05-buracos.md) (CDN `driver.js` sem SRI já existia em `e1-fechada`) |
+| Service Worker / Migrations | ✅ | `sw.js` `english-v1149`; migrations 100% aditivas e retrocompatíveis com `1.0.0` |
+| Plano de Rollback | ✅ | `git revert --no-commit e24d8e5..HEAD` + bump de `CACHE` em `sw.js` (ex.: `english-v1150-rollback`) |
