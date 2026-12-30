@@ -21,6 +21,7 @@
   width: 100%;
   max-width: 560px;
   max-height: min(86vh, 680px);
+  max-height: min(86dvh, 680px);
   display: flex;
   flex-direction: column;
   border-radius: 16px;
@@ -598,6 +599,12 @@ body.dark-mode .dialogo-turno.dial-turno-clickable:hover {
 .dialogo-turno.dial-turno-speaking {
   background: rgba(0, 62, 138, 0.09) !important;
   box-shadow: 0 0 0 2px rgba(0, 62, 138, 0.35);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.dialogo-turno.utente.dial-turno-speaking {
+  margin-left: auto;
 }
 
 body.dark-mode .dialogo-turno.dial-turno-speaking {
@@ -606,6 +613,17 @@ body.dark-mode .dialogo-turno.dial-turno-speaking {
 }
 
 /* ── 4. Mobile & Reduced Motion ── */
+@media (max-width: 767px) {
+  .vs-filter-pill,
+  .vs-btn-preview,
+  .vs-btn-use,
+  .ap-btn,
+  .ap-speed-btn {
+    min-height: 40px;
+    min-width: 40px;
+  }
+}
+
 @media (max-width: 600px) {
   .vs-item {
     flex-direction: column;

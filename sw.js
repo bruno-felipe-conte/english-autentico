@@ -47,7 +47,7 @@ const STATIC = [
   './css/ui_primitives.css',
   './css/ui_primitives.css?v=1158',
   './css/audio_ui.css',
-  './css/audio_ui.css?v=1163',
+  './css/audio_ui.css?v=1164',
   // Decoupled i18n locales
   './data/locales/pt-BR.json',
   './data/locales/en-US.json',

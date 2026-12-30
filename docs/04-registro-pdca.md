@@ -304,3 +304,13 @@ Cache SWR `en_swr_stories_v3` → `en_swr_stories_v4` garantiu carregamento imed
 3. Por que o `npm test` não pegou? Porque nenhum teste unitário invocava `Dialogues.renderizarSeletor()` diretamente no Node.
 4. Por que a verificação ao vivo pegou imediatamente? Porque abrimos a rota real `#dialogues` no navegador e checamos erros de console.
 5. **Ação corretiva:** removido o bloco duplicado de `renderizarSeletor()`, validado escopo com `grep`, bumped `sw.js` para `english-v1163` (`js/dialogues.js?v=1163`) e revalidado ciclo completo com `0` console errors.
+
+### Polimento Responsivo & Touch Targets Mobile `v4-E2` (`?cb=1164`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| `dvh` em `.vs-modal` | ✅ | `max-height: min(86dvh, 680px)` com fallback `vh` em `css/audio_ui.css` |
+| Touch targets `360×780` (`VoiceSelector` e `DialoguePlayer`) | ✅ | `.vs-filter-pill` (`48–51×40px`), `.ap-btn` (`36–40×40px`) e `.ap-speed-btn` (`40×40px` em `0.75x`, `1x`, `1.25x`) — todos `>= 40px` |
+| Realce de turno alinhado à direita (`.utente.dial-turno-speaking`) | ✅ | `width: fit-content; max-width: 100%; margin-left: auto;` (`230.48px` em container de `325.30px`) |
+| Suíte `npm test` + QA ao vivo | ✅ | `278/278` + `10/10` (`vocab.test.js`), `0` erros de console, `0` HTTP `>= 400`, `0px` overflow |
+| Cache / Rollback | ✅ | `sw.js` `english-v1164` (`css/audio_ui.css?v=1164`); tag base `v4-e2-fechada` (`15c2d91`) |
