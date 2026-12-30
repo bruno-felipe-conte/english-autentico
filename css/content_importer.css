@@ -1,0 +1,57 @@
+/* =============================================================================
+   CSS/CONTENT_IMPORTER.CSS --- Importação Fluida (Artigo, .srt/.vtt, Anki)
+   ============================================================================= */
+
+.ci-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.ci-tab-btn {
+  flex: 1 1 120px;
+  min-height: 38px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(0, 62, 138, 0.22);
+  background: var(--cor-pergaminho);
+  color: var(--cor-inchiostro);
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ci-tab-btn.ativa {
+  background: var(--cor-veneziano);
+  border-color: var(--cor-veneziano);
+  color: #FFFFFF;
+}
+
+.ci-preview-box {
+  margin: 0.65rem 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(0, 62, 138, 0.06);
+  border: 1px solid rgba(0, 62, 138, 0.18);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--cor-inchiostro);
+}
+
+body.dark-mode .ci-preview-box {
+  background: rgba(133, 184, 242, 0.12);
+  border-color: rgba(133, 184, 242, 0.3);
+  color: #EAE2D6;
+}
+
+.ci-file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--cor-pietra);
+}

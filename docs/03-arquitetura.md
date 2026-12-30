@@ -98,7 +98,15 @@ flowchart TD
 | **`encodeTransferCode` / `importTransferCode`** | Lê `collectSnapshot()` (sem chaves BYOK/token) | Síncrono | Aplica merge seguro aditivo no `localStorage` | `js/sync_engine.js` | Offline 100% |
 | **`syncWithGist`** | Token PAT em `sessionStorage['en_sync_token']` (padrão) ou `localStorage` (opt-in) | Fetch HTTPS `api.github.com` com timeout `15s` | Atualiza `en_sync_last_at`; nunca exporta token | `js/sync_engine.js` | CSP `connect-src` explícita |
 
-## 10. Task List Atômica (`v2-E1`..`v3-E2` fechadas · `v3-E3` atual)
+## 10. Tabela das 5 Fronteiras — Etapa `v3-E4` (`ContentImporter`)
+
+| Operação | **Leitura** | **Tempo** | **Estado** | **Módulo** | **Ciclo** |
+|---|---|---|---|---|---|
+| **`parsePlainArticle` / `parseSubtitles`** | Texto livre, `.srt` ou `.vtt` (sanitiza `<`/`>`) | Síncrono | Não muta até usuário confirmar importação | `js/content_importer.js` | Reusa `CoverageMeter` e `StoriesLoader._normalize` |
+| **`parseAnkiTsv`** | Exportação `\t` ou `;` (ignora `#`, limpa cloze e HTML) | Síncrono | Deduplica case-insensitive | `js/content_importer.js` | Aditivo em `en_vocab_custom` |
+| **`openModal(tab)`** | Aba `'texto' \| 'srt' \| 'anki'` | Síncrono; `FileReader` local | Zero envio à rede | `js/content_importer.js` | Botões em `#stories` e `#flashcards` |
+
+## 11. Task List Atômica (`v2-E1`..`v3-E3` fechadas · `v3-E4` atual)
 1. **[T1]** Popular `data/temple-36.json` (20 palavras B2) + corrigir `TEMPLO_NIVEL_MINIMO[36] = 7`, interpolação `{a}/{b}` em `js/app/templos.js` e `/ 50` dinâmico em `js/profile.js`.
 2. **[T2]** WCAG 2.2 AA & Tipografia em `index.html`, `css/variables.css`, `css/english.css`, `css/header.css` e `css/components.css` (remover `user-scalable=no`, consolidar `Inter` + `Lora`, remover sobrescrita dark mode em `english.css`, corrigir contraste `.onb-card h3`, remover textos italianos residuais em HTML e `ia-box-livro`).
 3. **[T3]** Coerência PT/EN e bugs em `js/profile.js`, `js/i18n.js`, `data/locales/pt-BR.json`, `data/locales/en-US.json`, `js/notificacoes.js` e `js/pronunciation.js`.

@@ -207,6 +207,19 @@ Bloco `if (starter)` havia sido inserido antes da declaração de `alertHtml`. M
 Exclusão explícita via `FORBIDDEN_KEYS` em `SyncEngine.collectSnapshot()`, merge determinístico idempotente conectado em `Profile._restaurarBackup()` e token PAT em `sessionStorage` por padrão garantem segurança LGPD sem backend próprio.
 
 **Rollback:** tag anotada `v3-e3-fechada`.
+
+### Fechamento Etapa `v3-E4` (`/check` + `/act` → tag `v3-e4-fechada`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Sintaxe JS (`content_importer.js`, `stories/renderer.js`) & Scan | ✅ | `0` erros, `SECURITY SCAN CLEAN` |
+| Suíte `npm test` | ✅ | `256/256` + `10/10` (`vocab.test.js`) — inclui `tests/v3_e4_content_importer.test.js` (`4/4`) |
+| QA ao vivo (`http://localhost:8089/?cb=1154`, `1280×800` e `390×844`) | ✅ | `#content-importer-modal` com 3 abas (`Artigo/Texto`, `.srt/.vtt`, `Anki .tsv`), artigo `"Coffee Habits"` salvo (`Todas (15)`, `Adicionadas (1)`), prévia `.srt` limpa e Anki `2 card(s) pronto(s)`, `0` overflow mobile, `0` console errors, `0` HTTP `>= 400` |
+
+**5 Porquês:**
+Eliminado o atrito manual de copiar prompt JSON no `IAImport` para leitura real e migração de decks Anki mantendo sanitização HTML/XSS na borda e zero envio à rede.
+
+**Rollback:** tag anotada `v3-e4-fechada`.
 | Pendência `B-08` (`R3: a`) | ℹ️ | Mantida aberta em [05-buracos.md](file:///mnt/c/Users/bruno/Documents/english-autentico/docs/05-buracos.md) (CDN `driver.js` sem SRI já existia em `e1-fechada`) |
 | Service Worker / Migrations | ✅ | `sw.js` `english-v1149`; migrations 100% aditivas e retrocompatíveis com `1.0.0` |
 | Plano de Rollback | ✅ | `git revert --no-commit e24d8e5..HEAD` + bump de `CACHE` em `sw.js` (ex.: `english-v1150-rollback`) |

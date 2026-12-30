@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="css/editorial_craft.css?v=1148">
   <link rel="stylesheet" href="css/byok_ai.css?v=1149">
   <link rel="stylesheet" href="css/sync_engine.css?v=1153">
+  <link rel="stylesheet" href="css/content_importer.css?v=1154">
 </head>
 <body>
   <script>
@@ -248,6 +249,7 @@
                 <select id="flashcard-temple-select" onchange="Flashcards.init(this.value === 'custom' || this.value === 'phrasal' ? this.value : parseInt(this.value))">
                   <option value="" data-i18n="fc_selecionar_templo">-- Selecionar templo --</option>
                 </select>
+                <button type="button" class="btn-secondario" onclick="if(typeof ContentImporter!=='undefined')ContentImporter.openModal('anki')" title="Importar baralho Anki (.tsv / .txt)" style="white-space:nowrap;padding:0.35rem 0.55rem;font-size:0.78rem">📥 Anki</button>
                 <button class="btn-ia-add" onclick="IAImport.abrir('vocab', 'flashcard')" title="Criar novos Flashcards com IA" style="margin-left:auto;white-space:nowrap;padding:0.35rem 0.65rem;font-size:0.78rem">🤖 via IA</button>
               </div>
 
@@ -756,7 +758,8 @@
   <script defer src="js/pronunciation.js?v=1150"></script>
   <script defer src="js/stories/loader.js?v=1151"></script>
   <script defer src="js/stories/paginator.js?v=1125"></script>
-  <script defer src="js/stories/renderer.js?v=1147b"></script>
+  <script defer src="js/content_importer.js?v=1154"></script>
+  <script defer src="js/stories/renderer.js?v=1154"></script>
   <script defer src="js/stories/tts.js?v=1125"></script>
   <script defer src="js/stories/translator.js?v=1147"></script>
   <script defer src="js/stories.js?v=1125"></script>
