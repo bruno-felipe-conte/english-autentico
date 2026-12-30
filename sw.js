@@ -6,7 +6,7 @@
 //   • Google Fonts   → stale-while-revalidate (cached after 1st load)
 // ============================================================
 
-const CACHE = 'english-v1161';
+const CACHE = 'english-v1163';
 
 // All critical assets required for 100% offline functionality
 const STATIC = [
@@ -46,6 +46,8 @@ const STATIC = [
   './css/content_importer.css?v=1154',
   './css/ui_primitives.css',
   './css/ui_primitives.css?v=1158',
+  './css/audio_ui.css',
+  './css/audio_ui.css?v=1160',
   // Decoupled i18n locales
   './data/locales/pt-BR.json',
   './data/locales/en-US.json',
@@ -61,14 +63,16 @@ const STATIC = [
   './js/app/state.js?v=1125',
   './js/app/navigation.js?v=1148',
   './js/app/xp.js?v=1125',
-  './js/app/tts.js?v=1125',
+  './js/app/tts.js?v=1160',
   './js/app/templos.js?v=1146',
   './js/app/bootstrap.js?v=1125',
   './js/core.js?v=1125',
-  './js/dialogues.js?v=1125',
+  './js/dialogues.js?v=1163',
   './js/audio-store.js?v=1125',
   './js/audio_cache.js?v=1125',
   './js/voice_engine.js?v=1125',
+  './js/audio_ui.js',
+  './js/audio_ui.js?v=1160',
   './js/tts_worker.js?v=1125',
   './js/songs.js?v=1158',
   './js/pronunciation.js?v=1150',
@@ -85,7 +89,7 @@ const STATIC = [
   './js/backup_reminder.js?v=1125',
   './js/byok_ai.js?v=1155',
   './js/sync_engine.js?v=1153',
-  './js/profile.js?v=1158',
+  './js/profile.js?v=1160',
   './js/progression.js?v=1125',
   './js/quiz.js?v=1159',
   './js/theme_studio.js?v=1139',

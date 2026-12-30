@@ -111,6 +111,9 @@ const Profile = {
             <select id="select-english-voice" onchange="Profile.savePreferredVoice(this.value)" style="width: 100%; padding: 0.55rem 0.8rem; border-radius: 8px; border: 1.5px solid #dcd3c5; font-family: inherit; font-size: 0.9rem; background: var(--cor-pergamena, #fbf7ee); color: var(--cor-inchiostro);">
               ${Profile.renderVoiceOptions ? Profile.renderVoiceOptions() : `<option value="">${isEn ? 'System Default' : 'Padrão do Sistema'}</option>`}
             </select>
+            <button type="button" id="btn-open-voice-selector" class="btn-secondario" onclick="if(typeof AudioUI!=='undefined'&&AudioUI.VoiceSelector)AudioUI.VoiceSelector.open()" style="width:100%;margin-top:0.5rem;font-size:0.84rem;">
+              🎙️ ${isEn ? 'Browse & Preview Voices (US / UK / AU)' : 'Explorar e Testar Vozes (US / UK / AU)'}
+            </button>
             <div style="font-size: 0.75rem; color: #7f6e5d; margin-top: 0.3rem;">
               ${isEn
                 ? '✨ <em>Natural/Online/Neural</em> voices provide authentic human pronunciation.'

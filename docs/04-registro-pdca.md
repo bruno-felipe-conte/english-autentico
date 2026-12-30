@@ -277,3 +277,30 @@ Cache SWR `en_swr_stories_v3` → `en_swr_stories_v4` garantiu carregamento imed
 3. Por que os testes unitários anteriores não pegaram? Porque `tests/cognitive_friction_en.test.js` testava `ProductionValidator` e `Quiz.alternarModo()` sem verificar o DOM de feedback.
 4. Por que isso importava além da nova primitiva? Porque impedia também todo o feedback textual e diagnóstico morfológico do Modo Sem Rede no navegador real.
 5. **Ação corretiva:** adicionado `<div id="quiz-feedback" ...>` em `index.html`, criação defensiva em `Quiz._injetarDirectTypingDOM()` + `verificarDigitacao()`, limpeza em `mostrarPergunta()` e troca de modo, bump `sw.js` `english-v1159`, novo teste em `tests/v4_e1_ui_primitives.test.js` e revalidação ao vivo `PASS`.
+
+---
+
+## Ciclo `/auto-process` — Etapa `v4-E2` (Início: 2026-12-30 08:45 -03:00)
+
+- **Modo:** `/auto-process` continuado pelo usuário (`proxima onda`).
+- **Etapa atual:** `v4-E2` (Áudio & Pronúncia: *Voice Selector* pesquisável US/UK/AU, *Audio Player* compacto em pílula e *Transcription* sincronizada nos Diálogos).
+- **Portões de segurança ativos:** sem `git push`, sem deploy em produção, sem comandos destrutivos. Tag alvo: `v4-e2-fechada`.
+
+### Fechamento Etapa `v4-E2` (`/check` + `/act` → tag `v4-e2-fechada`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Sintaxe JS (`node --check`) | ✅ | `SYNTAX_OK` em `audio_ui.js`, `profile.js`, `dialogues.js`, `app/tts.js` |
+| Scan de segurança (`eval` / `new Function` / segredos) | ✅ | `SECURITY_SCAN_CLEAN` |
+| Suíte `npm test` (regressão + `v4_e2_audio_ui.test.js` + `audio_resiliency.test.js` + `pwa_integrity.test.js`) | ✅ | `277/277` + `10/10` (`vocab.test.js`), `0` falhas |
+| `#profile` (`Voice Selector` modal US/UK/AU) | ✅ | QA ao vivo `http://localhost:8092/?cb=1162`: `.vs-modal` 100% dentro da viewport em `1280×800` e `390×844` (claro e escuro), filtros `Todas/US/UK/AU` e busca funcionam, `Escape` fecha e remove modal, `0` overflow |
+| `#dialogues` (`Audio Player` compacto + transcrição sincronizada) | ✅ | `#dial-audio-player` (`1 / 8`), `0.75x` reflete no header (`.75x Voz`), clique no turno 2 destaca `data-active="true"` + `aria-current="step"` + `.dial-turno-speaking`, atalhos `J`/`M` validados, `gap = 15.8–16px` (desktop) / `13px` (mobile), `0` overlap, `0` overflow (claro e escuro), desmonta limpo no modo prática (`✍️`) |
+| Revalidação ciclo completo `#dialogues` (`?cb=1163`) | ✅ | Lista `15` diálogos → abrir → turno 2 → prática → voltar: `0` console errors (`0` `ReferenceError`), `0` HTTP `>= 400` |
+| Service Worker & Rollback | ✅ | `sw.js` `english-v1163`; rollback via `git revert --no-commit v4-e2-fechada~1..v4-e2-fechada` + bump de `CACHE` |
+
+**5 Porquês (`ReferenceError: leituraTurns is not defined` na 1ª passada de QA):**
+1. Por que houve `ReferenceError` ao abrir `#dialogues`? Porque `renderizarSeletor()` continha o bloco `if (leituraTurns && ...)` na linha 196.
+2. Por que o bloco foi parar em `renderizarSeletor()`? Porque o trecho alvo `html += '</div>'; c.innerHTML = html;` apareceu duas vezes em `js/dialogues.js` (`renderizarSeletor` e `renderizarDialogo`) e `edit_file` substituiu ambas as ocorrências.
+3. Por que o `npm test` não pegou? Porque nenhum teste unitário invocava `Dialogues.renderizarSeletor()` diretamente no Node.
+4. Por que a verificação ao vivo pegou imediatamente? Porque abrimos a rota real `#dialogues` no navegador e checamos erros de console.
+5. **Ação corretiva:** removido o bloco duplicado de `renderizarSeletor()`, validado escopo com `grep`, bumped `sw.js` para `english-v1163` (`js/dialogues.js?v=1163`) e revalidado ciclo completo com `0` console errors.

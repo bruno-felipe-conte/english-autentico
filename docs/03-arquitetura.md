@@ -123,11 +123,19 @@ Fluxo unidirecional: **`módulos (CoverageMeter, VocabDiagnostic, Profile, Gramm
 | **`UIPrimitives.renderAnnotation` / `renderCorrectionDiff`** | Valida `type` ∈ `{underline, circle, box, strike}` e `color` ∈ `{accent, success, danger, gold}`; escapa texto via `Sanitize.escapeHtml` | Síncrono; keyframe CSS `uiAnnotDraw` com hash determinístico | Função pura; sem mutação de estado | `js/ui_primitives.js` | Consumido por `Grammatica` (Estágio 0) e `Quiz` (Modo Sem Rede) |
 | **`UIPrimitives.ToggleTooltip.open/close/inspectWord`** | `computePosition` puro com auto-flip e clamp de viewport; consulta `App.estado.vocabCache` antes de acionar API de tradução opcional | Assíncrono apenas se `fetchTranslation` for invocado online; listeners únicos `keydown` (`Escape`), `pointerdown` externo e `resize` | Popover efêmero `#ui-toggle-tooltip` em `document.body`; ao salvar via `+ Salvar no FSRS`, delega para `StoriesTranslator.mineSentence` (aditivo em `en_vocab_custom` e `flashcardData`) | `js/ui_primitives.js` | Integrado em `Songs`, `CoverageMeter` (Chaves de Desbloqueio) e alinhado a `StoriesTranslator` (`aria-expanded` + `Escape`) |
 
-## 13. Task List Atômica (`v2-E1`..`v3-E5` fechadas · `v4-E1` atual)
-1. **[v4-E1 · T1]** Motion tokens `--ease-*` em `css/variables.css` + módulo isolado `css/ui_primitives.css` e `js/ui_primitives.js`.
-2. **[v4-E1 · T2]** Integração `Circular Progress` em `js/coverage_meter.js`, `js/diagnostico.js` e `js/profile.js`.
-3. **[v4-E1 · T3]** Integração `Annotation Text` / `renderCorrectionDiff` em `js/grammar.js` e `js/quiz.js`.
-4. **[v4-E1 · T4]** Integração `Toggle Tooltip` em `js/songs.js`, `js/coverage_meter.js` (chips `<button>`) e endurecimento `Escape`/`aria-expanded` em `js/stories/translator.js`.
-5. **[v4-E1 · T5]** Bump `index.html` e `sw.js` (`english-v1158`) + suíte `tests/v4_e1_ui_primitives.test.js`.
-6. **[v4-E1 · T6]** `/check` independente (`node --check`, security scan, `npm test`, Dual Verification ao vivo `1280×800` e `390×844` claro/escuro).
-7. **[v4-E1 · T7]** `/act`: `docs/04-registro-pdca.md`, `graphify update .`, commit convencional e tag anotada `v4-e1-fechada` (sem `git push`).
+## 13. Tabela das 5 Fronteiras — Etapa `v4-E2` (`AudioUI`: `VoiceSelector` & `DialoguePlayer`)
+
+Fluxo unidirecional: **`Profile / Dialogues → AudioUI → VoiceEngine / AppTTS / Sanitize`**. Zero dependências externas de runtime.
+
+| Operação | **Leitura** | **Tempo** | **Estado** | **Módulo** | **Ciclo** |
+|---|---|---|---|---|---|
+| **`AudioUI.classifyVoice` / `filterVoices`** | Recebe `{ name, lang, voiceURI }`, filtro de sotaque e query textual | Síncrono, puro | Sem mutação de estado | `js/audio_ui.js` | Consumido por `VoiceSelector` e testes |
+| **`AudioUI.VoiceSelector.open/previewVoice/selectVoice/close`** | Lê `VoiceEngine.getBestEnglishVoices()` (fallback `speechSynthesis.getVoices()`) e `en_preferred_voice` | Modal com listener único (`Escape`, `Alt+1–4`) limpo no `close()` | `previewVoice` não altera `localStorage`; `selectVoice` delega para `Profile.savePreferredVoice` | `js/audio_ui.js` + `css/audio_ui.css` | Acionado via `#btn-open-voice-selector` em `Profile` |
+| **`AudioUI.DialoguePlayer.mount/playTurn/setRate/unmount`** | Lista `turns` do modo leitura de `Dialogues` e `localStorage['en_audio_speed']` | Sequencial via `SpeechSynthesisUtterance.onend`; atalhos `K`/`J`/`L`/`M` ignorados em inputs e limpos em `unmount()` | Atualiza `en_audio_speed` apenas em `setRate()`; destaque efêmero `data-active`/`aria-current="step"` | `js/audio_ui.js` + `css/audio_ui.css` | Integrado em `js/dialogues.js` e respeita `AppTTS.pronunciar` |
+
+## 14. Task List Atômica (`v2-E1`..`v4-E1` fechadas · `v4-E2` atual)
+1. **[v4-E2 · T1]** Criar `css/audio_ui.css` e `js/audio_ui.js` (UMD: `classifyVoice`, `filterVoices`, `VoiceSelector`, `DialoguePlayer`).
+2. **[v4-E2 · T2]** Integrar `#btn-open-voice-selector` em `js/profile.js`, `DialoguePlayer` + transcrição sincronizada em `js/dialogues.js` e voz preferida em `js/app/tts.js`.
+3. **[v4-E2 · T3]** Bump `index.html` e `sw.js` (`english-v1160`) + suíte `tests/v4_e2_audio_ui.test.js`.
+4. **[v4-E2 · T4]** `/check` independente (`node --check`, security scan, `npm test`, QA ao vivo `1280×800` e `390×844` claro/escuro).
+5. **[v4-E2 · T5]** `/act`: `docs/04-registro-pdca.md`, `graphify update .`, commit convencional e tag anotada `v4-e2-fechada` (sem `git push`).

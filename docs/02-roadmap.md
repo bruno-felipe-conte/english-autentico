@@ -60,8 +60,8 @@
 
 | Onda | Nome | Camada | Requisitos Cobertos | Tag de Fechamento |
 |---|---|---|---|---|
-| **v4-E1** | Primitivas UI (`Circular Progress`, `Annotation Text`, `Toggle Tooltip` & Motion Easings) | Offline | `RF-26`, `RF-27`, `RF-28`, `RNF-12` | `v4-e1-fechada` *(atual)* |
-| **v4-E2** | Áudio & Pronúncia (*Voice Selector* US/UK/AU, *Transcription* sincronizada, *Audio Player* compacto) | Offline | Planejado (Pacote 2) | `v4-e2-fechada` |
+| **v4-E1** | Primitivas UI (`Circular Progress`, `Annotation Text`, `Toggle Tooltip` & Motion Easings) | Offline | `RF-26`, `RF-27`, `RF-28`, `RNF-12` | `v4-e1-fechada` *(concluída)* |
+| **v4-E2** | Áudio & Pronúncia (*Voice Selector* US/UK/AU, *Transcription* sincronizada, *Audio Player* compacto) | Offline | `RF-29`, `RF-30`, `RF-31`, `RNF-13` | `v4-e2-fechada` *(atual)* |
 | **v4-E3** | Gamificação & Retenção (*Timer* tabular, *Confetti*, *Heatmap* FSRS, *Tour* sem trava de foco) | Offline | Planejado (Pacote 3) | `v4-e3-fechada` |
 
 ### Contrato de Entrega (`v4-E1` → `v4-E2`)
@@ -70,4 +70,10 @@
   - `renderAnnotation(text, opts)` / `renderCorrectionDiff(typed, expected)`
   - `ToggleTooltip.{computePosition, open, close, inspectWord}`
 - Tokens `--ease-out-expo`, `--ease-out-back`, `--ease-in-out-quart`, `--ease-spring-snappy` disponíveis em `css/variables.css`.
-- **Slots abertos previstos:** `UIPrimitives.ToggleTooltip` pronto para integração com legendas/transcrição sincronizada em `v4-E2`; `--ease-*` pronto para transições de conquista e cronômetro tabular em `v4-E3`.
+
+### Contrato de Entrega (`v4-E2` → `v4-E3`)
+- `window.AudioUI` (`js/audio_ui.js` + `css/audio_ui.css`, UMD Browser/CommonJS, zero deps) expõe:
+  - `classifyVoice(voice)` / `filterVoices(voices, opts)`
+  - `VoiceSelector.{getVoices, open, close, previewVoice, selectVoice}`
+  - `DialoguePlayer.{SPEEDS, renderBarHTML, mount, unmount, togglePlay, playTurn, pause, stop, next, prev, setRate, toggleMute}`
+- **Slots abertos previstos para `v4-E3`:** `AudioUI.DialoguePlayer` e tokens `--ease-*` prontos para microinterações de conquista, cronômetro tabular no Modo Sobrevivência e Heatmap FSRS.

@@ -74,6 +74,9 @@ const Dialogues = {
   },
 
   async renderizarSeletor() {
+    if (typeof AudioUI !== 'undefined' && AudioUI.DialoguePlayer && typeof AudioUI.DialoguePlayer.unmount === 'function') {
+      AudioUI.DialoguePlayer.unmount();
+    }
     await this.carregar();
     const c = (document.getElementById('dialogues-container') || document.getElementById('dialoghi-container'));
     if (!c) return;
@@ -451,9 +454,27 @@ const Dialogues = {
     `;
     
     const safeNome = (this._esc(I18n.t('dial_user_name') || 'You'));
+    let leituraTurns = null;
 
     if (this.modo === 'leitura') {
-      for (const t of d.turni) {
+      leituraTurns = d.turni.map((t, idx) => ({
+        idx,
+        text: t.frase || (t.alternativas ? t.alternativas[t.resposta_correta || 0] : ''),
+        speaker: (t.personaggio || t.speaker || t.personagem || '').trim()
+      }));
+
+      if (typeof AudioUI !== 'undefined' && AudioUI.DialoguePlayer && typeof AudioUI.DialoguePlayer.renderBarHTML === 'function') {
+        const playerBar = AudioUI.DialoguePlayer.renderBarHTML({
+          totalTurns: leituraTurns.length,
+          currentIdx: 0,
+          playing: false,
+          rate: AudioUI.DialoguePlayer._loadRate ? AudioUI.DialoguePlayer._loadRate() : 1.0,
+          muted: Boolean(AudioUI.DialoguePlayer._muted)
+        });
+        html = html.replace('<div class="dialogo-conversa dialogue-conversa"', playerBar + '<div class="dialogo-conversa dialogue-conversa"');
+      }
+
+      d.turni.forEach((t, idx) => {
         const pers = (t.personaggio || t.speaker || t.personagem || '').trim();
         const isUtente = pers && (pers.toLowerCase() === 'tu' || pers.toLowerCase() === 'you' || pers.toLowerCase() === 'user' || pers.toLowerCase() === 'você' || pers.toLowerCase() === 'voce');
         const cssClass = isUtente ? 'utente' : 'personaggio';
@@ -462,23 +483,27 @@ const Dialogues = {
         const traducaoExibir = t.traducao || '';
         const nomePersonagem = isUtente ? safeNome : this._esc(pers);
         const corPersonagem = isUtente ? '' : this._corParaPersonagem(pers);
+        const safeSpeakAttr = fraseExibir.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
         html += `
-          <div class="dialogo-turno dialogue-turno ${cssClass}" style="${!isUtente && corPersonagem ? 'border-left: 3px solid ' + corPersonagem + '; padding-left: 0.5rem;' : ''}">
+          <div class="dialogo-turno dialogue-turno dial-turno-clickable ${cssClass}" data-turno-idx="${idx}" onclick="if(typeof AudioUI!=='undefined'&&AudioUI.DialoguePlayer)AudioUI.DialoguePlayer.playTurn(${idx}, true)" style="${!isUtente && corPersonagem ? 'border-left: 3px solid ' + corPersonagem + '; padding-left: 0.5rem;' : ''}">
             <div class="dialogo-bubble dialogue-bubble">
               <div class="dialogo-nome dialogue-nome" style="${!isUtente && corPersonagem ? 'font-weight:700;' : ''}">${nomePersonagem}</div>
-              <div>${this._esc(fraseExibir)} <button class="dialogo-audio-btn dialogue-audio-btn" onclick="App.speak('${fraseExibir.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;')}')" aria-label="Play audio">🔊</button></div>
+              <div>${this._esc(fraseExibir)} <button class="dialogo-audio-btn dialogue-audio-btn" onclick="event.stopPropagation(); if(typeof AudioUI!=='undefined'&&AudioUI.DialoguePlayer){AudioUI.DialoguePlayer.playTurn(${idx}, false);}else{App.speak('${safeSpeakAttr}');}" aria-label="Play audio">🔊</button></div>
               ${t.audio_ipa ? `<div class="dialogo-ipa dialogue-ipa" style="font-size:0.76rem;color:#8a7a60;font-family:monospace;margin-top:0.2rem;display:inline-block" aria-label="IPA pronunciation">/ ${this._esc(t.audio_ipa)} /</div>` : ''}
               ${traducaoExibir ? `<div class="dialogo-traducao dialogue-traducao${this._tradVisivel ? '' : ' traducao-oculta'}">${this._esc(traducaoExibir)}</div>` : ''}
             </div>
           </div>
         `;
-      }
+      });
       html += `
         <div style="text-align:center;margin-top:1.5rem">
           <button class="btn-primario" onclick="Dialogues.modo='pratica';Dialogues.turnoAtual=0;Dialogues._erroExplicacoes={};Dialogues.renderizarDialogo()">${I18n.t('dial_practise_btn')}</button>
         </div>
       `;
     } else {
+      if (typeof AudioUI !== 'undefined' && AudioUI.DialoguePlayer && typeof AudioUI.DialoguePlayer.unmount === 'function') {
+        AudioUI.DialoguePlayer.unmount();
+      }
       // Modo prática: renderiza apenas o turno atual e os anteriores
       for (let i = 0; i <= this.turnoAtual; i++) {
         const t = d.turni[i];
@@ -539,6 +564,10 @@ const Dialogues = {
     
     html += '</div>';
     c.innerHTML = html;
+
+    if (leituraTurns && typeof AudioUI !== 'undefined' && AudioUI.DialoguePlayer && typeof AudioUI.DialoguePlayer.mount === 'function') {
+      AudioUI.DialoguePlayer.mount(leituraTurns);
+    }
   },
   
   avancarTurno() {

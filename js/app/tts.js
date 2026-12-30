@@ -174,7 +174,8 @@ const AppTTS = {
     window.speechSynthesis.cancel();
 
     const tentarFalar = () => {
-      const voz = this._getVozAmericana();
+      const voz = (typeof VoiceEngine !== 'undefined' && typeof VoiceEngine.getSelectedVoice === 'function' && VoiceEngine.getSelectedVoice())
+        || this._getVozAmericana();
       let speed = parseFloat(localStorage.getItem('en_audio_speed')) || 0.85;
       speed = Math.max(0.1, Math.min(2.0, speed));
 
