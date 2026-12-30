@@ -133,3 +133,17 @@ A tag `e1-fechada` já existe no histórico git (`e24d8e5`), a Evolução v2 uso
 | **RNF-09** | **Zero regressão `v2.0.0` + Zero runtime deps**: manter `package.json` sem deps de runtime, `fsrs_integrity`, `pwa_integrity`, `security` e `v2_e1..e5` 100% verdes. | Constituição | `v3-E1`–`v3-E5` | `npm test` (`258/258` + `10/10`) | `CONCLUÍDO (v3-E5)` |
 | **RNF-10** | **Isolamento estrito de segredos em Sync/BYOK**: `en_byok_key`, `en_byok_config` e `en_sync_token` nunca entram em backups JSON, códigos de transferência ou Gist sincronizado. | LGPD/STRIDE | `v3-E3` | `tests/v3_e3_sync_merge.test.js` | `CONCLUÍDO (v3-E3)` |
 | **RNF-11** | **CSP mínima e explícita**: `connect-src` adiciona apenas `https://api.github.com` em `v3-E3` (sem wildcards). | OWASP | `v3-E3` | `tests/v3_e3_sync_merge.test.js` | `CONCLUÍDO (v3-E3)` |
+
+---
+
+## 9. Requisitos da Evolução v4 (UI Primitives & Leitura Interativa — `v4-E1`)
+
+**Origem:** Referências exploradas em `https://www.shadcn.io/` (Pacote 1 Recomendado: *Circular Progress*, *Annotation Text*, *Toggle Tooltip* & *Easings*).  
+**Convenção de tags:** `v4-e1-fechada`.
+
+| ID | Requisito | Origem | Etapa Alvo | Teste Previsto | Status |
+|---|---|---|---|---|---|
+| **RF-26** | **Anel SVG `Circular Progress` acessível**: exibir progresso radial (`role="progressbar"`, `--cp-*`, tons Laufer) no Medidor de Cobertura 95% (`js/coverage_meter.js`), no resultado do Diagnóstico CEFR (`js/diagnostico.js`) e no Card "O Espelho" do Perfil (`js/profile.js`). | `shadcn.io/ui/circular-progress` | `v4-E1` | `tests/v4_e1_ui_primitives.test.js` + QA ao vivo | `CONCLUÍDO (v4-E1)` |
+| **RF-27** | **`Annotation Text` (SVG + CSS puro)**: marcações estilizadas "feitas à mão" (`<mark>`/`<s>`, path determinístico) no Desafio Indutivo da Gramática (`js/grammar.js`) e correção visual `renderCorrectionDiff` no Modo Sem Rede do Quiz (`js/quiz.js`). | `shadcn.io/text/annotation-text` | `v4-E1` | `tests/v4_e1_ui_primitives.test.js` + QA ao vivo | `CONCLUÍDO (v4-E1)` |
+| **RF-28** | **`Toggle Tooltip` touch-friendly + endurecimento `StoriesTranslator`**: popover acionado por clique/toque (auto-flip de viewport, seta dinâmica, `aria-expanded`, fechamento por `Esc`/toque fora, TTS e `+ Salvar no FSRS`) nas palavras das Canções (`js/songs.js`) e nas Chaves de Desbloqueio (`js/coverage_meter.js`), além de corrigir listener `Escape` e `aria-expanded` em `js/stories/translator.js`. | `shadcn.io/ui/toggle-tooltip` | `v4-E1` | `tests/v4_e1_ui_primitives.test.js` + QA ao vivo | `CONCLUÍDO (v4-E1)` |
+| **RNF-12** | **Tokens de movimento, A11y & Segurança**: adicionar `--ease-out-expo`, `--ease-out-back`, `--ease-in-out-quart`, `--ease-spring-snappy` em `css/variables.css`; suporte completo a `body.dark-mode` (WCAG 2.2 AA), `@media (prefers-reduced-motion: reduce)`, escape XSS via `Sanitize.escapeHtml` e zero dependências externas de runtime. | `shadcn.io/easings` + Constituição | `v4-E1` | `tests/v4_e1_ui_primitives.test.js` + `npm test` | `CONCLUÍDO (v4-E1)` |

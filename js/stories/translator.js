@@ -228,6 +228,22 @@ const StoriesTranslator = {
 
     modal.innerHTML = renderModal(tradInicial, !tradInicial);
     modal.style.display = 'block';
+    this._activeWordEl = wordEl;
+    if (wordEl && typeof wordEl.setAttribute === 'function') {
+      wordEl.setAttribute('aria-expanded', 'true');
+    }
+    this._escListener = (e) => {
+      if (e.key === 'Escape') {
+        const prev = this._activeWordEl;
+        this._closeWordModal(true);
+        if (prev && typeof prev.focus === 'function') {
+          try { prev.focus(); } catch (_) {}
+        }
+      }
+    };
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('keydown', this._escListener);
+    }
     this._posicionarModal(modal, wordEl);
 
     const overlay = document.getElementById('storie-modal-overlay') || document.getElementById('story-modal-overlay');
@@ -342,6 +358,10 @@ const StoriesTranslator = {
     const overlay = document.getElementById('story-modal-overlay') || document.getElementById('storie-modal-overlay');
     if (modal)   modal.style.display   = 'none';
     if (overlay) overlay.style.display = 'none';
+    if (this._activeWordEl && typeof this._activeWordEl.setAttribute === 'function') {
+      this._activeWordEl.setAttribute('aria-expanded', 'false');
+    }
+    this._activeWordEl = null;
     if (removeEsc && this._escListener) {
       document.removeEventListener('keydown', this._escListener);
       this._escListener = null;

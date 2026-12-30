@@ -511,10 +511,24 @@ const VocabDiagnostic = {
            </div>`
         : '';
 
+      const pctAutonomia = Math.min(100, Math.round((resultado.estimativa_passiva / 3000) * 100));
+      const cefrVisualHtml = (typeof UIPrimitives !== 'undefined' && typeof UIPrimitives.renderCircularProgress === 'function')
+        ? `<div class="diag-cefr-destaque-wrap">${UIPrimitives.renderCircularProgress({
+            value: pctAutonomia,
+            max: 100,
+            size: 112,
+            strokeWidth: 8,
+            label: resultado.nivel_cefr,
+            sublabel: `${pctAutonomia}%`,
+            tone: pctAutonomia >= 95 ? 'green' : (pctAutonomia >= 60 ? 'navy' : 'yellow'),
+            ariaLabel: `Nível CEFR ${resultado.nivel_cefr} — ${pctAutonomia}% da meta de autonomia`
+          })}</div>`
+        : `<div class="diag-cefr-destaque">${resultado.nivel_cefr}</div>`;
+
       palco.innerHTML = `
         <div class="diag-resultado-box">
           <div class="diag-resultado-badge">SEU MAPA ATUAL DE INGLÊS</div>
-          <div class="diag-cefr-destaque">${resultado.nivel_cefr}</div>
+          ${cefrVisualHtml}
           <p class="diag-resumo-estimativa">
             Estimativa de vocabulário passivo: <strong>~${resultado.estimativa_passiva.toLocaleString()} palavras</strong><br>
             Vocabulário ativo estimado: <strong>~${resultado.estimativa_ativa.toLocaleString()} palavras</strong>
@@ -524,7 +538,7 @@ const VocabDiagnostic = {
           <div class="diag-distancia-alvo">
             <h4>🎯 Distância até a Fluência Autônoma (Laufer 95%):</h4>
             <div class="diag-metro-track">
-              <div class="diag-metro-fill" style="width: ${Math.min(100, Math.round((resultado.estimativa_passiva / 3000) * 100))}%;"></div>
+              <div class="diag-metro-fill" style="width: ${pctAutonomia}%;"></div>
             </div>
             <div class="diag-metro-labels">
               <span>0 (A1)</span>

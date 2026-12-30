@@ -113,11 +113,21 @@ flowchart TD
 | **Corpus `data/stories.json` (`32` histórias)** | `StoriesLoader` via `en_swr_stories_v4` + fetch network-first | Assíncrono SWR | Aditivo (`stor_015..stor_032`) | `data/stories.json` + `js/stories/loader.js` | `CoverageMeter` e filtro `C1`/`C2` prontos |
 | **`ByokAI.SCENARIOS` (8 cenários) + `_avaliarRespostaLocal`** | Lê `scenario.branches` (match de keywords) | Síncrono | Preserva os 4 IDs originais (`v2-E5`) | `js/byok_ai.js` | Fallback offline mais natural, sem BYOK obrigatório |
 
-## 12. Task List Atômica (`v2-E1`..`v3-E4` fechadas · `v3-E5` atual)
-1. **[T1]** Popular `data/temple-36.json` (20 palavras B2) + corrigir `TEMPLO_NIVEL_MINIMO[36] = 7`, interpolação `{a}/{b}` em `js/app/templos.js` e `/ 50` dinâmico em `js/profile.js`.
-2. **[T2]** WCAG 2.2 AA & Tipografia em `index.html`, `css/variables.css`, `css/english.css`, `css/header.css` e `css/components.css` (remover `user-scalable=no`, consolidar `Inter` + `Lora`, remover sobrescrita dark mode em `english.css`, corrigir contraste `.onb-card h3`, remover textos italianos residuais em HTML e `ia-box-livro`).
-3. **[T3]** Coerência PT/EN e bugs em `js/profile.js`, `js/i18n.js`, `data/locales/pt-BR.json`, `data/locales/en-US.json`, `js/notificacoes.js` e `js/pronunciation.js`.
-4. **[T4]** Rotas PT/correção do botão `Perfil`, bottom-nav mobile de 5 abas + `#mobile-explore-sheet` em `js/app/navigation.js`, `index.html`, `css/english.css`, `css/header.css`.
-5. **[T5]** Bump `sw.js` para `english-v1144` + testes `tests/v2_e1_sanitation.test.js` e `tests/v2_e1_visual_overlap.spec.js`.
-6. **[T6]** Verificação independente (`/check`): `node --check`, `npm test`, `npm run test:e2e`, security scan e registro em `docs/04-registro-pdca.md`.
-7. **[T7]** Fechamento (`/act`): `graphify update .`, commit convencional e tag anotada `v2-e1-fechada`.
+## 12. Tabela das 5 Fronteiras — Etapa `v4-E1` (`UIPrimitives` & Motion Tokens)
+
+Fluxo unidirecional: **`módulos (CoverageMeter, VocabDiagnostic, Profile, Grammatica, Quiz, Songs) → UIPrimitives → Sanitize`**. Zero dependências externas de runtime.
+
+| Operação | **Leitura** | **Tempo** | **Estado** | **Módulo** | **Ciclo** |
+|---|---|---|---|---|---|
+| **`UIPrimitives.renderCircularProgress(opts)`** | Valida `value`/`max` com clamp seguro `[0, max]` | Síncrono; transição CSS `var(--ease-out-expo)` (desativada em `prefers-reduced-motion`) | Função pura; sem mutação de estado | `js/ui_primitives.js` + `css/ui_primitives.css` | Consumido por `CoverageMeter`, `VocabDiagnostic` e `Profile` |
+| **`UIPrimitives.renderAnnotation` / `renderCorrectionDiff`** | Valida `type` ∈ `{underline, circle, box, strike}` e `color` ∈ `{accent, success, danger, gold}`; escapa texto via `Sanitize.escapeHtml` | Síncrono; keyframe CSS `uiAnnotDraw` com hash determinístico | Função pura; sem mutação de estado | `js/ui_primitives.js` | Consumido por `Grammatica` (Estágio 0) e `Quiz` (Modo Sem Rede) |
+| **`UIPrimitives.ToggleTooltip.open/close/inspectWord`** | `computePosition` puro com auto-flip e clamp de viewport; consulta `App.estado.vocabCache` antes de acionar API de tradução opcional | Assíncrono apenas se `fetchTranslation` for invocado online; listeners únicos `keydown` (`Escape`), `pointerdown` externo e `resize` | Popover efêmero `#ui-toggle-tooltip` em `document.body`; ao salvar via `+ Salvar no FSRS`, delega para `StoriesTranslator.mineSentence` (aditivo em `en_vocab_custom` e `flashcardData`) | `js/ui_primitives.js` | Integrado em `Songs`, `CoverageMeter` (Chaves de Desbloqueio) e alinhado a `StoriesTranslator` (`aria-expanded` + `Escape`) |
+
+## 13. Task List Atômica (`v2-E1`..`v3-E5` fechadas · `v4-E1` atual)
+1. **[v4-E1 · T1]** Motion tokens `--ease-*` em `css/variables.css` + módulo isolado `css/ui_primitives.css` e `js/ui_primitives.js`.
+2. **[v4-E1 · T2]** Integração `Circular Progress` em `js/coverage_meter.js`, `js/diagnostico.js` e `js/profile.js`.
+3. **[v4-E1 · T3]** Integração `Annotation Text` / `renderCorrectionDiff` em `js/grammar.js` e `js/quiz.js`.
+4. **[v4-E1 · T4]** Integração `Toggle Tooltip` em `js/songs.js`, `js/coverage_meter.js` (chips `<button>`) e endurecimento `Escape`/`aria-expanded` em `js/stories/translator.js`.
+5. **[v4-E1 · T5]** Bump `index.html` e `sw.js` (`english-v1158`) + suíte `tests/v4_e1_ui_primitives.test.js`.
+6. **[v4-E1 · T6]** `/check` independente (`node --check`, security scan, `npm test`, Dual Verification ao vivo `1280×800` e `390×844` claro/escuro).
+7. **[v4-E1 · T7]** `/act`: `docs/04-registro-pdca.md`, `graphify update .`, commit convencional e tag anotada `v4-e1-fechada` (sem `git push`).

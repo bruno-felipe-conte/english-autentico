@@ -426,6 +426,34 @@ const Grammatica = {
       explicacao = 'Exato! O inglês tem sintaxe e regras estruturais próprias.';
     }
 
+    const uiAnnot = (typeof UIPrimitives !== 'undefined' && typeof UIPrimitives.renderAnnotation === 'function')
+      ? UIPrimitives.renderAnnotation
+      : null;
+    const escGram = (s) => (typeof Sanitize !== 'undefined' && typeof Sanitize.escapeHtml === 'function')
+      ? Sanitize.escapeHtml(String(s ?? ''))
+      : String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+
+    let casoEnHtml = '';
+    if (u.inducao && u.inducao.caso_en) {
+      casoEnHtml = uiAnnot
+        ? uiAnnot(u.inducao.caso_en, { type: 'underline', color: 'accent' })
+        : escGram(u.inducao.caso_en);
+    } else if (Array.isArray(u.armadilhas) && u.armadilhas.length > 0) {
+      const a = u.armadilhas[0];
+      if (a.pt && (a.en || a.it)) {
+        const enPart = a.en || a.it;
+        casoEnHtml = `${escGram(a.pt)} ➔ ${uiAnnot ? uiAnnot(enPart, { type: 'underline', color: 'accent' }) : escGram(enPart)}`;
+      } else if (a.errado && a.certo) {
+        const erradoHtml = uiAnnot ? uiAnnot(a.errado, { type: 'strike', color: 'danger' }) : escGram(a.errado);
+        const certoHtml = uiAnnot ? uiAnnot(a.certo, { type: 'underline', color: 'success', delayMs: 140 }) : escGram(a.certo);
+        casoEnHtml = `❌ ${erradoHtml}  vs  ✅ ${certoHtml}`;
+      } else {
+        casoEnHtml = uiAnnot ? uiAnnot(casoEn, { type: 'underline', color: 'accent' }) : escGram(casoEn);
+      }
+    } else {
+      casoEnHtml = uiAnnot ? uiAnnot(casoEn, { type: 'underline', color: 'accent' }) : escGram(casoEn);
+    }
+
     let h = `
       <div class="gram-card gram-inducao-card" role="region" aria-label="Desafio Indutivo Gramatical">
         <div class="gram-inducao-badge">🎯 DESAFIO INDUTIVO · INTUIÇÃO PRIMEIRO</div>
@@ -434,7 +462,7 @@ const Grammatica = {
 
         <div class="gram-inducao-contraste-box">
           <span class="gram-inducao-caso-label">Contraste Linguístico:</span>
-          <div class="gram-inducao-caso-texto">${casoEn}</div>
+          <div class="gram-inducao-caso-texto">${casoEnHtml}</div>
         </div>
 
         <div class="gram-inducao-pergunta-box">
@@ -1099,6 +1127,7 @@ const Grammatica = {
     texto = texto.replace(/(<\/table>)(<br>)+/g, '$1');
     texto = texto.replace(/<p>(<table)/g, '$1');
     texto = texto.replace(/(<\/table>)<\/p>/g, '$1');
+    texto = texto.replace(/(<table class="gram-table">[\s\S]*?<\/table>)/g, '<div class="gram-table-scroll">$1</div>');
 
     htmlTables.forEach((t, i) => {
       texto = texto.replace(`\x00T${i}\x00`, t);

@@ -794,8 +794,24 @@ const Songs = {
     return String(trecho).split(/(\s+)/).map(parte => {
       if (/^\s+$/.test(parte)) return parte;
       const limpo = this._esc(parte);
-      return `<span class="can-word" data-raw="${limpo}">${limpo}</span>`;
+      return `<span class="can-word can-word-interactive" role="button" tabindex="0" aria-expanded="false" data-raw="${limpo}" onclick="event.stopPropagation(); Songs._inspecionarPalavra(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();Songs._inspecionarPalavra(this);}">${limpo}</span>`;
     }).join('');
+  },
+
+  _inspecionarPalavra(el) {
+    if (!el) return;
+    const raw = (el.dataset?.raw || el.textContent || '').trim();
+    const word = raw.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '');
+    if (!word) return;
+
+    const lineEl = typeof el.closest === 'function' ? el.closest('.can-verse-line') : null;
+    const sentence = lineEl ? (lineEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+
+    if (typeof UIPrimitives !== 'undefined' && UIPrimitives.ToggleTooltip && typeof UIPrimitives.ToggleTooltip.inspectWord === 'function') {
+      UIPrimitives.ToggleTooltip.inspectWord(el, { word, sentence, source: 'song' });
+    } else if (typeof App !== 'undefined' && typeof App.speak === 'function') {
+      App.speak(word);
+    }
   },
 
   _renderizarPlayer() {

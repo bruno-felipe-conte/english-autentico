@@ -119,9 +119,21 @@ const CoverageMeter = {
     if (coverageResult.badgeColor === 'green') icon = '🟢';
     else if (coverageResult.badgeColor === 'yellow') icon = '🟡';
 
+    const ringHtml = (typeof UIPrimitives !== 'undefined' && typeof UIPrimitives.renderCircularProgress === 'function')
+      ? UIPrimitives.renderCircularProgress({
+          value: coverageResult.coveragePct,
+          max: 100,
+          size: 38,
+          strokeWidth: 4,
+          label: `${Math.round(coverageResult.coveragePct)}%`,
+          tone: coverageResult.badgeColor,
+          ariaLabel: `Cobertura léxica de ${coverageResult.coveragePct}%`
+        })
+      : `<span class="badge-icon">${icon}</span>`;
+
     return `
       <div class="espelho-cobertura-badge ${corClass}" title="Limiar de Laufer: 95% para leitura autônoma sem dicionário">
-        <span class="badge-icon">${icon}</span>
+        ${ringHtml}
         <span class="badge-pct">${coverageResult.coveragePct}% de Cobertura</span>
         <span class="badge-gap">Lacuna Laufer: -${coverageResult.lauferGap}%</span>
       </div>
@@ -134,15 +146,21 @@ const CoverageMeter = {
   renderUnlockKeysHTML(unlockKeys) {
     if (!Array.isArray(unlockKeys) || unlockKeys.length === 0) return '';
 
+    const esc = (s) => (typeof Sanitize !== 'undefined' && typeof Sanitize.escapeHtml === 'function')
+      ? Sanitize.escapeHtml(String(s ?? ''))
+      : String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+
     return `
       <div class="espelho-unlock-keys-box">
-        <h5 class="unlock-title">🔑 Chaves de Desbloqueio (Aprenda estas para maior salto de compreensão):</h5>
+        <h5 class="unlock-title">🔑 Chaves de Desbloqueio (Toque para ouvir e salvar no FSRS):</h5>
         <div class="unlock-chips-list">
-          ${unlockKeys.map(k => `
-            <span class="unlock-chip" title="Aparece ${k.count}x (+${k.impactPct}% de compreensão)">
-              <strong>${k.lemma}</strong> <span class="chip-gain">+${k.impactPct}%</span>
-            </span>
-          `).join('')}
+          ${unlockKeys.map(k => {
+            const safeLemma = esc(k.lemma);
+            return `
+            <button type="button" class="unlock-chip" data-lemma="${safeLemma}" aria-expanded="false" onclick="event.stopPropagation(); if (typeof UIPrimitives !== 'undefined' && UIPrimitives.ToggleTooltip) UIPrimitives.ToggleTooltip.inspectWord(this, { word: this.dataset.lemma, source: 'unlock-key' });" title="Toque para ouvir, traduzir e salvar no FSRS · Aparece ${k.count}x (+${k.impactPct}%)">
+              <strong>${safeLemma}</strong> <span class="chip-gain">+${k.impactPct}%</span>
+            </button>`;
+          }).join('')}
         </div>
       </div>
     `;

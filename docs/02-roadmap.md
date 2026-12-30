@@ -51,3 +51,23 @@
 - **`v2-E3` (Ponte `i+1` & Quebra-Platô B1–B2):** conecta `CoverageMeter` em `Stories`/`Dialogues`/`Songs`, ordenação A1→C2, pré-aquecimento Top 5 palavras-chave, Sentence Mining em 1 toque e Shadowing 2.0 com navegação Anterior/Próxima e feedback não-punitivo. *(Depende de `v2-e2-fechada`; ocupa o slot `i+1 feed` e `Output hook`.)*
 - **`v2-E4` (Craft Editorial Awwwards — Caminho B):** Grid Suíço + `step scrubber` tátil nas 90 lições NMA, `View Transitions API` (com fallback e `prefers-reduced-motion`), acordeões de divulgação progressiva e Modo Foco Imersivo. *(Depende de `v2-e3-fechada`; ocupa o slot de layout modular NMA e transições de navegação.)*
 - **`v2-E5` (Camada Híbrida Opcional — BYOK):** Roleplay conversacional situacional e gerador de conteúdo `i+1` usando chave de API opcional armazenada apenas localmente, com degradação graciosa para `IAImport` offline. *(Depende de `v2-e4-fechada`; ocupa slot isolado `js/byok_ai.js` sob feature flag.)*
+
+---
+
+## Evolução v4 — Craft de Interação & Primitivas UI (Inspiradas em `shadcn.io`)
+
+**Convenção de tags:** `v4-e1-fechada` .. `v4-e3-fechada`.
+
+| Onda | Nome | Camada | Requisitos Cobertos | Tag de Fechamento |
+|---|---|---|---|---|
+| **v4-E1** | Primitivas UI (`Circular Progress`, `Annotation Text`, `Toggle Tooltip` & Motion Easings) | Offline | `RF-26`, `RF-27`, `RF-28`, `RNF-12` | `v4-e1-fechada` *(atual)* |
+| **v4-E2** | Áudio & Pronúncia (*Voice Selector* US/UK/AU, *Transcription* sincronizada, *Audio Player* compacto) | Offline | Planejado (Pacote 2) | `v4-e2-fechada` |
+| **v4-E3** | Gamificação & Retenção (*Timer* tabular, *Confetti*, *Heatmap* FSRS, *Tour* sem trava de foco) | Offline | Planejado (Pacote 3) | `v4-e3-fechada` |
+
+### Contrato de Entrega (`v4-E1` → `v4-E2`)
+- `window.UIPrimitives` (`js/ui_primitives.js` + `css/ui_primitives.css`, UMD Browser/CommonJS, zero deps) expõe:
+  - `renderCircularProgress(opts)`
+  - `renderAnnotation(text, opts)` / `renderCorrectionDiff(typed, expected)`
+  - `ToggleTooltip.{computePosition, open, close, inspectWord}`
+- Tokens `--ease-out-expo`, `--ease-out-back`, `--ease-in-out-quart`, `--ease-spring-snappy` disponíveis em `css/variables.css`.
+- **Slots abertos previstos:** `UIPrimitives.ToggleTooltip` pronto para integração com legendas/transcrição sincronizada em `v4-E2`; `--ease-*` pronto para transições de conquista e cronômetro tabular em `v4-E3`.

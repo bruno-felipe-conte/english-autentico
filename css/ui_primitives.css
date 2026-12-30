@@ -1,0 +1,447 @@
+/* =============================================================================
+   CSS/UI_PRIMITIVES.CSS --- Primitivas UI offline-first (v4-E1)
+   Inspiradas em shadcn.io: Circular Progress, Annotation Text & Toggle Tooltip
+   ============================================================================= */
+
+/* ── 1. Circular Progress (SVG acessível) ── */
+.ui-cp {
+  --cp-size: 48px;
+  --cp-color: var(--cor-veneziano, #003E8A);
+  --cp-track: rgba(46, 27, 14, 0.14);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cp-size);
+  height: var(--cp-size);
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+body.dark-mode .ui-cp {
+  --cp-track: rgba(255, 255, 255, 0.18);
+}
+
+.ui-cp-green  { --cp-color: #2E7D32; }
+.ui-cp-yellow { --cp-color: #B45309; }
+.ui-cp-red    { --cp-color: #C0392B; }
+.ui-cp-navy   { --cp-color: #003E8A; }
+
+body.dark-mode .ui-cp-green  { --cp-color: #4ADE80; }
+body.dark-mode .ui-cp-yellow { --cp-color: #FBBF24; }
+body.dark-mode .ui-cp-red    { --cp-color: #F87171; }
+body.dark-mode .ui-cp-navy   { --cp-color: #60A5FA; }
+
+.ui-cp-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.ui-cp-track {
+  fill: none;
+  stroke: var(--cp-track);
+}
+
+.ui-cp-bar {
+  fill: none;
+  stroke: var(--cp-color);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.55s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.ui-cp-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.05;
+  pointer-events: none;
+  font-family: var(--fonte-ui, 'Inter', system-ui, sans-serif);
+}
+
+.ui-cp-label {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-inchiostro, #2E1B0E);
+  font-size: clamp(0.62rem, calc(var(--cp-size) * 0.24), 1.55rem);
+  letter-spacing: -0.02em;
+}
+
+.ui-cp-sublabel {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-pietra, #5C4D3E);
+  font-size: clamp(0.55rem, calc(var(--cp-size) * 0.13), 0.78rem);
+  margin-top: 2px;
+}
+
+.diag-cefr-destaque-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0.5rem 0 0.85rem;
+}
+
+/* Ajuste sutil no badge de cobertura existente */
+.espelho-cobertura-badge .ui-cp {
+  margin-right: 0.35rem;
+}
+
+/* ── 2. Annotation Text (SVG + CSS puro sobre <mark> / <s>) ── */
+.ui-annot {
+  --ui-annot-accent:  #003E8A;
+  --ui-annot-success: #2E7D32;
+  --ui-annot-danger:  #C0392B;
+  --ui-annot-gold:    #B45309;
+  --ui-annot-stroke:  var(--ui-annot-accent);
+  position: relative;
+  display: inline-block;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  padding: 0 0.14em;
+  line-height: 1.3;
+}
+
+body.dark-mode .ui-annot {
+  --ui-annot-accent:  #60A5FA;
+  --ui-annot-success: #4ADE80;
+  --ui-annot-danger:  #F87171;
+  --ui-annot-gold:    #FBBF24;
+}
+
+.ui-annot-accent  { --ui-annot-stroke: var(--ui-annot-accent); }
+.ui-annot-success { --ui-annot-stroke: var(--ui-annot-success); }
+.ui-annot-danger  { --ui-annot-stroke: var(--ui-annot-danger); }
+.ui-annot-gold    { --ui-annot-stroke: var(--ui-annot-gold); }
+
+.ui-annot-strike {
+  color: var(--ui-annot-danger);
+}
+
+.ui-annot-svg {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  width: calc(100% + 4px);
+  height: 100%;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ui-annot-underline .ui-annot-svg {
+  top: auto;
+  bottom: -4px;
+  height: 10px;
+}
+
+.ui-annot-path {
+  fill: none;
+  stroke: var(--ui-annot-stroke);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: uiAnnotDraw 0.55s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+}
+
+.ui-annot-strike .ui-annot-path {
+  stroke-width: 2.6;
+}
+
+@keyframes uiAnnotDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ui-annot-diff {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+.ui-annot-arrow {
+  color: var(--cor-pietra, #5C4D3E);
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+/* ── 3. Toggle Tooltip (Popover não-modal touch-friendly) ── */
+.ui-tt-popover {
+  --tt-arrow-x: 50%;
+  position: fixed;
+  z-index: 3200;
+  width: max-content;
+  min-width: 210px;
+  max-width: min(300px, calc(100vw - 20px));
+  padding: 0.85rem 0.9rem 0.8rem;
+  border-radius: 12px;
+  background: var(--cor-marmore, #FAF7F2);
+  color: var(--cor-inchiostro, #2E1B0E);
+  border: 1px solid rgba(0, 62, 138, 0.2);
+  box-shadow: 0 12px 32px rgba(27, 20, 12, 0.24), 0 2px 8px rgba(27, 20, 12, 0.12);
+  font-family: var(--fonte-ui, 'Inter', system-ui, sans-serif);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateY(4px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.16s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)),
+              transform 0.18s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+body.dark-mode .ui-tt-popover {
+  background: #24201D;
+  color: #EDE5D8;
+  border-color: rgba(133, 184, 242, 0.35);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.ui-tt-popover.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ui-tt-arrow {
+  position: absolute;
+  left: var(--tt-arrow-x);
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border: 1px solid rgba(0, 62, 138, 0.2);
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+body.dark-mode .ui-tt-arrow {
+  border-color: rgba(133, 184, 242, 0.35);
+}
+
+.ui-tt-popover.tt-pos-top .ui-tt-arrow {
+  bottom: -7px;
+  border-top: none;
+  border-left: none;
+}
+
+.ui-tt-popover.tt-pos-bottom .ui-tt-arrow {
+  top: -7px;
+  border-bottom: none;
+  border-right: none;
+}
+
+.ui-tt-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ui-tt-word {
+  font-family: var(--fonte-titulo, 'Lora', Georgia, serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--cor-veneziano, #003E8A);
+  word-break: break-word;
+}
+
+body.dark-mode .ui-tt-word {
+  color: #85B8F2;
+}
+
+.ui-tt-close {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin: -4px -4px 0 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cor-pietra, #5C4D3E);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ui-tt-close:hover,
+.ui-tt-close:focus-visible {
+  background: rgba(0, 62, 138, 0.1);
+  color: var(--cor-inchiostro, #2E1B0E);
+  outline: 2px solid var(--cor-veneziano, #003E8A);
+  outline-offset: 1px;
+}
+
+body.dark-mode .ui-tt-close:hover,
+body.dark-mode .ui-tt-close:focus-visible {
+  background: rgba(133, 184, 242, 0.16);
+  color: #FFFFFF;
+}
+
+.ui-tt-ipa {
+  font-size: 0.78rem;
+  color: var(--cor-pietra, #5C4D3E);
+  margin-top: 0.1rem;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+.ui-tt-trad {
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-inchiostro, #2E1B0E);
+  min-height: 1.2em;
+}
+
+body.dark-mode .ui-tt-trad {
+  color: #EDE5D8;
+}
+
+.ui-tt-trad-muted {
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--cor-pietra, #5C4D3E);
+}
+
+.ui-tt-sentence {
+  margin-top: 0.45rem;
+  padding: 0.38rem 0.5rem;
+  border-left: 3px solid var(--cor-veneziano, #003E8A);
+  background: rgba(0, 62, 138, 0.06);
+  border-radius: 0 6px 6px 0;
+  font-family: var(--fonte-ingles, 'Lora', Georgia, serif);
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--cor-inchiostro-claro, #6B4C3B);
+  max-height: 4.5em;
+  overflow: hidden;
+}
+
+body.dark-mode .ui-tt-sentence {
+  background: rgba(40, 112, 196, 0.14);
+  border-left-color: #60A5FA;
+  color: #D2C6BA;
+}
+
+.ui-tt-actions {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.ui-tt-btn-speak,
+.ui-tt-btn-save {
+  flex: 1 1 auto;
+  min-height: 36px;
+  padding: 0.38rem 0.65rem;
+  border-radius: 8px;
+  font-family: var(--fonte-ui, 'Inter', system-ui, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s var(--ease-spring-snappy, ease), background-color 0.15s ease;
+}
+
+.ui-tt-btn-speak {
+  background: rgba(0, 62, 138, 0.1);
+  color: var(--cor-veneziano, #003E8A);
+  border-color: rgba(0, 62, 138, 0.25);
+}
+
+body.dark-mode .ui-tt-btn-speak {
+  background: rgba(96, 165, 250, 0.18);
+  color: #B8D6F8;
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.ui-tt-btn-save {
+  background: var(--cor-veneziano, #003E8A);
+  color: #FFFFFF;
+}
+
+.ui-tt-btn-save.is-saved {
+  background: #2E7D32;
+  color: #FFFFFF;
+  cursor: default;
+}
+
+.ui-tt-btn-speak:focus-visible,
+.ui-tt-btn-save:focus-visible {
+  outline: 2px solid var(--cor-veneziano, #003E8A);
+  outline-offset: 2px;
+}
+
+/* ── 4. Gatilhos interativos em Canções & Chaves de Desbloqueio ── */
+.can-word-interactive {
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.14s ease, color 0.14s ease;
+  text-decoration: underline dotted transparent;
+  text-underline-offset: 3px;
+}
+
+.can-word-interactive:hover,
+.can-word-interactive:focus-visible,
+.can-word-interactive[aria-expanded="true"] {
+  background: rgba(0, 62, 138, 0.12);
+  text-decoration-color: currentColor;
+  outline: none;
+}
+
+body.dark-mode .can-word-interactive:hover,
+body.dark-mode .can-word-interactive:focus-visible,
+body.dark-mode .can-word-interactive[aria-expanded="true"] {
+  background: rgba(96, 165, 250, 0.22);
+}
+
+button.unlock-chip {
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: transform 0.14s var(--ease-spring-snappy, ease), box-shadow 0.14s ease;
+}
+
+button.unlock-chip:hover,
+button.unlock-chip:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 62, 138, 0.18);
+  outline: 2px solid var(--cor-veneziano, #003E8A);
+  outline-offset: 1px;
+}
+
+body.dark-mode button.unlock-chip:focus-visible {
+  outline-color: #85B8F2;
+}
+
+/* ── 5. Respeito a prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .ui-cp-bar,
+  .ui-tt-popover,
+  .ui-tt-btn-speak,
+  .ui-tt-btn-save,
+  .can-word-interactive,
+  button.unlock-chip {
+    transition: none !important;
+  }
+
+  .ui-annot-path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

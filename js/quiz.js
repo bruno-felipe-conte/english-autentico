@@ -75,13 +75,32 @@ const Quiz = {
     } else {
       if (grid) grid.style.display = 'grid';
       if (directTyping) directTyping.style.display = 'none';
+      const fb = document.getElementById('quiz-feedback');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      }
     }
   },
 
   _injetarDirectTypingDOM() {
     let directTyping = document.getElementById('quiz-direct-typing');
     const container = document.getElementById('quiz-container');
-    if (directTyping || !container) return;
+    if (!container) return;
+
+    let feedback = document.getElementById('quiz-feedback');
+    if (!feedback) {
+      feedback = document.createElement('div');
+      feedback.id = 'quiz-feedback';
+      feedback.className = 'quiz-feedback';
+      feedback.setAttribute('role', 'status');
+      feedback.setAttribute('aria-live', 'polite');
+      feedback.style.display = 'none';
+      const expContainer = document.getElementById('explicacao-container');
+      container.insertBefore(feedback, expContainer || null);
+    }
+
+    if (directTyping) return;
 
     directTyping = document.createElement('div');
     directTyping.id = 'quiz-direct-typing';
@@ -94,13 +113,7 @@ const Quiz = {
       <button type="button" id="btn-quiz-enviar" class="btn-primario btn-quiz-enviar" onclick="Quiz.verificarDigitacao()">Check (Enter)</button>
     `;
 
-    const feedback = document.getElementById('quiz-feedback');
-    if (feedback) {
-      container.insertBefore(directTyping, feedback);
-    } else {
-      const expContainer = document.getElementById('explicacao-container');
-      container.insertBefore(directTyping, expContainer || null);
-    }
+    container.insertBefore(directTyping, feedback);
 
     this._vincularEventosDirectTyping();
   },
@@ -145,7 +158,11 @@ const Quiz = {
     setTimeout(() => { this._submetendoDigitacao = false; }, 250);
 
     const input = document.getElementById('quiz-input-resposta');
-    const feedback = document.getElementById('quiz-feedback');
+    let feedback = document.getElementById('quiz-feedback');
+    if (!feedback) {
+      this._injetarDirectTypingDOM();
+      feedback = document.getElementById('quiz-feedback');
+    }
     if (!input) return;
 
     const valorDigitado = input.value.trim();
@@ -154,6 +171,7 @@ const Quiz = {
       input.classList.add('shake');
       setTimeout(() => input.classList.remove('shake'), 400);
       if (feedback) {
+        feedback.style.display = 'block';
         feedback.className = 'quiz-feedback alerta';
         feedback.setAttribute('role', 'status');
         feedback.textContent = 'Digite sua resposta antes de verificar.';
@@ -207,11 +225,19 @@ const Quiz = {
 
       if (typeof SomFeedback !== 'undefined') SomFeedback.correto();
 
+      const escQ = (s) => (typeof Sanitize !== 'undefined' && typeof Sanitize.escapeHtml === 'function')
+        ? Sanitize.escapeHtml(String(s ?? ''))
+        : String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+      const diffHtml = (typeof UIPrimitives !== 'undefined' && typeof UIPrimitives.renderCorrectionDiff === 'function')
+        ? `<div>${UIPrimitives.renderCorrectionDiff(valorDigitado, esperado)}</div>`
+        : '';
+
       if (feedback) {
+        feedback.style.display = 'block';
         feedback.setAttribute('role', 'status');
         feedback.className = 'quiz-feedback correto';
         if (check.isFuzzy) {
-          feedback.innerHTML = `<span class="acerto-icon">🎉</span> Awesome! Correct answer 🎉<br><small class="quiz-fuzzy-aviso">Watch your spelling: expected "<strong>${esperado}</strong>", you typed "${valorDigitado}".</small>`;
+          feedback.innerHTML = `<span class="acerto-icon">🎉</span> Awesome! Correct answer 🎉<br><small class="quiz-fuzzy-aviso">Watch your spelling: expected "<strong>${escQ(esperado)}</strong>", you typed "${escQ(valorDigitado)}".</small>${diffHtml}`;
         } else {
           feedback.textContent = 'Awesome! Correct answer 🎉';
         }
@@ -220,14 +246,22 @@ const Quiz = {
       this.combo = 0;
       if (typeof SomFeedback !== 'undefined') SomFeedback.errado();
 
+      const escQ = (s) => (typeof Sanitize !== 'undefined' && typeof Sanitize.escapeHtml === 'function')
+        ? Sanitize.escapeHtml(String(s ?? ''))
+        : String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+      const diffHtml = (typeof UIPrimitives !== 'undefined' && typeof UIPrimitives.renderCorrectionDiff === 'function')
+        ? `<div>${UIPrimitives.renderCorrectionDiff(valorDigitado, esperado)}</div>`
+        : '';
+
       if (feedback) {
+        feedback.style.display = 'block';
         feedback.setAttribute('role', 'status');
         feedback.className = 'quiz-feedback incorreto';
         let diagHtml = '';
         if (check.diagnostic) {
-          diagHtml = `<div class="quiz-diag-detalhe">${check.diagnostic}</div>`;
+          diagHtml = `<div class="quiz-diag-detalhe">${escQ(check.diagnostic)}</div>`;
         }
-        feedback.innerHTML = `<span class="erro-icon">❌</span> Incorrect. Correct answer: <strong>${esperado}</strong>.${diagHtml}`;
+        feedback.innerHTML = `<span class="erro-icon">❌</span> Incorrect. Correct answer: <strong>${escQ(esperado)}</strong>.${diffHtml}${diagHtml}`;
       }
     }
 
@@ -504,9 +538,14 @@ const Quiz = {
       }
     }
 
-    // Hide explanation
+    // Hide explanation & direct-typing feedback
     const explicacaoContainer = document.getElementById('explicacao-container');
     if (explicacaoContainer) explicacaoContainer.style.display = 'none';
+    const feedbackEl = document.getElementById('quiz-feedback');
+    if (feedbackEl) {
+      feedbackEl.style.display = 'none';
+      feedbackEl.textContent = '';
+    }
 
     // Render options with accessibility
     const grid = document.getElementById('opcoes-grid');

@@ -167,19 +167,29 @@ const Profile = {
           ${(() => {
             const diag = (typeof App !== 'undefined' && App.estado?.progresso?.vocab_diagnostico);
             if (diag && diag.confiavel && diag.estimativa_passiva) {
+              const pctAuto = Math.min(100, Math.round((diag.estimativa_passiva / 3000) * 100));
+              const badgeVisual = (typeof UIPrimitives !== 'undefined' && typeof UIPrimitives.renderCircularProgress === 'function')
+                ? UIPrimitives.renderCircularProgress({
+                    value: pctAuto,
+                    max: 100,
+                    size: 68,
+                    strokeWidth: 6,
+                    label: diag.nivel_cefr || 'A1',
+                    tone: 'navy',
+                    ariaLabel: `Nível CEFR ${diag.nivel_cefr || 'A1'} — ${pctAuto}% de autonomia`
+                  })
+                : `<div style="font-size:1.8rem;font-weight:900;color:#FFF;background:linear-gradient(135deg, #1B365D, #0A192F);width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(27,54,93,0.3);flex-shrink:0;">${diag.nivel_cefr || 'A1'}</div>`;
               return `
                 <div style="display:flex;align-items:center;gap:1.25rem;margin:0.75rem 0;">
-                  <div style="font-size:1.8rem;font-weight:900;color:#FFF;background:linear-gradient(135deg, #1B365D, #0A192F);width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(27,54,93,0.3);flex-shrink:0;">
-                    ${diag.nivel_cefr || 'A1'}
-                  </div>
+                  ${badgeVisual}
                   <div>
                     <div style="font-weight:700;font-size:1.05rem;color:var(--cor-inchiostro, #2C1810);">
                       ${diag.estimativa_passiva.toLocaleString()} ${isEn ? 'words recognized' : 'palavras reconhecidas'}
                     </div>
                     <div style="font-size:0.82rem;color:var(--cor-pietra, #5C4D3E);margin-top:2px;">
                       ${isEn
-                        ? `Active production: ~${diag.estimativa_ativa.toLocaleString()} lemmata • ${Math.round((diag.estimativa_passiva / 3000) * 100)}% of autonomy (Laufer 95%)`
-                        : `Produção ativa: ~${diag.estimativa_ativa.toLocaleString()} palavras • ${Math.round((diag.estimativa_passiva / 3000) * 100)}% de autonomia`}
+                        ? `Active production: ~${diag.estimativa_ativa.toLocaleString()} lemmata • ${pctAuto}% of autonomy (Laufer 95%)`
+                        : `Produção ativa: ~${diag.estimativa_ativa.toLocaleString()} palavras • ${pctAuto}% de autonomia`}
                     </div>
                   </div>
                 </div>

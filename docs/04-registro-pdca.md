@@ -246,3 +246,34 @@ Cache SWR `en_swr_stories_v3` → `en_swr_stories_v4` garantiu carregamento imed
 | Pendência `B-08` (`R3: a`) | ℹ️ | Mantida aberta em [05-buracos.md](file:///mnt/c/Users/bruno/Documents/english-autentico/docs/05-buracos.md) (CDN `driver.js` sem SRI já existia em `e1-fechada`) |
 | Service Worker / Migrations | ✅ | `sw.js` `english-v1149`; migrations 100% aditivas e retrocompatíveis com `1.0.0` |
 | Plano de Rollback | ✅ | `git revert --no-commit e24d8e5..HEAD` + bump de `CACHE` em `sw.js` (ex.: `english-v1150-rollback`) |
+
+---
+
+## Ciclo `/auto-process` — Evolução v4 (Início: 2026-12-30 07:22 -03:00)
+
+- **Modo:** `/auto-process` ativado pelo usuário (`/auto-process recomendadas`).
+- **Etapa inicial:** `v4-E1` (UI Primitives inspiradas em `shadcn.io`: *Circular Progress*, *Annotation Text*, *Toggle Tooltip* & Motion Easings).
+- **Decisões adotadas (opções ⭐ recomendadas):** Sem login necessário no `shadcn.io`; Pacote 1 (maior impacto pedagógico/visual) em Vanilla HTML/CSS/JS offline-first com zero dependências externas.
+- **Portões de segurança ativos:** sem `git push`, sem deploy em produção, sem comandos destrutivos. Tag alvo: `v4-e1-fechada`.
+
+### Fechamento Etapa `v4-E1` (`/check` + `/act` → tag `v4-e1-fechada`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Sintaxe JS (`node --check`) | ✅ | `SYNTAX_OK` em `ui_primitives.js`, `coverage_meter.js`, `diagnostico.js`, `profile.js`, `grammar.js`, `quiz.js`, `songs.js`, `stories/translator.js` |
+| Scan de segurança (`eval` / `new Function` / segredos) | ✅ | `SECURITY_SCAN_CLEAN` |
+| Suíte `npm test` (regressão + `v4_e1_ui_primitives.test.js` + `pwa_integrity.test.js`) | ✅ | `271/271` + `10/10` (`vocab.test.js`), `0` falhas |
+| Tokens CSS `--ease-*` & `window.UIPrimitives` | ✅ | QA ao vivo `http://localhost:8091/?cb=1158`: 4 tokens presentes em `:root`, zero erros |
+| `#songs` (`Circular Progress` + `Toggle Tooltip`) | ✅ | `.ui-cp[role="progressbar"]` (`38×38px`); `.unlock-chip` e `.can-word-interactive` abrem `#ui-toggle-tooltip` 100% dentro da viewport em `1280×800` e `390×844` (`right <= innerWidth`, `bottom <= innerHeight`), `aria-expanded` `"true"→"false"` no `Escape`, `0` overflow |
+| `#grammar` (`Annotation Text`) | ✅ | 2 SVGs `.ui-annot-svg` visíveis no Desafio Indutivo da Lição 1 (`1280×800` e `390×844`), `0` overflow |
+| `#quiz` (`Correction Diff` + `#quiz-feedback`) | ✅ | Revalidação `?cb=1159`: `#quiz-feedback` visível com `.ui-annot-diff` (`s.ui-annot-strike` + `mark.ui-annot-underline` + 2 SVGs visíveis), `gapBelowFb = 16px` (desktop) / `13px` (mobile), `0` overlap, `0` overflow, limpo e ocultado ao avançar para Pergunta 2 |
+| `#profile` (claro/escuro) + Diagnóstico CEFR | ✅ | `#profilo-card-espelho` sem overflow em 4 combinações (`1280×800` e `390×844`, claro/escuro); modal `#modal-diagnostico-vocab` (62 itens) abre e fecha sem erros |
+| Console / Rede | ✅ | `0` console errors, `0` HTTP `>= 400` |
+| Service Worker & Rollback | ✅ | `sw.js` `english-v1159`; rollback via `git revert --no-commit v4-e1-fechada~1..v4-e1-fechada` + bump de `CACHE` |
+
+**5 Porquês (bug `#quiz-feedback` ausente detectado no QA ao vivo de `v4-E1`):**
+1. Por que `.ui-annot-diff` não apareceu na 1ª verificação ao vivo de `#quiz`? Porque `if (feedback)` em `Quiz.verificarDigitacao()` avaliou como `null`.
+2. Por que `document.getElementById('quiz-feedback')` retornou `null`? Porque o elemento não existia em `index.html` nem era criado em `_injetarDirectTypingDOM()`.
+3. Por que os testes unitários anteriores não pegaram? Porque `tests/cognitive_friction_en.test.js` testava `ProductionValidator` e `Quiz.alternarModo()` sem verificar o DOM de feedback.
+4. Por que isso importava além da nova primitiva? Porque impedia também todo o feedback textual e diagnóstico morfológico do Modo Sem Rede no navegador real.
+5. **Ação corretiva:** adicionado `<div id="quiz-feedback" ...>` em `index.html`, criação defensiva em `Quiz._injetarDirectTypingDOM()` + `verificarDigitacao()`, limpeza em `mostrarPergunta()` e troca de modo, bump `sw.js` `english-v1159`, novo teste em `tests/v4_e1_ui_primitives.test.js` e revalidação ao vivo `PASS`.
