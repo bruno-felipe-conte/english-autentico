@@ -90,7 +90,15 @@ flowchart TD
 | **`Flashcards.setAdvancedSettings` / `en_fsrs_revlog`** | Lê `localStorage['en_fc_adv_settings']` | Síncrono; `0ms` só se `fastMode===true` | Aditivo (`en_fc_adv_settings`, `en_fsrs_revlog` máx. 2000) | `js/flashcards.js` | Preserva `card.history.slice(-5)` (`fsrs_integrity.test.js`) |
 | **`ByokAI` selo offline explícito** | `this.hasKey()` | Síncrono | Sem alteração de schema | `js/byok_ai.js` | Mantém isolamento BYOK |
 
-## 9. Task List Atômica (`v2-E1`..`v2-E5` fechadas · `v3-E1` atual)
+## 9. Tabela das 5 Fronteiras — Etapa `v3-E3` (`SyncEngine` *Local-First*)
+
+| Operação | **Leitura** | **Tempo** | **Estado** | **Módulo** | **Ciclo** |
+|---|---|---|---|---|---|
+| **`SyncEngine.mergeStates(a, b)`** | Recebe 2 snapshots JSON compatíveis com backup v4 | Síncrono O(n); puro e idempotente | Não muta `localStorage` nem os argumentos | `js/sync_engine.js` | Reutilizado por `Profile._restaurarBackup`, Código e Gist |
+| **`encodeTransferCode` / `importTransferCode`** | Lê `collectSnapshot()` (sem chaves BYOK/token) | Síncrono | Aplica merge seguro aditivo no `localStorage` | `js/sync_engine.js` | Offline 100% |
+| **`syncWithGist`** | Token PAT em `sessionStorage['en_sync_token']` (padrão) ou `localStorage` (opt-in) | Fetch HTTPS `api.github.com` com timeout `15s` | Atualiza `en_sync_last_at`; nunca exporta token | `js/sync_engine.js` | CSP `connect-src` explícita |
+
+## 10. Task List Atômica (`v2-E1`..`v3-E2` fechadas · `v3-E3` atual)
 1. **[T1]** Popular `data/temple-36.json` (20 palavras B2) + corrigir `TEMPLO_NIVEL_MINIMO[36] = 7`, interpolação `{a}/{b}` em `js/app/templos.js` e `/ 50` dinâmico em `js/profile.js`.
 2. **[T2]** WCAG 2.2 AA & Tipografia em `index.html`, `css/variables.css`, `css/english.css`, `css/header.css` e `css/components.css` (remover `user-scalable=no`, consolidar `Inter` + `Lora`, remover sobrescrita dark mode em `english.css`, corrigir contraste `.onb-card h3`, remover textos italianos residuais em HTML e `ia-box-livro`).
 3. **[T3]** Coerência PT/EN e bugs em `js/profile.js`, `js/i18n.js`, `data/locales/pt-BR.json`, `data/locales/en-US.json`, `js/notificacoes.js` e `js/pronunciation.js`.

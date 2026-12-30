@@ -194,6 +194,19 @@ No rascunho inicial de `HabitEngine`, cogitou-se `iniciarRevisaoGeral()`, mas a 
 Bloco `if (starter)` havia sido inserido antes da declaração de `alertHtml`. Movê-lo para logo após `alertHtml` corrigiu o erro e garantiu que alertas compassivos (Anti-Avalanche / Streak Repair) também apareçam no Modo Primeiros Passos.
 
 **Rollback:** tag anotada `v3-e2-fechada`.
+
+### Fechamento Etapa `v3-E3` (`/check` + `/act` → tag `v3-e3-fechada`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Sintaxe JS (`sync_engine.js`, `profile.js`) & Scan | ✅ | `0` erros, `SECURITY SCAN CLEAN` |
+| Suíte `npm test` | ✅ | `252/252` + `10/10` (`vocab.test.js`) — inclui `tests/v3_e3_sync_merge.test.js` (`4/4`) |
+| QA ao vivo (`http://localhost:8089/?cb=1153#profile`, `1280×800` e `390×844`) | ✅ | `#sync-profile-card` visível, código `EA3:...` gerado e mesclado com sucesso (`✅ Merge concluído! 0 cards FSRS · 30 XP preservados.`), Gist `type="password"` + `sessionStorage` padrão, `0` overflow, `0` console errors, `0` HTTP `>= 400` |
+
+**5 Porquês (prevenção de perda de dados e vazamento de token):**
+Exclusão explícita via `FORBIDDEN_KEYS` em `SyncEngine.collectSnapshot()`, merge determinístico idempotente conectado em `Profile._restaurarBackup()` e token PAT em `sessionStorage` por padrão garantem segurança LGPD sem backend próprio.
+
+**Rollback:** tag anotada `v3-e3-fechada`.
 | Pendência `B-08` (`R3: a`) | ℹ️ | Mantida aberta em [05-buracos.md](file:///mnt/c/Users/bruno/Documents/english-autentico/docs/05-buracos.md) (CDN `driver.js` sem SRI já existia em `e1-fechada`) |
 | Service Worker / Migrations | ✅ | `sw.js` `english-v1149`; migrations 100% aditivas e retrocompatíveis com `1.0.0` |
 | Plano de Rollback | ✅ | `git revert --no-commit e24d8e5..HEAD` + bump de `CACHE` em `sw.js` (ex.: `english-v1150-rollback`) |

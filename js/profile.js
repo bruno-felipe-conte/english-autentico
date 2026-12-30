@@ -258,6 +258,9 @@ const Profile = {
         <!-- Camada Híbrida Opcional BYOK (Roleplay & Gerador i+1) -->
         ${(typeof ByokAI !== 'undefined' && typeof ByokAI.renderProfileCard === 'function') ? ByokAI.renderProfileCard() : ''}
 
+        <!-- Sync Local-First Opt-In & Merge Determinístico (v3-E3) -->
+        ${(typeof SyncEngine !== 'undefined' && typeof SyncEngine.renderProfileCard === 'function') ? SyncEngine.renderProfileCard() : ''}
+
       </div>`;
 
     // Render conquistas badges
@@ -542,8 +545,20 @@ const Profile = {
   },
 
   // ── Importar backup ───────────────────────────────────────
-  _restaurarBackup(backup) {
+  _restaurarBackup(backup, opts = { merge: true }) {
     if (!backup.versao || !backup.progresso) throw new Error(I18n.t('prof_erro_formato'));
+
+    if (opts && opts.merge !== false && typeof SyncEngine !== 'undefined' && typeof SyncEngine.mergeStates === 'function') {
+      const merged = SyncEngine.mergeStates(SyncEngine.collectSnapshot(), backup);
+      SyncEngine.applyMergedSnapshot(merged);
+      if (typeof App !== 'undefined' && typeof App.notificar === 'function') {
+        App.notificar('notif_backup_imp', 'sucesso');
+      }
+      if (typeof window !== 'undefined' && window.location && typeof window.location.reload === 'function') {
+        setTimeout(() => window.location.reload(), 1200);
+      }
+      return;
+    }
 
     if (backup.progresso)         localStorage.setItem('en_progress',         JSON.stringify(backup.progresso));
     if (backup.flashcards)        localStorage.setItem('en_flashcards',        JSON.stringify(backup.flashcards));

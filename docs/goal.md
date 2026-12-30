@@ -1,11 +1,11 @@
-# Meta da Etapa `v3-E2` — Modo Primeiros Passos (A1–A2, 14 dias sem jargão) vs. Modo Completo
+# Meta da Etapa `v3-E3` — Sync *Local-First* Opt-In com *Merge* Determinístico & Proteção iOS
 
-**Objetivo (1 frase):** Desacoplar a tela inicial por maturidade (`RF-21`): oferecer ao iniciante uma trilha guiada limpa de 14 dias sem siglas técnicas (`FSRS-5`, `CEFR`, `Laufer 95%`, `Abbott`, `i+1`, `BYOK`), mantendo acesso livre em 1 clique ao **Modo Completo**.
+**Objetivo (1 frase):** Resolver o atrito #1 do MiroFish (consenso 8/8): eliminar perda/sobrescrita de progresso com **merge determinístico** em backups JSON, **código de transferência entre aparelhos** sem conta, **sync opt-in via GitHub Gist privado** e **alerta preventivo no iOS Safari** — mantendo zero backend próprio e isolamento absoluto de segredos (`en_byok_key`, `en_byok_config`, `en_sync_token`).
 
 ## Resultados Mensuráveis
 | Métrica | Valor-Alvo | Como Medir |
 |---|---|---|
-| Zero jargão no Modo Primeiros Passos | Hero oculta `FSRS-5`, `i+1`, `Laufer`, `Abbott`, `CEFR`, `BYOK`; `body.starter-mode` recolhe `#banner-diagnostico-cefr` e `#temples-grid` | `tests/v3_e2_starter_mode.test.js` + QA ao vivo |
-| Trilha guiada de 3 passos | Modal `#starter-session-modal`: 3 palavras c/ áudio → 1 frase fácil interativa → micro-revisão 3 toques → celebração + `primeiros_passos_dia++` | `tests/v3_e2_starter_mode.test.js` + QA ao vivo |
-| Alternador livre 1-toque | `HabitEngine.setStarterMode(bool)` alterna instantaneamente entre `🌱 Primeiros Passos` e `🧭 Modo Completo` sem trancar conteúdo | `tests/v3_e2_starter_mode.test.js` + QA ao vivo |
-| Regressão & PWA | `node --check` 0 erros, `npm test` 100% verde, `sw.js` `english-v1152` íntegro | `npm test` + QA ao vivo |
+| Merge determinístico (`RF-22`) | `SyncEngine.mergeStates()` idempotente; preserva maior XP/nível, união de arrays, card FSRS mais recente e `Math.max` no diário | `tests/v3_e3_sync_merge.test.js` |
+| Isolamento de segredos (`RNF-10`) | `collectSnapshot()` e `encodeTransferCode()` nunca incluem `en_byok_key`, `en_byok_config` ou `en_sync_token`; token Gist em `sessionStorage` por padrão | `tests/v3_e3_sync_merge.test.js` |
+| Sync Gist + Código + iOS (`RF-22`) | Transferência via código funciona offline; `syncWithGist()` com pull→merge→push (mockado); banner iOS Safari após >3 dias sem backup | `tests/v3_e3_sync_merge.test.js` + QA ao vivo |
+| CSP & PWA (`RNF-11`, `RNF-09`) | `connect-src` adiciona apenas `https://api.github.com` sem wildcards; `sw.js` `english-v1153` íntegro | `tests/pwa_integrity.test.js` + `tests/v3_e3_sync_merge.test.js` |
