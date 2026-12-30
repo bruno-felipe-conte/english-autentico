@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/quiz.css?v=1125">
   <link rel="stylesheet" href="css/vocab.css?v=1125">
   <link rel="stylesheet" href="css/stories.css?v=1125">
-  <link rel="stylesheet" href="css/english.css?v=1147">
+  <link rel="stylesheet" href="css/english.css?v=1156">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -249,8 +249,10 @@
                 <select id="flashcard-temple-select" onchange="Flashcards.init(this.value === 'custom' || this.value === 'phrasal' ? this.value : parseInt(this.value))">
                   <option value="" data-i18n="fc_selecionar_templo">-- Selecionar templo --</option>
                 </select>
-                <button type="button" class="btn-secondario" onclick="if(typeof ContentImporter!=='undefined')ContentImporter.openModal('anki')" title="Importar baralho Anki (.tsv / .txt)" style="white-space:nowrap;padding:0.35rem 0.55rem;font-size:0.78rem">📥 Anki</button>
-                <button class="btn-ia-add" onclick="IAImport.abrir('vocab', 'flashcard')" title="Criar novos Flashcards com IA" style="margin-left:auto;white-space:nowrap;padding:0.35rem 0.65rem;font-size:0.78rem">🤖 via IA</button>
+                <div class="fc-import-actions">
+                  <button type="button" class="btn-secondario" onclick="if(typeof ContentImporter!=='undefined')ContentImporter.openModal('anki')" title="Importar baralho Anki (.tsv / .txt)">📥 Anki</button>
+                  <button type="button" class="btn-ia-add" onclick="IAImport.abrir('vocab', 'flashcard')" title="Criar novos Flashcards com IA">🤖 via IA</button>
+                </div>
               </div>
 
               <p class="selector-helper" id="selector-helper" data-i18n="fc_escolha_vocab">Escolha um conjunto de vocabulário para estudar</p>
@@ -743,7 +745,7 @@
   <script defer src="js/diagnostico.js?v=1139"></script>
   <script defer src="js/coverage_meter.js?v=1139"></script>
   <script defer src="js/ebbinghaus.js?v=1137"></script>
-  <script defer src="js/flashcards.js?v=1150"></script>
+  <script defer src="js/flashcards.js?v=1157"></script>
   <script defer src="js/quiz.js?v=1138"></script>
   <script defer src="js/vocab.js?v=1138"></script>
   <script defer src="js/heatmap.js?v=1125"></script>

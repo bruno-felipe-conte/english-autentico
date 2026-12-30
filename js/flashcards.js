@@ -555,6 +555,16 @@ const Flashcards = {
 
     const cardEl = document.getElementById('flashcard');
     if (cardEl) { cardEl.classList.remove('virado'); cardEl.style.display = ''; }
+    const deckStack = document.getElementById('flashcard-deck-stack');
+    if (deckStack) deckStack.style.display = '';
+    const toolbelt = document.querySelector ? document.querySelector('#sec-flashcards .fc-toolbelt') : null;
+    if (toolbelt) toolbelt.style.display = '';
+    const stageEl = document.querySelector ? document.querySelector('#sec-flashcards .fc-studio-stage') : null;
+    if (stageEl && stageEl.classList) stageEl.classList.remove('fc-stage-finished');
+    const resumoHide = document.getElementById('flashcard-resumo');
+    if (resumoHide) resumoHide.style.display = 'none';
+    const vazioHide = document.getElementById('flashcard-vazio');
+    if (vazioHide) vazioHide.style.display = 'none';
 
     const actions = document.getElementById('card-actions');
     if (actions) actions.style.display = 'none';
@@ -1053,15 +1063,21 @@ const Flashcards = {
   // ── Empty / all-done state ────────────────────────────────
   mostrarVazio() {
     this._limparReversoInput();
-    const cardEl  = document.getElementById('flashcard');
-    const actions = document.getElementById('card-actions');
-    const vazio   = document.getElementById('flashcard-vazio');
-    const resumo  = document.getElementById('flashcard-resumo');
-    const info    = document.getElementById('card-info');
+    const cardEl    = document.getElementById('flashcard');
+    const deckStack = document.getElementById('flashcard-deck-stack');
+    const toolbelt  = document.querySelector ? document.querySelector('#sec-flashcards .fc-toolbelt') : null;
+    const stageEl   = document.querySelector ? document.querySelector('#sec-flashcards .fc-studio-stage') : null;
+    const actions   = document.getElementById('card-actions');
+    const vazio     = document.getElementById('flashcard-vazio');
+    const resumo    = document.getElementById('flashcard-resumo');
+    const info      = document.getElementById('card-info');
 
-    if (cardEl)  cardEl.style.display  = 'none';
-    if (actions) actions.style.display = 'none';
-    if (info)    info.textContent      = '';
+    if (cardEl)    cardEl.style.display    = 'none';
+    if (deckStack) deckStack.style.display = 'none';
+    if (toolbelt)  toolbelt.style.display  = 'none';
+    if (stageEl && stageEl.classList) stageEl.classList.add('fc-stage-finished');
+    if (actions)   actions.style.display   = 'none';
+    if (info)      info.textContent        = '';
 
     const total = this.sessaoStats
       ? (this.sessaoStats.again + this.sessaoStats.hard + this.sessaoStats.good + this.sessaoStats.easy)

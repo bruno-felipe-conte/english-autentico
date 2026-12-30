@@ -2583,6 +2583,31 @@ body.dark-mode .cloze-studio-box {
   align-items: center;
 }
 
+.fc-studio-stage.fc-stage-finished {
+  justify-content: flex-start;
+}
+
+.fc-studio-stage.fc-stage-finished #flashcard-resumo,
+.fc-studio-stage.fc-stage-finished #flashcard-vazio {
+  margin-top: 0;
+  width: 100%;
+  max-width: 600px;
+}
+
+.fc-import-actions {
+  display: flex;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.fc-import-actions > button {
+  flex: 1;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0.38rem 0.6rem;
+  font-size: 0.78rem;
+}
+
 @media (max-width: 1023px) {
   .fc-studio-sidebar {
     display: contents;
@@ -2644,7 +2669,7 @@ body.dark-mode .cloze-studio-box {
 
   .fc-studio-sidebar .card-selecao-templo select {
     width: 100%;
-    font-family: 'Cinzel', serif;
+    font-family: var(--fonte-titulo);
     font-size: 0.88rem;
     font-weight: 600;
     color: var(--cor-veneziano-escuro);

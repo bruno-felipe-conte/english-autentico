@@ -6,7 +6,7 @@
 //   • Google Fonts   → stale-while-revalidate (cached after 1st load)
 // ============================================================
 
-const CACHE = 'english-v1155';
+const CACHE = 'english-v1157';
 
 // All critical assets required for 100% offline functionality
 const STATIC = [
@@ -27,7 +27,7 @@ const STATIC = [
   './css/stories.css',
   './css/stories.css?v=1125',
   './css/english.css',
-  './css/english.css?v=1147',
+  './css/english.css?v=1156',
   './css/components.css',
   './css/components.css?v=1148',
   './css/phrasal_verbs.css',
@@ -70,7 +70,7 @@ const STATIC = [
   './js/pronunciation.js?v=1150',
   './js/ebbinghaus.js',
   './js/ebbinghaus.js?v=1137',
-  './js/flashcards.js?v=1150',
+  './js/flashcards.js?v=1157',
   './js/grammar.js?v=1148b',
   './js/phrasal_verbs.js',
   './js/phrasal_verbs.js?v=1129',
