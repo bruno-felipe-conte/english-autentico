@@ -106,7 +106,14 @@ flowchart TD
 | **`parseAnkiTsv`** | Exportação `\t` ou `;` (ignora `#`, limpa cloze e HTML) | Síncrono | Deduplica case-insensitive | `js/content_importer.js` | Aditivo em `en_vocab_custom` |
 | **`openModal(tab)`** | Aba `'texto' \| 'srt' \| 'anki'` | Síncrono; `FileReader` local | Zero envio à rede | `js/content_importer.js` | Botões em `#stories` e `#flashcards` |
 
-## 11. Task List Atômica (`v2-E1`..`v3-E3` fechadas · `v3-E4` atual)
+## 11. Tabela das 5 Fronteiras — Etapa `v3-E5` (Corpus `A1–C2` & Roleplay Ramificado)
+
+| Operação | **Leitura** | **Tempo** | **Estado** | **Módulo** | **Ciclo** |
+|---|---|---|---|---|---|
+| **Corpus `data/stories.json` (`32` histórias)** | `StoriesLoader` via `en_swr_stories_v4` + fetch network-first | Assíncrono SWR | Aditivo (`stor_015..stor_032`) | `data/stories.json` + `js/stories/loader.js` | `CoverageMeter` e filtro `C1`/`C2` prontos |
+| **`ByokAI.SCENARIOS` (8 cenários) + `_avaliarRespostaLocal`** | Lê `scenario.branches` (match de keywords) | Síncrono | Preserva os 4 IDs originais (`v2-E5`) | `js/byok_ai.js` | Fallback offline mais natural, sem BYOK obrigatório |
+
+## 12. Task List Atômica (`v2-E1`..`v3-E4` fechadas · `v3-E5` atual)
 1. **[T1]** Popular `data/temple-36.json` (20 palavras B2) + corrigir `TEMPLO_NIVEL_MINIMO[36] = 7`, interpolação `{a}/{b}` em `js/app/templos.js` e `/ 50` dinâmico em `js/profile.js`.
 2. **[T2]** WCAG 2.2 AA & Tipografia em `index.html`, `css/variables.css`, `css/english.css`, `css/header.css` e `css/components.css` (remover `user-scalable=no`, consolidar `Inter` + `Lora`, remover sobrescrita dark mode em `english.css`, corrigir contraste `.onb-card h3`, remover textos italianos residuais em HTML e `ia-box-livro`).
 3. **[T3]** Coerência PT/EN e bugs em `js/profile.js`, `js/i18n.js`, `data/locales/pt-BR.json`, `data/locales/en-US.json`, `js/notificacoes.js` e `js/pronunciation.js`.

@@ -2050,6 +2050,1816 @@
           ]
         }
       ]
+    },
+    {
+      "id": "stor_015",
+      "titulo": "At the Bus Stop",
+      "titulo_pt": "No Ponto de Ônibus",
+      "nivel": "A1",
+      "icone": "🚌",
+      "autor": "English Autentico",
+      "tema": "commuting",
+      "descricao": "A quick morning conversation while waiting for the city bus.",
+      "descricao_pt": "Uma conversa rápida pela manhã enquanto espera o ônibus.",
+      "xp_recompensa": 80,
+      "testo": [
+        {
+          "id": "stor_015_p1",
+          "ingles": "It is seven thirty in the morning, and I am at the bus stop.",
+          "portugues": "São sete e meia da manhã, e estou no ponto de ônibus.",
+          "vocabulario": [
+            {
+              "ingles": "bus stop",
+              "traducao_portugues": "ponto de ônibus",
+              "ipa": "/bʌs stɑːp/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "morning",
+              "traducao_portugues": "manhã",
+              "ipa": "/ˈmɔːrnɪŋ/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_015_p2",
+          "ingles": "The air is cool today. I have my backpack and a cup of hot coffee.",
+          "portugues": "O ar está fresco hoje. Estou com minha mochila e um copo de café quente.",
+          "vocabulario": [
+            {
+              "ingles": "backpack",
+              "traducao_portugues": "mochila",
+              "ipa": "/ˈbækpæk/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "cool",
+              "traducao_portugues": "fresco",
+              "ipa": "/kuːl/",
+              "categoria": "adjective"
+            }
+          ]
+        },
+        {
+          "id": "stor_015_p3",
+          "ingles": "A man next to me looks at his watch. \"Is the downtown bus late?\" he asks.",
+          "portugues": "Um homem ao meu lado olha para o relógio. \"O ônibus para o centro está atrasado?\" ele pergunta.",
+          "vocabulario": [
+            {
+              "ingles": "watch",
+              "traducao_portugues": "relógio de pulso",
+              "ipa": "/wɑːtʃ/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "late",
+              "traducao_portugues": "atrasado",
+              "ipa": "/leɪt/",
+              "categoria": "adjective"
+            }
+          ]
+        },
+        {
+          "id": "stor_015_p4",
+          "ingles": "I smile and check my phone. \"It arrives in three minutes,\" I answer.",
+          "portugues": "Eu sorrio e olho meu celular. \"Ele chega em três minutos\", respondo.",
+          "vocabulario": [
+            {
+              "ingles": "arrives",
+              "traducao_portugues": "chega",
+              "ipa": "/əˈraɪvz/",
+              "categoria": "verb"
+            },
+            {
+              "ingles": "minutes",
+              "traducao_portugues": "minutos",
+              "ipa": "/ˈmɪnɪts/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_015_p5",
+          "ingles": "The bus stops in front of us. We get on together and say good morning to the driver.",
+          "portugues": "O ônibus para na nossa frente. Subimos juntos e damos bom dia ao motorista.",
+          "vocabulario": [
+            {
+              "ingles": "get on",
+              "traducao_portugues": "entrar/subir",
+              "ipa": "/ɡɛt ɑːn/",
+              "categoria": "phrasal verb"
+            },
+            {
+              "ingles": "driver",
+              "traducao_portugues": "motorista",
+              "ipa": "/ˈdraɪvər/",
+              "categoria": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_016",
+      "titulo": "Dinner With Friends",
+      "titulo_pt": "Jantar com Amigos",
+      "nivel": "A1",
+      "icone": "🍝",
+      "autor": "English Autentico",
+      "tema": "food",
+      "descricao": "Making simple plans to cook dinner at home with two friends.",
+      "descricao_pt": "Combinando um jantar simples em casa com dois amigos.",
+      "xp_recompensa": 80,
+      "testo": [
+        {
+          "id": "stor_016_p1",
+          "ingles": "Friday night is my favorite time of the week.",
+          "portugues": "Sexta à noite é meu momento favorito da semana.",
+          "vocabulario": [
+            {
+              "ingles": "favorite",
+              "traducao_portugues": "favorito",
+              "ipa": "/ˈfeɪvərɪt/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "week",
+              "traducao_portugues": "semana",
+              "ipa": "/wiːk/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_016_p2",
+          "ingles": "My friends Carla and Ben come to my kitchen at seven o'clock.",
+          "portugues": "Meus amigos Carla e Ben vêm à minha cozinha às sete horas.",
+          "vocabulario": [
+            {
+              "ingles": "kitchen",
+              "traducao_portugues": "cozinha",
+              "ipa": "/ˈkɪtʃən/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "friends",
+              "traducao_portugues": "amigos",
+              "ipa": "/frɛndz/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_016_p3",
+          "ingles": "Ben buys fresh tomatoes, pasta, and cheese at the corner store.",
+          "portugues": "Ben compra tomates frescos, macarrão e queijo na loja da esquina.",
+          "vocabulario": [
+            {
+              "ingles": "fresh",
+              "traducao_portugues": "fresco",
+              "ipa": "/frɛʃ/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "corner store",
+              "traducao_portugues": "mercadinho/loja da esquina",
+              "ipa": "/ˈkɔːrnər stɔːr/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_016_p4",
+          "ingles": "We cook together, listen to music, and laugh a lot.",
+          "portugues": "Cozinhamos juntos, ouvimos música e rimos muito.",
+          "vocabulario": [
+            {
+              "ingles": "together",
+              "traducao_portugues": "juntos",
+              "ipa": "/təˈɡɛðər/",
+              "categoria": "adverb"
+            },
+            {
+              "ingles": "laugh",
+              "traducao_portugues": "rir",
+              "ipa": "/læf/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_016_p5",
+          "ingles": "After dinner, we wash the dishes and plan our next weekend.",
+          "portugues": "Depois do jantar, lavamos a louça e planejamos o próximo fim de semana.",
+          "vocabulario": [
+            {
+              "ingles": "wash the dishes",
+              "traducao_portugues": "lavar a louça",
+              "ipa": "/wɑːʃ ðə ˈdɪʃɪz/",
+              "categoria": "expression"
+            },
+            {
+              "ingles": "weekend",
+              "traducao_portugues": "fim de semana",
+              "ipa": "/ˈwiːkɛnd/",
+              "categoria": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_017",
+      "titulo": "A Rainy Day in Seattle",
+      "titulo_pt": "Um Dia Chuvoso em Seattle",
+      "nivel": "A2",
+      "icone": "☔",
+      "autor": "English Autentico",
+      "tema": "travel",
+      "descricao": "How an unexpected rainstorm turned into a cozy bookstore afternoon.",
+      "descricao_pt": "Como uma chuva inesperada virou uma tarde acolhedora em uma livraria.",
+      "xp_recompensa": 90,
+      "testo": [
+        {
+          "id": "stor_017_p1",
+          "ingles": "I planned to spend Saturday hiking near Seattle, but the weather changed fast.",
+          "portugues": "Eu planejei passar o sábado fazendo trilha perto de Seattle, mas o tempo mudou rápido.",
+          "vocabulario": [
+            {
+              "ingles": "hiking",
+              "traducao_portugues": "trilha/caminhada",
+              "ipa": "/ˈhaɪkɪŋ/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "weather",
+              "traducao_portugues": "clima/tempo",
+              "ipa": "/ˈwɛðər/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_017_p2",
+          "ingles": "Heavy rain started while I was still having breakfast at the hotel.",
+          "portugues": "Uma chuva forte começou enquanto eu ainda tomava café no hotel.",
+          "vocabulario": [
+            {
+              "ingles": "heavy rain",
+              "traducao_portugues": "chuva forte",
+              "ipa": "/ˈhɛvi reɪn/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "breakfast",
+              "traducao_portugues": "café da manhã",
+              "ipa": "/ˈbrɛkfəst/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_017_p3",
+          "ingles": "Instead of staying in my room, I grabbed an umbrella and walked downtown.",
+          "portugues": "Em vez de ficar no quarto, peguei um guarda-chuva e caminhei até o centro.",
+          "vocabulario": [
+            {
+              "ingles": "instead of",
+              "traducao_portugues": "em vez de",
+              "ipa": "/ɪnˈstɛd əv/",
+              "categoria": "preposition"
+            },
+            {
+              "ingles": "umbrella",
+              "traducao_portugues": "guarda-chuva",
+              "ipa": "/ʌmˈbrɛlə/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_017_p4",
+          "ingles": "Soon I found an old bookstore with wooden shelves and warm lights.",
+          "portugues": "Logo encontrei uma livraria antiga com prateleiras de madeira e luzes aconchegantes.",
+          "vocabulario": [
+            {
+              "ingles": "bookstore",
+              "traducao_portugues": "livraria",
+              "ipa": "/ˈbʊkstɔːr/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "shelves",
+              "traducao_portugues": "prateleiras",
+              "ipa": "/ʃɛlvz/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_017_p5",
+          "ingles": "I bought a short novel and spent two peaceful hours reading by the window.",
+          "portugues": "Comprei um romance curto e passei duas horas tranquilas lendo perto da janela.",
+          "vocabulario": [
+            {
+              "ingles": "novel",
+              "traducao_portugues": "romance",
+              "ipa": "/ˈnɑːvəl/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "peaceful",
+              "traducao_portugues": "tranquilo",
+              "ipa": "/ˈpiːsfəl/",
+              "categoria": "adjective"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_018",
+      "titulo": "The First Week on the Job",
+      "titulo_pt": "A Primeira Semana no Trabalho",
+      "nivel": "A2",
+      "icone": "💼",
+      "autor": "English Autentico",
+      "tema": "work",
+      "descricao": "Learning new routines and asking smart questions during onboarding.",
+      "descricao_pt": "Aprendendo novas rotinas e fazendo boas perguntas na primeira semana.",
+      "xp_recompensa": 90,
+      "testo": [
+        {
+          "id": "stor_018_p1",
+          "ingles": "On my first Monday at the office, I felt both excited and nervous.",
+          "portugues": "Na minha primeira segunda-feira no escritório, me senti animado e nervoso ao mesmo tempo.",
+          "vocabulario": [
+            {
+              "ingles": "excited",
+              "traducao_portugues": "animado",
+              "ipa": "/ɪkˈsaɪtɪd/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "nervous",
+              "traducao_portugues": "nervoso",
+              "ipa": "/ˈnɜːrvəs/",
+              "categoria": "adjective"
+            }
+          ]
+        },
+        {
+          "id": "stor_018_p2",
+          "ingles": "My manager introduced me to the team and showed me our weekly schedule.",
+          "portugues": "Meu gestor me apresentou à equipe e mostrou nossa agenda semanal.",
+          "vocabulario": [
+            {
+              "ingles": "schedule",
+              "traducao_portugues": "agenda/cronograma",
+              "ipa": "/ˈskɛdʒuːl/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "manager",
+              "traducao_portugues": "gestor",
+              "ipa": "/ˈmænɪdʒər/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_018_p3",
+          "ingles": "I wrote down important passwords, names, and shortcuts in a small notebook.",
+          "portugues": "Anotei senhas importantes, nomes e atalhos em um caderno pequeno.",
+          "vocabulario": [
+            {
+              "ingles": "wrote down",
+              "traducao_portugues": "anotei",
+              "ipa": "/roʊt daʊn/",
+              "categoria": "phrasal verb"
+            },
+            {
+              "ingles": "shortcuts",
+              "traducao_portugues": "atalhos",
+              "ipa": "/ˈʃɔːrtkʌts/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_018_p4",
+          "ingles": "At first, I was afraid to ask questions, but my coworkers were very patient.",
+          "portugues": "No começo, eu tinha medo de perguntar, mas meus colegas foram muito pacientes.",
+          "vocabulario": [
+            {
+              "ingles": "coworkers",
+              "traducao_portugues": "colegas de trabalho",
+              "ipa": "/ˈkoʊwɜːrkərz/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "patient",
+              "traducao_portugues": "paciente",
+              "ipa": "/ˈpeɪʃənt/",
+              "categoria": "adjective"
+            }
+          ]
+        },
+        {
+          "id": "stor_018_p5",
+          "ingles": "By Friday afternoon, I finished my first task and finally felt at home.",
+          "portugues": "Na sexta à tarde, terminei minha primeira tarefa e finalmente me senti em casa.",
+          "vocabulario": [
+            {
+              "ingles": "task",
+              "traducao_portugues": "tarefa",
+              "ipa": "/tæsk/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "felt at home",
+              "traducao_portugues": "me senti em casa",
+              "ipa": "/fɛlt æt hoʊm/",
+              "categoria": "expression"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_019",
+      "titulo": "Surviving the Daily Standup",
+      "titulo_pt": "Sobrevivendo à Daily",
+      "nivel": "B1",
+      "icone": "💻",
+      "autor": "English Autentico",
+      "tema": "career",
+      "descricao": "How Lucas moved from reading silently to speaking clearly in team updates.",
+      "descricao_pt": "Como Lucas saiu do silêncio para falar com clareza nas reuniões diárias.",
+      "xp_recompensa": 110,
+      "testo": [
+        {
+          "id": "stor_019_p1",
+          "ingles": "For six months, Lucas could read technical documents easily, yet he froze during every daily standup.",
+          "portugues": "Por seis meses, Lucas lia documentos técnicos com facilidade, mas travava em toda reunião diária.",
+          "vocabulario": [
+            {
+              "ingles": "froze",
+              "traducao_portugues": "travou/congelou",
+              "ipa": "/froʊz/",
+              "categoria": "verb"
+            },
+            {
+              "ingles": "standup",
+              "traducao_portugues": "reunião diária curta",
+              "ipa": "/ˈstændʌp/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_019_p2",
+          "ingles": "Whenever it was his turn, his mind raced and he forgot basic verbs.",
+          "portugues": "Sempre que chegava sua vez, sua mente acelerava e ele esquecia verbos básicos.",
+          "vocabulario": [
+            {
+              "ingles": "whenever",
+              "traducao_portugues": "sempre que",
+              "ipa": "/wɛnˈɛvər/",
+              "categoria": "conjunction"
+            },
+            {
+              "ingles": "raced",
+              "traducao_portugues": "acelerava",
+              "ipa": "/reɪst/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_019_p3",
+          "ingles": "One Sunday, he decided to practice three simple sentences out loud before work: yesterday, today, and blockers.",
+          "portugues": "Num domingo, decidiu praticar três frases simples em voz alta antes do trabalho: ontem, hoje e impedimentos.",
+          "vocabulario": [
+            {
+              "ingles": "out loud",
+              "traducao_portugues": "em voz alta",
+              "ipa": "/aʊt laʊd/",
+              "categoria": "expression"
+            },
+            {
+              "ingles": "blockers",
+              "traducao_portugues": "impedimentos",
+              "ipa": "/ˈblɑːkərz/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_019_p4",
+          "ingles": "He stopped chasing perfect grammar and focused on getting his message across.",
+          "portugues": "Ele parou de perseguir gramática perfeita e focou em passar a mensagem.",
+          "vocabulario": [
+            {
+              "ingles": "getting across",
+              "traducao_portugues": "transmitir/passar ideia",
+              "ipa": "/ˈɡɛtɪŋ əˈkrɔːs/",
+              "categoria": "phrasal verb"
+            },
+            {
+              "ingles": "chasing",
+              "traducao_portugues": "perseguindo",
+              "ipa": "/ˈtʃeɪsɪŋ/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_019_p5",
+          "ingles": "After two weeks, speaking in meetings felt far less intimidating—and his teammates appreciated his clarity.",
+          "portugues": "Depois de duas semanas, falar em reuniões parecia bem menos intimidador — e a equipe valorizou sua clareza.",
+          "vocabulario": [
+            {
+              "ingles": "intimidating",
+              "traducao_portugues": "intimidador",
+              "ipa": "/ɪnˈtɪmɪdeɪtɪŋ/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "clarity",
+              "traducao_portugues": "clareza",
+              "ipa": "/ˈklærəti/",
+              "categoria": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_020",
+      "titulo": "Moving to a Smaller City",
+      "titulo_pt": "Mudando para uma Cidade Menor",
+      "nivel": "B1",
+      "icone": "🏡",
+      "autor": "English Autentico",
+      "tema": "lifestyle",
+      "descricao": "Weighing quieter mornings against big-city convenience.",
+      "descricao_pt": "Pesando manhãs mais tranquilas contra a conveniência da cidade grande.",
+      "xp_recompensa": 110,
+      "testo": [
+        {
+          "id": "stor_020_p1",
+          "ingles": "When remote work became permanent, Maya and Diego started questioning their expensive downtown lease.",
+          "portugues": "Quando o trabalho remoto virou permanente, Maya e Diego começaram a questionar o aluguel caro no centro.",
+          "vocabulario": [
+            {
+              "ingles": "lease",
+              "traducao_portugues": "contrato de aluguel",
+              "ipa": "/liːs/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "questioning",
+              "traducao_portugues": "questionando",
+              "ipa": "/ˈkwɛstʃənɪŋ/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_020_p2",
+          "ingles": "They loved the museums and restaurants nearby, but the traffic and noise wore them down.",
+          "portugues": "Eles adoravam os museus e restaurantes por perto, mas o trânsito e o barulho os desgastavam.",
+          "vocabulario": [
+            {
+              "ingles": "wore down",
+              "traducao_portugues": "desgastavam",
+              "ipa": "/wɔːr daʊn/",
+              "categoria": "phrasal verb"
+            },
+            {
+              "ingles": "nearby",
+              "traducao_portugues": "por perto",
+              "ipa": "/ˌnɪrˈbaɪ/",
+              "categoria": "adverb"
+            }
+          ]
+        },
+        {
+          "id": "stor_020_p3",
+          "ingles": "After visiting a college town two hours away, they noticed how much slower the pace felt.",
+          "portugues": "Depois de visitar uma cidade universitária a duas horas dali, notaram como o ritmo parecia mais leve.",
+          "vocabulario": [
+            {
+              "ingles": "pace",
+              "traducao_portugues": "ritmo",
+              "ipa": "/peɪs/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "noticed",
+              "traducao_portugues": "notaram",
+              "ipa": "/ˈnoʊtɪst/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_020_p4",
+          "ingles": "Moving wasn't effortless—they missed old friends and had to build new routines from scratch.",
+          "portugues": "A mudança não foi sem esforço — sentiram falta de velhos amigos e criaram novas rotinas do zero.",
+          "vocabulario": [
+            {
+              "ingles": "effortless",
+              "traducao_portugues": "sem esforço",
+              "ipa": "/ˈɛfərtləs/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "from scratch",
+              "traducao_portugues": "do zero",
+              "ipa": "/frʌm skrætʃ/",
+              "categoria": "expression"
+            }
+          ]
+        },
+        {
+          "id": "stor_020_p5",
+          "ingles": "Still, waking up to birds instead of sirens reminded them why they took the leap.",
+          "portugues": "Ainda assim, acordar com pássaros em vez de sirenes lembrou por que deram esse passo.",
+          "vocabulario": [
+            {
+              "ingles": "sirens",
+              "traducao_portugues": "sirenes",
+              "ipa": "/ˈsaɪrənz/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "took the leap",
+              "traducao_portugues": "deram o passo/arriscaram",
+              "ipa": "/tʊk ðə liːp/",
+              "categoria": "expression"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_021",
+      "titulo": "The Power of Two-Minute Habits",
+      "titulo_pt": "O Poder dos Hábitos de Dois Minutos",
+      "nivel": "B1",
+      "icone": "⏱️",
+      "autor": "English Autentico",
+      "tema": "habits",
+      "descricao": "Why lowering the daily floor keeps motivation alive on hard days.",
+      "descricao_pt": "Por que reduzir o mínimo diário mantém a constância nos dias difíceis.",
+      "xp_recompensa": 110,
+      "testo": [
+        {
+          "id": "stor_021_p1",
+          "ingles": "Every January, millions of people promise to study English for an hour a day.",
+          "portugues": "Todo janeiro, milhões de pessoas prometem estudar inglês por uma hora por dia.",
+          "vocabulario": [
+            {
+              "ingles": "promise",
+              "traducao_portugues": "prometem",
+              "ipa": "/ˈprɑːmɪs/",
+              "categoria": "verb"
+            },
+            {
+              "ingles": "hour",
+              "traducao_portugues": "hora",
+              "ipa": "/ˈaʊər/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_021_p2",
+          "ingles": "By the third week, one late shift or tired evening breaks the streak and triggers guilt.",
+          "portugues": "Na terceira semana, um turno longo ou noite cansativa quebra a sequência e gera culpa.",
+          "vocabulario": [
+            {
+              "ingles": "triggers",
+              "traducao_portugues": "dispara/gera",
+              "ipa": "/ˈtrɪɡərz/",
+              "categoria": "verb"
+            },
+            {
+              "ingles": "guilt",
+              "traducao_portugues": "culpa",
+              "ipa": "/ɡɪlt/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_021_p3",
+          "ingles": "A smarter rule is to shrink the habit until it feels almost impossible to skip.",
+          "portugues": "Uma regra mais inteligente é encolher o hábito até parecer quase impossível pular.",
+          "vocabulario": [
+            {
+              "ingles": "shrink",
+              "traducao_portugues": "encolher/reduzir",
+              "ipa": "/ʃrɪŋk/",
+              "categoria": "verb"
+            },
+            {
+              "ingles": "skip",
+              "traducao_portugues": "pular",
+              "ipa": "/skɪp/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_021_p4",
+          "ingles": "Two focused minutes on a busy day keeps your identity as a learner intact.",
+          "portugues": "Dois minutos focados em um dia corrido mantêm intacta sua identidade de aprendiz.",
+          "vocabulario": [
+            {
+              "ingles": "focused",
+              "traducao_portugues": "focado",
+              "ipa": "/ˈfoʊkəst/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "intact",
+              "traducao_portugues": "intacto",
+              "ipa": "/ɪnˈtækt/",
+              "categoria": "adjective"
+            }
+          ]
+        },
+        {
+          "id": "stor_021_p5",
+          "ingles": "On energetic days, those two minutes naturally turn into twenty.",
+          "portugues": "Nos dias com energia, esses dois minutos naturalmente viram vinte.",
+          "vocabulario": [
+            {
+              "ingles": "naturally",
+              "traducao_portugues": "naturalmente",
+              "ipa": "/ˈnætʃərəli/",
+              "categoria": "adverb"
+            },
+            {
+              "ingles": "turn into",
+              "traducao_portugues": "se transformam em",
+              "ipa": "/tɜːrn ˈɪntuː/",
+              "categoria": "phrasal verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_022",
+      "titulo": "Navigating Difficult Feedback",
+      "titulo_pt": "Lidando com Feedback Difícil",
+      "nivel": "B2",
+      "icone": "🧭",
+      "autor": "English Autentico",
+      "tema": "leadership",
+      "descricao": "Turning blunt criticism into actionable growth during performance reviews.",
+      "descricao_pt": "Transformando críticas diretas em crescimento prático em avaliações.",
+      "xp_recompensa": 130,
+      "testo": [
+        {
+          "id": "stor_022_p1",
+          "ingles": "Receiving constructive criticism rarely feels pleasant, especially when you invested weeks into a project.",
+          "portugues": "Receber críticas construtivas raramente é agradável, sobretudo quando você investiu semanas em um projeto.",
+          "vocabulario": [
+            {
+              "ingles": "constructive",
+              "traducao_portugues": "construtivo",
+              "ipa": "/kənˈstrʌktɪv/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "invested",
+              "traducao_portugues": "investiu",
+              "ipa": "/ɪnˈvɛstɪd/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_022_p2",
+          "ingles": "Our default instinct is to get defensive, justify every choice, or dismiss the messenger.",
+          "portugues": "Nosso instinto padrão é ficar na defensiva, justificar cada escolha ou desqualificar quem falou.",
+          "vocabulario": [
+            {
+              "ingles": "defensive",
+              "traducao_portugues": "defensivo",
+              "ipa": "/dɪˈfɛnsɪv/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "dismiss",
+              "traducao_portugues": "descartar/ignorar",
+              "ipa": "/dɪsˈmɪs/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_022_p3",
+          "ingles": "Experienced professionals pause, take notes, and ask clarifying questions before responding.",
+          "portugues": "Profissionais experientes pausam, anotam e fazem perguntas de esclarecimento antes de responder.",
+          "vocabulario": [
+            {
+              "ingles": "clarifying",
+              "traducao_portugues": "de esclarecimento",
+              "ipa": "/ˈklærəfaɪɪŋ/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "pause",
+              "traducao_portugues": "pausam",
+              "ipa": "/pɔːz/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_022_p4",
+          "ingles": "Separating your self-worth from a deliverable allows you to spot blind spots without burning out.",
+          "portugues": "Separar seu valor pessoal de uma entrega permite enxergar pontos cegos sem se esgotar.",
+          "vocabulario": [
+            {
+              "ingles": "blind spots",
+              "traducao_portugues": "pontos cegos",
+              "ipa": "/blaɪnd spɑːts/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "burning out",
+              "traducao_portugues": "esgotar-se",
+              "ipa": "/ˈbɜːrnɪŋ aʊt/",
+              "categoria": "phrasal verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_022_p5",
+          "ingles": "Over time, asking for candid feedback early becomes a reliable shortcut to career leverage.",
+          "portugues": "Com o tempo, pedir feedback franco cedo vira um atalho confiável para crescer na carreira.",
+          "vocabulario": [
+            {
+              "ingles": "candid",
+              "traducao_portugues": "franco/sincero",
+              "ipa": "/ˈkændɪd/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "leverage",
+              "traducao_portugues": "alavancagem",
+              "ipa": "/ˈlɛvərɪdʒ/",
+              "categoria": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_023",
+      "titulo": "Async Culture Across Time Zones",
+      "titulo_pt": "Cultura Assíncrona Entre Fusos",
+      "nivel": "B2",
+      "icone": "🌎",
+      "autor": "English Autentico",
+      "tema": "remote work",
+      "descricao": "Why writing clearly matters more than being online all day on global teams.",
+      "descricao_pt": "Por que escrever com clareza importa mais do que estar online o dia todo.",
+      "xp_recompensa": 130,
+      "testo": [
+        {
+          "id": "stor_023_p1",
+          "ingles": "Distributed teams quickly discover that constant video calls drain energy faster than they solve problems.",
+          "portugues": "Equipes distribuídas logo descobrem que reuniões de vídeo constantes drenam energia mais rápido do que resolvem problemas.",
+          "vocabulario": [
+            {
+              "ingles": "distributed",
+              "traducao_portugues": "distribuídas",
+              "ipa": "/dɪˈstrɪbjuːtɪd/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "drain",
+              "traducao_portugues": "drenam",
+              "ipa": "/dreɪn/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_023_p2",
+          "ingles": "When engineers work across São Paulo, Austin, and Lisbon, overlapping hours become a scarce resource.",
+          "portugues": "Quando engenheiros trabalham entre São Paulo, Austin e Lisboa, horas em comum viram um recurso escasso.",
+          "vocabulario": [
+            {
+              "ingles": "overlapping",
+              "traducao_portugues": "sobrepostas",
+              "ipa": "/ˌoʊvərˈlæpɪŋ/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "scarce",
+              "traducao_portugues": "escasso",
+              "ipa": "/skɛrs/",
+              "categoria": "adjective"
+            }
+          ]
+        },
+        {
+          "id": "stor_023_p3",
+          "ingles": "Strong asynchronous communication replaces vague status checks with concise, self-contained memos.",
+          "portugues": "Uma boa comunicação assíncrona substitui checagens vagas por notas concisas e autossuficientes.",
+          "vocabulario": [
+            {
+              "ingles": "concise",
+              "traducao_portugues": "conciso",
+              "ipa": "/kənˈsaɪs/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "self-contained",
+              "traducao_portugues": "autossuficiente",
+              "ipa": "/ˌsɛlfkənˈteɪnd/",
+              "categoria": "adjective"
+            }
+          ]
+        },
+        {
+          "id": "stor_023_p4",
+          "ingles": "Instead of asking \"Are you free?\", high-performing teammates share context, trade-offs, and a proposed next step.",
+          "portugues": "Em vez de perguntar \"Está livre?\", colegas eficientes compartilham contexto, trade-offs e o próximo passo proposto.",
+          "vocabulario": [
+            {
+              "ingles": "trade-offs",
+              "traducao_portugues": "escolhas/contrapartidas",
+              "ipa": "/ˈtreɪdɔːfs/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "proposed",
+              "traducao_portugues": "proposto",
+              "ipa": "/prəˈpoʊzd/",
+              "categoria": "adjective"
+            }
+          ]
+        },
+        {
+          "id": "stor_023_p5",
+          "ingles": "Ironically, fewer meetings often create space for deeper focus and warmer real-time conversations.",
+          "portugues": "Ironicamente, menos reuniões costumam abrir espaço para foco mais profundo e conversas ao vivo mais humanas.",
+          "vocabulario": [
+            {
+              "ingles": "ironically",
+              "traducao_portugues": "ironicamente",
+              "ipa": "/aɪˈrɑːnɪkli/",
+              "categoria": "adverb"
+            },
+            {
+              "ingles": "deeper focus",
+              "traducao_portugues": "foco mais profundo",
+              "ipa": "/ˈdiːpər ˈfoʊkəs/",
+              "categoria": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_024",
+      "titulo": "Coffee Culture in American Cities",
+      "titulo_pt": "Cultura do Café nas Cidades Americanas",
+      "nivel": "B2",
+      "icone": "☕",
+      "autor": "English Autentico",
+      "tema": "culture",
+      "descricao": "From grab-and-go diners to third-wave specialty roasters in the US.",
+      "descricao_pt": "Das lanchonetes rápidas às cafeterias artesanais nos EUA.",
+      "xp_recompensa": 130,
+      "testo": [
+        {
+          "id": "stor_024_p1",
+          "ingles": "Visitors arriving in the United States are often surprised by both the size of coffee cups and the pace of service.",
+          "portugues": "Visitantes que chegam aos EUA costumam se surpreender tanto com o tamanho dos copos quanto com a pressa no atendimento.",
+          "vocabulario": [
+            {
+              "ingles": "surprised",
+              "traducao_portugues": "surpresos",
+              "ipa": "/sərˈpraɪzd/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "pace",
+              "traducao_portugues": "ritmo",
+              "ipa": "/peɪs/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_024_p2",
+          "ingles": "In many neighborhood diners, drip coffee is poured endlessly while servers swap friendly small talk.",
+          "portugues": "Em muitos diners de bairro, o café coado é servido sem fim enquanto os atendentes trocam conversa leve.",
+          "vocabulario": [
+            {
+              "ingles": "drip coffee",
+              "traducao_portugues": "café coado",
+              "ipa": "/drɪp ˈkɔːfi/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "small talk",
+              "traducao_portugues": "conversa informal",
+              "ipa": "/smɔːl tɔːk/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_024_p3",
+          "ingles": "By contrast, third-wave cafés in Portland or Brooklyn treat brewing like a craft, highlighting single-origin beans.",
+          "portugues": "Em contraste, cafeterias da terceira onda em Portland ou Brooklyn tratam o preparo como ofício, destacando grãos de origem única.",
+          "vocabulario": [
+            {
+              "ingles": "brewing",
+              "traducao_portugues": "preparo/extração",
+              "ipa": "/ˈbruːɪŋ/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "single-origin",
+              "traducao_portugues": "origem única",
+              "ipa": "/ˌsɪŋɡəl ˈɔːrɪdʒɪn/",
+              "categoria": "adjective"
+            }
+          ]
+        },
+        {
+          "id": "stor_024_p4",
+          "ingles": "Either way, ordering politely—\"Could I get an iced latte to go?\"—smooths the interaction instantly.",
+          "portugues": "De todo modo, pedir com educação — \"Could I get an iced latte to go?\" — facilita a interação na hora.",
+          "vocabulario": [
+            {
+              "ingles": "to go",
+              "traducao_portugues": "para viagem",
+              "ipa": "/tə ɡoʊ/",
+              "categoria": "expression"
+            },
+            {
+              "ingles": "smooths",
+              "traducao_portugues": "suaviza/facilita",
+              "ipa": "/smuːðz/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_024_p5",
+          "ingles": "Behind every busy counter sits a small ritual of everyday American hospitality.",
+          "portugues": "Por trás de cada balcão movimentado existe um pequeno ritual da hospitalidade cotidiana americana.",
+          "vocabulario": [
+            {
+              "ingles": "counter",
+              "traducao_portugues": "balcão",
+              "ipa": "/ˈkaʊntər/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "hospitality",
+              "traducao_portugues": "hospitalidade",
+              "ipa": "/ˌhɑːspɪˈtæləti/",
+              "categoria": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_025",
+      "titulo": "The Architecture of Attention",
+      "titulo_pt": "A Arquitetura da Atenção",
+      "nivel": "C1",
+      "icone": "🧠",
+      "autor": "English Autentico",
+      "tema": "cognition",
+      "descricao": "An essay on designing digital environments that protect deep thought.",
+      "descricao_pt": "Um ensaio sobre projetar ambientes digitais que protegem o pensamento profundo.",
+      "xp_recompensa": 160,
+      "testo": [
+        {
+          "id": "stor_025_p1",
+          "ingles": "Modern software rarely steals our attention through coercion; it persuades us with frictionless micro-rewards.",
+          "portugues": "O software moderno raramente rouba nossa atenção por coerção; ele nos persuade com micro-recompensas sem atrito.",
+          "vocabulario": [
+            {
+              "ingles": "coercion",
+              "traducao_portugues": "coerção",
+              "ipa": "/koʊˈɜːrʒən/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "frictionless",
+              "traducao_portugues": "sem atrito",
+              "ipa": "/ˈfrɪkʃənləs/",
+              "categoria": "adjective"
+            }
+          ]
+        },
+        {
+          "id": "stor_025_p2",
+          "ingles": "Every notification badge exploits an ancient evolutionary bias toward novelty and social uncertainty.",
+          "portugues": "Cada selo de notificação explora um viés evolutivo antigo voltado à novidade e à incerteza social.",
+          "vocabulario": [
+            {
+              "ingles": "exploits",
+              "traducao_portugues": "explora",
+              "ipa": "/ɪkˈsplɔɪts/",
+              "categoria": "verb"
+            },
+            {
+              "ingles": "novelty",
+              "traducao_portugues": "novidade",
+              "ipa": "/ˈnɑːvəlti/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_025_p3",
+          "ingles": "Rather than relying on willpower alone, intentional learners reshape their surroundings before temptation strikes.",
+          "portugues": "Em vez de confiar só na força de vontade, aprendizes intencionais moldam o ambiente antes de a tentação surgir.",
+          "vocabulario": [
+            {
+              "ingles": "willpower",
+              "traducao_portugues": "força de vontade",
+              "ipa": "/ˈwɪlpaʊər/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "temptation",
+              "traducao_portugues": "tentação",
+              "ipa": "/tɛmpˈteɪʃən/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_025_p4",
+          "ingles": "Paradoxically, deliberate constraints—turning off feeds, embracing offline tools—often restore creative agency.",
+          "portugues": "Paradoxalmente, restrições deliberadas — desligar feeds e adotar ferramentas offline — costumam devolver autonomia criativa.",
+          "vocabulario": [
+            {
+              "ingles": "deliberate",
+              "traducao_portugues": "deliberado",
+              "ipa": "/dɪˈlɪbərət/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "agency",
+              "traducao_portugues": "autonomia/agência",
+              "ipa": "/ˈeɪdʒənsi/",
+              "categoria": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_026",
+      "titulo": "Nuances of Everyday Phrasal Verbs",
+      "titulo_pt": "Nuances dos Phrasal Verbs no Cotidiano",
+      "nivel": "C1",
+      "icone": "🧩",
+      "autor": "English Autentico",
+      "tema": "linguistics",
+      "descricao": "Why subtle verb-particle shifts separate textbook English from fluent speech.",
+      "descricao_pt": "Por que mudanças sutis de partícula separam o inglês de livro da fala fluente.",
+      "xp_recompensa": 160,
+      "testo": [
+        {
+          "id": "stor_026_p1",
+          "ingles": "Learners often memorize phrasal verbs as arbitrary pairs, yet particles frequently carry spatial logic.",
+          "portugues": "Estudantes costumam decorar phrasal verbs como pares arbitrários, mas as partículas frequentemente carregam lógica espacial.",
+          "vocabulario": [
+            {
+              "ingles": "arbitrary",
+              "traducao_portugues": "arbitrários",
+              "ipa": "/ˈɑːrbɪtrɛri/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "particles",
+              "traducao_portugues": "partículas",
+              "ipa": "/ˈpɑːrtɪkəlz/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_026_p2",
+          "ingles": "Consider how \"wrap up\" implies completion, whereas \"wind down\" suggests a gradual softening of pace.",
+          "portugues": "Observe como \"wrap up\" sugere conclusão, enquanto \"wind down\" indica uma desaceleração gradual do ritmo.",
+          "vocabulario": [
+            {
+              "ingles": "wrap up",
+              "traducao_portugues": "encerrar/concluir",
+              "ipa": "/ræp ʌp/",
+              "categoria": "phrasal verb"
+            },
+            {
+              "ingles": "wind down",
+              "traducao_portugues": "desacelerar/relaxar",
+              "ipa": "/waɪnd daʊn/",
+              "categoria": "phrasal verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_026_p3",
+          "ingles": "In meetings, choosing \"bring up\" instead of \"mention\" or \"push back\" instead of \"disagree\" subtly shifts tone.",
+          "portugues": "Em reuniões, escolher \"bring up\" em vez de \"mention\" ou \"push back\" em vez de \"disagree\" muda sutilmente o tom.",
+          "vocabulario": [
+            {
+              "ingles": "push back",
+              "traducao_portugues": "contestar/resistir",
+              "ipa": "/pʊʃ bæk/",
+              "categoria": "phrasal verb"
+            },
+            {
+              "ingles": "subtly",
+              "traducao_portugues": "sutilmente",
+              "ipa": "/ˈsʌtli/",
+              "categoria": "adverb"
+            }
+          ]
+        },
+        {
+          "id": "stor_026_p4",
+          "ingles": "True mastery emerges not from exhaustive lists, but from noticing how speakers deploy these idioms under pressure.",
+          "portugues": "O domínio real não nasce de listas exaustivas, mas de observar como falantes usam essas expressões sob pressão.",
+          "vocabulario": [
+            {
+              "ingles": "exhaustive",
+              "traducao_portugues": "exaustivas",
+              "ipa": "/ɪɡˈzɔːstɪv/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "deploy",
+              "traducao_portugues": "empregam/utilizam",
+              "ipa": "/dɪˈplɔɪ/",
+              "categoria": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_027",
+      "titulo": "Leading Without Loudness",
+      "titulo_pt": "Liderando Sem Precisar Gritar",
+      "nivel": "C1",
+      "icone": "🗣️",
+      "autor": "English Autentico",
+      "tema": "leadership",
+      "descricao": "How calm clarity outperforms urgency theater in high-stakes projects.",
+      "descricao_pt": "Como a clareza serena supera o teatro da urgência em projetos críticos.",
+      "xp_recompensa": 160,
+      "testo": [
+        {
+          "id": "stor_027_p1",
+          "ingles": "In fast-moving organizations, charisma is frequently mistaken for competence, and volume for conviction.",
+          "portugues": "Em empresas aceleradas, carisma é com frequência confundido com competência, e volume de voz com convicção.",
+          "vocabulario": [
+            {
+              "ingles": "mistaken for",
+              "traducao_portugues": "confundido com",
+              "ipa": "/mɪˈsteɪkən fɔːr/",
+              "categoria": "expression"
+            },
+            {
+              "ingles": "conviction",
+              "traducao_portugues": "convicção",
+              "ipa": "/kənˈvɪkʃən/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_027_p2",
+          "ingles": "Yet teams facing genuine ambiguity seldom benefit from theatrical pep talks.",
+          "portugues": "Contudo, equipes diante de ambiguidade real raramente se beneficiam de discursos motivacionais teatrais.",
+          "vocabulario": [
+            {
+              "ingles": "ambiguity",
+              "traducao_portugues": "ambiguidade",
+              "ipa": "/ˌæmbɪˈɡjuːəti/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "seldom",
+              "traducao_portugues": "raramente",
+              "ipa": "/ˈsɛldəm/",
+              "categoria": "adverb"
+            }
+          ]
+        },
+        {
+          "id": "stor_027_p3",
+          "ingles": "Quiet leaders earn trust by naming uncomfortable constraints plainly and protecting time for rigorous trade-offs.",
+          "portugues": "Líderes serenos conquistam confiança nomeando restrições incômodas com clareza e protegendo tempo para decisões rigorosas.",
+          "vocabulario": [
+            {
+              "ingles": "constraints",
+              "traducao_portugues": "restrições",
+              "ipa": "/kənˈstreɪnts/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "plainly",
+              "traducao_portugues": "claramente/sem rodeios",
+              "ipa": "/ˈpleɪnli/",
+              "categoria": "adverb"
+            }
+          ]
+        },
+        {
+          "id": "stor_027_p4",
+          "ingles": "Under calm stewardship, dissent stops feeling like disloyalty and starts functioning as early warning.",
+          "portugues": "Sob uma condução serena, discordar deixa de parecer deslealdade e passa a funcionar como alerta precoce.",
+          "vocabulario": [
+            {
+              "ingles": "stewardship",
+              "traducao_portugues": "condução/gestão",
+              "ipa": "/ˈstuːərdʃɪp/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "dissent",
+              "traducao_portugues": "discordância",
+              "ipa": "/dɪˈsɛnt/",
+              "categoria": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_028",
+      "titulo": "Beyond Literal Translation",
+      "titulo_pt": "Além da Tradução Literal",
+      "nivel": "C1",
+      "icone": "📚",
+      "autor": "English Autentico",
+      "tema": "language",
+      "descricao": "Understanding why pragmatic register matters as much as dictionary accuracy.",
+      "descricao_pt": "Entendendo por que o registro pragmático importa tanto quanto o dicionário.",
+      "xp_recompensa": 160,
+      "testo": [
+        {
+          "id": "stor_028_p1",
+          "ingles": "Advanced students frequently produce sentences that are grammatically spotless yet faintly unnatural to native ears.",
+          "portugues": "Alunos avançados costumam produzir frases gramaticalmente impecáveis, porém levemente artificiais para nativos.",
+          "vocabulario": [
+            {
+              "ingles": "spotless",
+              "traducao_portugues": "impecáveis",
+              "ipa": "/ˈspɑːtləs/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "faintly",
+              "traducao_portugues": "levemente",
+              "ipa": "/ˈfeɪntli/",
+              "categoria": "adverb"
+            }
+          ]
+        },
+        {
+          "id": "stor_028_p2",
+          "ingles": "The culprit is rarely missing vocabulary; it is transferring Portuguese politeness norms word for word.",
+          "portugues": "O culpado raramente é falta de vocabulário; é transferir normas de polidez do português palavra por palavra.",
+          "vocabulario": [
+            {
+              "ingles": "culprit",
+              "traducao_portugues": "culpado/causa",
+              "ipa": "/ˈkʌlprɪt/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "norms",
+              "traducao_portugues": "normas",
+              "ipa": "/nɔːrmz/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_028_p3",
+          "ingles": "Saying \"I need you to send this\" sounds abrupt in emails, whereas \"Could you send this over when you have a chance?\" keeps goodwill intact.",
+          "portugues": "Dizer \"I need you to send this\" soa seco em e-mails, enquanto \"Could you send this over when you have a chance?\" preserva a boa vontade.",
+          "vocabulario": [
+            {
+              "ingles": "abrupt",
+              "traducao_portugues": "abrupto/seco",
+              "ipa": "/əˈbrʌpt/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "goodwill",
+              "traducao_portugues": "boa vontade",
+              "ipa": "/ˈɡʊdwɪl/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_028_p4",
+          "ingles": "Fluency at C1 hinges on calibrating warmth, brevity, and indirectness to the exact relationship in front of you.",
+          "portugues": "A fluência C1 depende de calibrar cordialidade, concisão e sutileza conforme a relação diante de você.",
+          "vocabulario": [
+            {
+              "ingles": "hinges on",
+              "traducao_portugues": "depende de",
+              "ipa": "/ˈhɪndʒɪz ɑːn/",
+              "categoria": "phrasal verb"
+            },
+            {
+              "ingles": "brevity",
+              "traducao_portugues": "brevidade/concisão",
+              "ipa": "/ˈbrɛvəti/",
+              "categoria": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_029",
+      "titulo": "The Paradox of Frictionless Convenience",
+      "titulo_pt": "O Paradoxo da Conveniência Sem Atrito",
+      "nivel": "C2",
+      "icone": "⚖️",
+      "autor": "English Autentico",
+      "tema": "society",
+      "descricao": "An editorial examining what disappears when every effort is automated away.",
+      "descricao_pt": "Um editorial analisando o que se perde quando todo esforço é automatizado.",
+      "xp_recompensa": 190,
+      "testo": [
+        {
+          "id": "stor_029_p1",
+          "ingles": "We celebrate the elimination of friction as an unalloyed triumph, seldom pausing to ask which forms of resistance were quietly forging our character.",
+          "portugues": "Celebramos a eliminação do atrito como triunfo absoluto, raramente parando para perguntar quais resistências moldavam silenciosamente nosso caráter.",
+          "vocabulario": [
+            {
+              "ingles": "unalloyed",
+              "traducao_portugues": "puro/absoluto",
+              "ipa": "/ˌʌnəˈlɔɪd/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "forging",
+              "traducao_portugues": "moldando/forjando",
+              "ipa": "/ˈfɔːrdʒɪŋ/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_029_p2",
+          "ingles": "Automation excels at sparing us tedious errands, yet applied indiscriminately to learning, it risks hollowing out the very competence it purports to accelerate.",
+          "portugues": "A automação brilha ao poupar tarefas enfadonhas, mas aplicada sem critério ao aprendizado arrisca esvaziar a própria competência que promete acelerar.",
+          "vocabulario": [
+            {
+              "ingles": "hollowing out",
+              "traducao_portugues": "esvaziando",
+              "ipa": "/ˈhɑːloʊɪŋ aʊt/",
+              "categoria": "phrasal verb"
+            },
+            {
+              "ingles": "purports",
+              "traducao_portugues": "alega/pretende",
+              "ipa": "/pərˈpɔːrts/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_029_p3",
+          "ingles": "Productive struggle—the moment a half-remembered word hovers just out of reach—is not a UX defect; it is the biological hinge of durable memory.",
+          "portugues": "O esforço produtivo — o instante em que uma palavra quase lembrada paira fora de alcance — não é defeito de UX; é a dobradiça biológica da memória durável.",
+          "vocabulario": [
+            {
+              "ingles": "hovers",
+              "traducao_portugues": "paira",
+              "ipa": "/ˈhʌvərz/",
+              "categoria": "verb"
+            },
+            {
+              "ingles": "hinge",
+              "traducao_portugues": "eixo/dobradiça",
+              "ipa": "/hɪndʒ/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_029_p4",
+          "ingles": "Good craft, therefore, distinguishes between gratuitous obstacles that alienate novices and desirable difficulties that cultivate mastery.",
+          "portugues": "O bom ofício, portanto, distingue obstáculos gratuitos que afastam novatos de dificuldades desejáveis que cultivam maestria.",
+          "vocabulario": [
+            {
+              "ingles": "gratuitous",
+              "traducao_portugues": "gratuitos/desnecessários",
+              "ipa": "/ɡrəˈtuːɪtəs/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "mastery",
+              "traducao_portugues": "maestria",
+              "ipa": "/ˈmæstəri/",
+              "categoria": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_030",
+      "titulo": "On Irony, Understatement, and Dry Humor",
+      "titulo_pt": "Sobre Ironia, Atenuação e Humor Seco",
+      "nivel": "C2",
+      "icone": "🎭",
+      "autor": "English Autentico",
+      "tema": "style",
+      "descricao": "Reading between the lines when speakers mean far more than they say.",
+      "descricao_pt": "Lendo nas entrelinhas quando os falantes dizem muito mais do que aparentam.",
+      "xp_recompensa": 190,
+      "testo": [
+        {
+          "id": "stor_030_p1",
+          "ingles": "One of the final frontiers of near-native comprehension is recognizing understatement before taking an utterance at face value.",
+          "portugues": "Uma das últimas fronteiras da compreensão quase nativa é reconhecer a atenuação antes de tomar uma frase ao pé da letra.",
+          "vocabulario": [
+            {
+              "ingles": "understatement",
+              "traducao_portugues": "atenuação/eufemismo",
+              "ipa": "/ˌʌndərˈsteɪtmənt/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "face value",
+              "traducao_portugues": "valor de face/ao pé da letra",
+              "ipa": "/feɪs ˈvæljuː/",
+              "categoria": "expression"
+            }
+          ]
+        },
+        {
+          "id": "stor_030_p2",
+          "ingles": "When an experienced engineer remarks that a migration was \"not entirely uneventful,\" listeners brace for a candid postmortem.",
+          "portugues": "Quando um engenheiro experiente comenta que uma migração \"não foi totalmente sem incidentes\", os ouvintes se preparam para um pós-morte franco.",
+          "vocabulario": [
+            {
+              "ingles": "uneventful",
+              "traducao_portugues": "tranquilo/sem incidentes",
+              "ipa": "/ˌʌnɪˈvɛntfəl/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "brace for",
+              "traducao_portugues": "preparam-se para",
+              "ipa": "/breɪs fɔːr/",
+              "categoria": "phrasal verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_030_p3",
+          "ingles": "Dry humor thrives on deadpan restraint, inviting the audience to bridge the gap between polite phrasing and blunt reality.",
+          "portugues": "O humor seco prospera na contenção séria, convidando o ouvinte a preencher a lacuna entre a frase educada e a realidade crua.",
+          "vocabulario": [
+            {
+              "ingles": "deadpan",
+              "traducao_portugues": "inexpressivo/sério",
+              "ipa": "/ˈdɛdpæn/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "restraint",
+              "traducao_portugues": "contenção",
+              "ipa": "/rɪˈstreɪnt/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_030_p4",
+          "ingles": "Acquiring an ear for tone—not merely syntax—turns language from a utilitarian code into an instrument of genuine wit.",
+          "portugues": "Educar o ouvido para o tom — e não apenas para a sintaxe — transforma o idioma de código utilitário em instrumento de real perspicácia.",
+          "vocabulario": [
+            {
+              "ingles": "utilitarian",
+              "traducao_portugues": "utilitário",
+              "ipa": "/juːˌtɪlɪˈtɛriən/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "wit",
+              "traducao_portugues": "perspicácia/espirituosidade",
+              "ipa": "/wɪt/",
+              "categoria": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_031",
+      "titulo": "Precision vs. Pomposity in Writing",
+      "titulo_pt": "Precisão vs. Pomposidade na Escrita",
+      "nivel": "C2",
+      "icone": "✒️",
+      "autor": "English Autentico",
+      "tema": "writing",
+      "descricao": "Why the sharpest prose prefers concrete nouns and lean verbs over jargon.",
+      "descricao_pt": "Por que a prosa mais afiada prefere substantivos concretos e verbos enxutos.",
+      "xp_recompensa": 190,
+      "testo": [
+        {
+          "id": "stor_031_p1",
+          "ingles": "Insecure writers often reach for inflated abstractions, mistaking polysyllabic ornament for intellectual rigor.",
+          "portugues": "Escritores inseguros frequentemente recorrem a abstrações infladas, confundindo ornamento polissilábico com rigor intelectual.",
+          "vocabulario": [
+            {
+              "ingles": "inflated",
+              "traducao_portugues": "infladas",
+              "ipa": "/ɪnˈfleɪtɪd/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "ornament",
+              "traducao_portugues": "ornamento",
+              "ipa": "/ˈɔːrnəmənt/",
+              "categoria": "noun"
+            }
+          ]
+        },
+        {
+          "id": "stor_031_p2",
+          "ingles": "Yet lucid prose earns authority through economy: trimming redundant qualifiers until every clause pulls its weight.",
+          "portugues": "Contudo, a prosa lúcida conquista autoridade pela economia: podando qualificadores redundantes até que cada oração faça sua parte.",
+          "vocabulario": [
+            {
+              "ingles": "lucid",
+              "traducao_portugues": "lúcida",
+              "ipa": "/ˈluːsɪd/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "pulls its weight",
+              "traducao_portugues": "cumpre seu papel",
+              "ipa": "/pʊlz ɪts weɪt/",
+              "categoria": "expression"
+            }
+          ]
+        },
+        {
+          "id": "stor_031_p3",
+          "ingles": "Rare vocabulary deserves its place only when it captures a nuance no plainer word can approximate.",
+          "portugues": "O vocabulário raro só merece espaço quando captura uma nuance que nenhuma palavra mais simples alcança.",
+          "vocabulario": [
+            {
+              "ingles": "nuance",
+              "traducao_portugues": "nuance",
+              "ipa": "/ˈnuːɑːns/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "approximate",
+              "traducao_portugues": "aproximar",
+              "ipa": "/əˈprɑːksɪmət/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_031_p4",
+          "ingles": "To write gracefully at C2 is to wield complexity lightly—knowing precisely when to sharpen a point and when to leave silence.",
+          "portugues": "Escrever com elegância no nível C2 é manejar a complexidade com leveza — sabendo exatamente quando afiar o argumento e quando silenciar.",
+          "vocabulario": [
+            {
+              "ingles": "wield",
+              "traducao_portugues": "manejar/empunhar",
+              "ipa": "/wiːld/",
+              "categoria": "verb"
+            },
+            {
+              "ingles": "precisely",
+              "traducao_portugues": "precisamente",
+              "ipa": "/prɪˈsaɪsli/",
+              "categoria": "adverb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stor_032",
+      "titulo": "Cities Built for Walking",
+      "titulo_pt": "Cidades Feitas para Caminhar",
+      "nivel": "C2",
+      "icone": "🌆",
+      "autor": "English Autentico",
+      "tema": "urbanism",
+      "descricao": "Reflections on density, serendipity, and the civic rhythm of walkable streets.",
+      "descricao_pt": "Reflexões sobre densidade, serendipidade e o ritmo cívico das ruas caminháveis.",
+      "xp_recompensa": 190,
+      "testo": [
+        {
+          "id": "stor_032_p1",
+          "ingles": "Car-centric sprawl promises effortless privacy, yet it exacts a subtle civic toll by reducing neighbors to passing silhouettes behind tinted glass.",
+          "portugues": "A expansão centrada no carro promete privacidade sem esforço, mas cobra um preço cívico sutil ao reduzir vizinhos a silhuetas passageiras atrás de vidros escuros.",
+          "vocabulario": [
+            {
+              "ingles": "sprawl",
+              "traducao_portugues": "expansão urbana desordenada",
+              "ipa": "/sprɔːl/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "exacts a toll",
+              "traducao_portugues": "cobra um preço",
+              "ipa": "/ɪɡˈzækts ə toʊl/",
+              "categoria": "expression"
+            }
+          ]
+        },
+        {
+          "id": "stor_032_p2",
+          "ingles": "By contrast, walkable neighborhoods foster serendipitous encounters—brief exchanges at bakeries, parks, and crosswalks that stitch strangers into a community.",
+          "portugues": "Em contraste, bairros caminháveis promovem encontros fortuitos — trocas breves em padarias, parques e travessias que costuram estranhos em comunidade.",
+          "vocabulario": [
+            {
+              "ingles": "serendipitous",
+              "traducao_portugues": "fortuito/feliz ao acaso",
+              "ipa": "/ˌsɛrənˈdɪpɪtəs/",
+              "categoria": "adjective"
+            },
+            {
+              "ingles": "stitch",
+              "traducao_portugues": "costuram",
+              "ipa": "/stɪtʃ/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_032_p3",
+          "ingles": "Urbanists speak of \"eyes on the street,\" noting that vibrancy and perceived safety often reinforce each other organically.",
+          "portugues": "Urbanistas falam de \"olhos na rua\", notando que vitalidade e sensação de segurança costumam se reforçar organicamente.",
+          "vocabulario": [
+            {
+              "ingles": "vibrancy",
+              "traducao_portugues": "vitalidade",
+              "ipa": "/ˈvaɪbrənsi/",
+              "categoria": "noun"
+            },
+            {
+              "ingles": "reinforce",
+              "traducao_portugues": "reforçam",
+              "ipa": "/ˌriːɪnˈfɔːrs/",
+              "categoria": "verb"
+            }
+          ]
+        },
+        {
+          "id": "stor_032_p4",
+          "ingles": "Ultimately, the architecture of a city quietly encodes what a society deems worth sharing—time, shade, public benches, and unhurried conversation.",
+          "portugues": "Em última análise, a arquitetura de uma cidade codifica silenciosamente o que uma sociedade julga digno de compartilhar — tempo, sombra, bancos públicos e conversa sem pressa.",
+          "vocabulario": [
+            {
+              "ingles": "encodes",
+              "traducao_portugues": "codifica",
+              "ipa": "/ɪnˈkoʊdz/",
+              "categoria": "verb"
+            },
+            {
+              "ingles": "unhurried",
+              "traducao_portugues": "sem pressa",
+              "ipa": "/ʌnˈhɜːrid/",
+              "categoria": "adjective"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

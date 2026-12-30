@@ -220,6 +220,19 @@ Exclusão explícita via `FORBIDDEN_KEYS` em `SyncEngine.collectSnapshot()`, mer
 Eliminado o atrito manual de copiar prompt JSON no `IAImport` para leitura real e migração de decks Anki mantendo sanitização HTML/XSS na borda e zero envio à rede.
 
 **Rollback:** tag anotada `v3-e4-fechada`.
+
+### Fechamento Etapa `v3-E5` (`/check` + `/act` → tag `v3-e5-fechada`)
+
+| Item | Status | Evidência |
+|---|---|---|
+| Sintaxe JS (`byok_ai.js`, `habit_engine.js`, `stories/loader.js`) | ✅ | `0` erros |
+| Suíte `npm test` | ✅ | `258/258` + `10/10` (`vocab.test.js`) — inclui `tests/v3_e5_corpus_roleplay.test.js` (`2/2`) e `tests/v2_e5_byok_hybrid.test.js` atualizado (ADR-0010) |
+| QA ao vivo (`http://localhost:8089/?cb=1155`, `1280×800` e `390×844`) | ✅ | `Nativas (32)` (`A1:6, A2:6, B1:6, B2:6, C1:4, C2:4`), leitor C2 com EN+PT, Roleplay **8 cenários** (`Daily Técnica` ramificou sobre PR/review!), `0` overflow mobile (grade 2×4 e 2×2), `0` console errors, `0` HTTP `>= 400` |
+
+**5 Porquês:**
+Cache SWR `en_swr_stories_v3` → `en_swr_stories_v4` garantiu carregamento imediato das 32 histórias; atualização documentada via ADR-0010 preservou os 4 cenários originais em `tests/v2_e5_byok_hybrid.test.js`.
+
+**Rollback:** tag anotada `v3-e5-fechada`.
 | Pendência `B-08` (`R3: a`) | ℹ️ | Mantida aberta em [05-buracos.md](file:///mnt/c/Users/bruno/Documents/english-autentico/docs/05-buracos.md) (CDN `driver.js` sem SRI já existia em `e1-fechada`) |
 | Service Worker / Migrations | ✅ | `sw.js` `english-v1149`; migrations 100% aditivas e retrocompatíveis com `1.0.0` |
 | Plano de Rollback | ✅ | `git revert --no-commit e24d8e5..HEAD` + bump de `CACHE` em `sw.js` (ex.: `english-v1150-rollback`) |

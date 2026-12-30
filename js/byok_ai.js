@@ -106,6 +106,103 @@ const ByokAI = {
         'Great choice! Would you like any side dish or sauce with that?',
         'Right away! I will bring that out shortly. Enjoy your meal!'
       ]
+    },
+    daily_standup: {
+      id: 'daily_standup',
+      icone: '💻',
+      titulo: 'Daily Standup',
+      titulo_pt: 'Daily Técnica',
+      persona: 'Tech Lead',
+      contexto_pt: 'Reunião diária curta de 10 minutos com equipe internacional remota.',
+      falaInicial: 'Morning everyone! Ready to share your update — what did you wrap up yesterday and any blockers today?',
+      dica_pt: 'Dica: estruture em 3 partes curtas: Yesterday → Today → Blockers.',
+      keywords: ['yesterday', 'today', 'blocker', 'blocked', 'review', 'deploy', 'api', 'bug', 'finished', 'help'],
+      sugestoes: [
+        'Yesterday I finished the login fix; today I am testing the API and no blockers.',
+        'I am blocked waiting for a code review on the payment branch — could someone take a look?',
+        'I wrapped up the database migration and will pair with Ana on the release today.'
+      ],
+      branches: [
+        { match: ['block', 'wait', 'stuck', 'review'], reply: 'Thanks for flagging that early! I can review your PR right after standup so you are unblocked before lunch.', feedbackPt: 'Ótimo uso de "flag/blocked"! Comunicar impedimentos cedo é padrão ouro em times globais.' },
+        { match: ['deploy', 'release', 'migration', 'prod'], reply: 'Sounds solid. Do we have a rollback plan ready if anything looks off after the release?', feedbackPt: 'Excelente foco em entrega! Que tal praticar responder sobre monitoramento ou rollback?' },
+        { match: ['finish', 'wrap', 'done', 'yesterday'], reply: 'Nice momentum! Anything you need from the team to hit your goal for today?', feedbackPt: 'Estrutura clara! Usar "wrapped up" soa muito mais natural que "I did finished".' }
+      ],
+      followUps: [
+        'Got it, thanks for the clear update! Anyone else have a quick dependency to sync on?',
+        'Great progress. Let us keep the ticket updated and reconnect if anything changes.'
+      ]
+    },
+    client_meeting: {
+      id: 'client_meeting',
+      icone: '🤝',
+      titulo: 'Client Meeting',
+      titulo_pt: 'Reunião Cliente',
+      persona: 'Product Director',
+      contexto_pt: 'Alinhamento de escopo e prazo com um cliente dos EUA.',
+      falaInicial: 'Thanks for making time today. Before we dive in, could you walk us through the timeline and any risks?',
+      dica_pt: 'Dica: em reuniões com clientes use tom diplomático ("trade-off", "to be transparent", "by Friday").',
+      keywords: ['timeline', 'risk', 'deadline', 'scope', 'friday', 'phase', 'deliver', 'transparent', 'trade-off', 'budget'],
+      sugestoes: [
+        'To be transparent, we can hit Friday if we keep the scope focused on Phase 1.',
+        'The main risk is third-party API latency, so we built a fallback to protect the deadline.',
+        'Would you prefer delivering all features next week or shipping the core flow this Friday?'
+      ],
+      branches: [
+        { match: ['scope', 'phase', 'core', 'trade-off'], reply: 'That makes sense. Shipping Phase 1 first gives our stakeholders confidence without risking quality.', feedbackPt: 'Excelente negociação de escopo! Propor opções ("Would you prefer...") demonstra senioridade.' },
+        { match: ['risk', 'delay', 'latency', 'fallback'], reply: 'I appreciate the transparency. Please send a short summary email with the mitigation plan.', feedbackPt: 'Muito profissional! Antecipar riscos com plano de mitigação gera alta confiança.' }
+      ],
+      followUps: [
+        'That is really clear. Let us align on the next milestone and confirm via email.',
+        'Great, thanks for walking us through the options.'
+      ]
+    },
+    salary_negotiation: {
+      id: 'salary_negotiation',
+      icone: '📈',
+      titulo: 'Compensation & Feedback',
+      titulo_pt: 'Negociação',
+      persona: 'VP of Engineering',
+      contexto_pt: 'Conversa anual de feedback e revisão de remuneração em dólar.',
+      falaInicial: 'We really value your impact this year. How are you feeling about your growth and what expectations do you have?',
+      dica_pt: 'Dica: ancore em resultados concretos ("led", "reduced", "impact") antes de citar faixa salarial.',
+      keywords: ['impact', 'growth', 'range', 'market', 'results', 'reduced', 'led', 'compensation', 'expect', 'excited'],
+      sugestoes: [
+        'I am excited to keep growing here — given the latency reduction I led, I would like to align closer to market range.',
+        'Could you share what milestones would position me for a senior adjustment next quarter?',
+        'Based on recent benchmarks for this scope, I had a slightly higher range in mind.'
+      ],
+      branches: [
+        { match: ['market', 'range', 'benchmark', 'compensation'], reply: 'Fair point — I will review the benchmarks with HR and come back with concrete numbers by Tuesday.', feedbackPt: 'Tom assertivo e respeitoso! Citar benchmarks de mercado evita soar pessoal ou defensivo.' },
+        { match: ['milestone', 'quarter', 'growth', 'senior'], reply: 'I love that proactive mindset. Leading the Q1 architecture review would be a strong signal for the panel.', feedbackPt: 'Ótima pergunta estratégica! Transforma o "não agora" em plano claro de promoção.' }
+      ],
+      followUps: [
+        'Thanks for being candid. Let us revisit this with clear goals written down.',
+        'I appreciate the way you framed your contributions.'
+      ]
+    },
+    tech_presentation: {
+      id: 'tech_presentation',
+      icone: '🎤',
+      titulo: 'Presentation & Q&A',
+      titulo_pt: 'Apresentação Q&A',
+      persona: 'Audience Member',
+      contexto_pt: 'Você acabou de apresentar um projeto e abriu espaço para perguntas.',
+      falaInicial: 'Great talk! One quick question — how does this scale if traffic doubles during peak hours?',
+      dica_pt: 'Dica: ganhe tempo com elegância ("That is a great question — in short...").',
+      keywords: ['scale', 'cache', 'traffic', 'offline', 'question', 'short', 'load', 'test', 'metric', 'follow up'],
+      sugestoes: [
+        'That is a great question — in short, static caching handles the spike without extra servers.',
+        'We benchmarked twice our peak load last week, and latency stayed under 120ms.',
+        'I do not have the exact figure handy, so I will follow up with the chart after the session.'
+      ],
+      branches: [
+        { match: ['follow up', 'exact', 'chart', 'not have'], reply: 'No worries at all — I appreciate your honesty! Looking forward to checking that chart.', feedbackPt: 'Naturalíssimo! Dizer "I will follow up" passa muito mais confiança do que chutar um número.' },
+        { match: ['cache', 'benchmark', 'load', 'metric'], reply: 'Nice engineering choice! That keeps both cost and complexity predictable.', feedbackPt: 'Resposta objetiva e convincente! O conector "in short" segura a atenção da plateia.' }
+      ],
+      followUps: [
+        'Makes total sense — thanks for breaking that down so clearly!',
+        'Awesome, thanks again for the presentation.'
+      ]
     }
   },
 
@@ -340,10 +437,23 @@ const ByokAI = {
       feedbackPt = scenario.dica_pt;
     }
 
-    const followUps = scenario.followUps || [scenario.falaInicial];
-    const reply = followUps[turnIndex % followUps.length];
+    let reply = '';
+    let matchedBranch = null;
+    if (Array.isArray(scenario.branches)) {
+      matchedBranch = scenario.branches.find(br =>
+        Array.isArray(br.match) && br.match.some(m => lower.includes(m))
+      ) || null;
+    }
 
-    return { reply, feedbackPt };
+    if (matchedBranch) {
+      reply = matchedBranch.reply;
+      feedbackPt = matchedBranch.feedbackPt || feedbackPt;
+    } else {
+      const followUps = scenario.followUps || [scenario.falaInicial];
+      reply = followUps[turnIndex % followUps.length];
+    }
+
+    return { reply, feedbackPt, branched: Boolean(matchedBranch) };
   },
 
   async sendRoleplayTurn(scenarioId, level = 'B1', userReply = '', opts = {}) {

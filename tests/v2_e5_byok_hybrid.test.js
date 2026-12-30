@@ -124,8 +124,12 @@ describe('🤖 v2-E5: Camada Híbrida Opcional BYOK (Roleplay & Gerador i+1)', (
     assert.ok(prompt.includes('"portugues"'));
   });
 
-  it('Roleplay possui 4 cenários e sendRoleplayTurn degrada offline sem lançar erro', async () => {
-    assert.deepEqual(Object.keys(ByokAI.SCENARIOS).sort(), ['airport', 'coffee', 'interview', 'restaurant']);
+  it('Roleplay preserva os 4 cenários originais (8 no total pós ADR-0010) e degrada offline sem lançar erro', async () => {
+    const keys = Object.keys(ByokAI.SCENARIOS);
+    assert.equal(keys.length, 8);
+    for (const base of ['airport', 'coffee', 'interview', 'restaurant']) {
+      assert.ok(keys.includes(base), `Cenário original ausente: ${base}`);
+    }
 
     const p = ByokAI.buildRoleplayPrompt('airport', 'A2', 'Here is my passport.');
     assert.ok(p.includes('Check-In Agent'));

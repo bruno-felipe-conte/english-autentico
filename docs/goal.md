@@ -1,10 +1,10 @@
-# Meta da Etapa `v3-E4` — Importação Fluida Direta (Artigos, Legendas `.srt`/`.vtt` & Anki `.tsv`/`.txt`)
+# Meta da Etapa `v3-E5` — Corpus Editorial `14 → 32` (`A1→C2`) & Roleplays Profissionais Ramificados (`4 → 8`)
 
-**Objetivo (1 frase):** Permitir importar artigos em texto puro, legendas `.srt`/`.vtt` e baralhos Anki `.tsv`/`.txt` diretamente no app (com preview de cobertura `i+1` Laufer 95% e sanitização XSS), eliminando a fricção de copiar/colar prompts JSON no `IAImport`.
+**Objetivo (1 frase):** Romper o teto B2 das leituras (`RF-24`: 32 histórias graduadas em inglês americano autêntico cobrindo `A1`–`C2`) e elevar a prática oral offline (`RF-25`: 8 cenários de Roleplay com 4 árvores profissionais ramificadas), sem depender de BYOK.
 
 ## Resultados Mensuráveis
 | Métrica | Valor-Alvo | Como Medir |
 |---|---|---|
-| Parsers offline (`RF-23`) | `parsePlainArticle`, `parseSubtitles` (`.srt`/`.vtt`), `parseAnkiTsv` (com cloze e sanitização XSS) | `tests/v3_e4_content_importer.test.js` |
-| UI & Preview `i+1` | Modal `#content-importer-modal` com 3 abas, upload local e preview Laufer 95%; botões em `#stories` e `#flashcards` | `tests/v3_e4_content_importer.test.js` + QA ao vivo |
-| Regressão & PWA (`RNF-09`) | `node --check` 0 erros, `npm test` 100% verde, `sw.js` `english-v1154` íntegro, `0` console errors | `npm test` + QA ao vivo |
+| Corpus `A1→C2` (`RF-24`) | `32` histórias em `data/stories.json` (`6 A1, 6 A2, 6 B1, 6 B2, 4 C1, 4 C2`), inglês americano, schema válido, `en_swr_stories_v4` | `tests/v3_e5_corpus_roleplay.test.js` + QA ao vivo |
+| Roleplay ramificado (`RF-25`) | `8` cenários (4 originais + `daily_standup`, `client_meeting`, `salary_negotiation`, `tech_presentation`) com `branches` offline contextuais | `tests/v3_e5_corpus_roleplay.test.js` + QA ao vivo |
+| Regressão & PWA (`RNF-09`) | `node --check` 0 erros, `npm test` 100% verde, `sw.js` `english-v1155` íntegro, `0` console errors | `npm test` + QA ao vivo |

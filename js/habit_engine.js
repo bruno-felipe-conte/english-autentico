@@ -837,7 +837,7 @@
             </button>
             <button type="button" class="bento-tile leitura" onclick="App.navegar('stories')">
               <span class="bento-tile-title">📜 ${isEn ? 'Reading i+1' : 'Leitura i+1'}</span>
-              <span class="bento-tile-meta">${isEn ? '14 stories' : '14 histórias'}</span>
+              <span class="bento-tile-meta">${(() => { const n = (typeof Stories !== 'undefined' && Stories.dados && Array.isArray(Stories.dados.storie) && Stories.dados.storie.length) ? Stories.dados.storie.length : 32; return isEn ? `${n} stories` : `${n} histórias`; })()}</span>
             </button>
             <button type="button" class="bento-tile estrutura" onclick="App.navegar('phrasal')">
               <span class="bento-tile-title">🧩 Phrasal &amp; ${isEn ? 'Grammar' : 'Gram.'}</span>
